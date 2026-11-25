@@ -1,0 +1,113 @@
+{
+ "kind": "agent",
+ "request": {
+  "contents": [
+   {
+    "parts": [
+     {
+      "text": "What does rule FIN-099 say?"
+     }
+    ],
+    "role": "user"
+   },
+   {
+    "parts": [
+     {
+      "function_call": {
+       "args": {
+        "question": "FIN-099"
+       },
+       "name": "search_handbook"
+      }
+     }
+    ],
+    "role": "model"
+   },
+   {
+    "parts": [
+     {
+      "function_response": {
+       "name": "search_handbook",
+       "response": {
+        "result": [
+         {
+          "rule_id": "FIN-003",
+          "source": "FinWorks Finance Policy",
+          "text": "Submit a claim within 30 calendar days of the expense. For example, an expense on 1 December can be claimed up to 31 December. A later claim is refused.",
+          "title": "Submission deadline"
+         },
+         {
+          "rule_id": "FIN-008",
+          "source": "FinWorks Finance Policy",
+          "text": "A claim for a bill that was already claimed is a duplicate: the same vendor and date, and the same receipt number, the same photo or the same printed time. Changing an amount does not make it a new bill. Duplicates are not paid and are flagged for audit.",
+          "title": "Duplicate claims"
+         },
+         {
+          "rule_id": "FIN-009",
+          "source": "FinWorks Finance Policy",
+          "text": "Personal shopping, entertainment, family costs and personal cafeteria food are not reimbursable.",
+          "title": "Personal expenses"
+         },
+         {
+          "rule_id": "FIN-010",
+          "source": "FinWorks Finance Policy",
+          "text": "Claims fully approved by the 20th of a month are paid with that month's salary, on the last working day. Claims approved after the 20th are paid the following month.",
+          "title": "Payment cycle"
+         },
+         {
+          "rule_id": "FIN-011",
+          "source": "FinWorks Finance Policy",
+          "text": "If an item is above its limit (FIN-001, FIN-006 or TRV-004), you choose: claim only the limit, or ask your manager for an exception, with a reason.",
+          "title": "Over-limit items"
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "role": "user"
+   }
+  ],
+  "kind": "agent",
+  "model": "gemini-3.5-flash-lite",
+  "system_instruction": "You are FinnacleDesk, the FinWorks Finance help desk. Use the tools to answer. For a Finance rule question, search the handbook and cite the rule ID (for example FIN-001) from the passages only. For a question about the employee's own claims, read their claims. If the tools don't answer the question, say so and suggest the Finance team. Keep answers short.",
+  "tools": [
+   "get_my_expense_claims",
+   "search_handbook"
+  ]
+ },
+ "latency_seconds": 5.681,
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "text": "Rule FIN-099 is not in the FinWorks Finance Policy handbook. If you have questions about finance policies not covered in the handbook, please contact the"
+      },
+      {
+       "text": " Finance team.",
+       "thought_signature": "EpYBCpMBAWkUfRMoiUXb46BM69_Qdmbs62hNjYnVLKTsCGPwJbTm99t9KZyNYLHBzkp2tBmWm3R32hgYDfeQ5KPDb83EL67U3me00Gbsr3EHCYZd9ZZunLw412v5Bj1FjYSZjIlUp1Cd3OP3yrQjviUYPR2YghoCNVZCc7UIIqSQCCGXFpSf4GjheTCUU3ndnSkSdW5V0TrQ"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "zLQGa7OEIK7SmNMP5oWlwA0",
+  "usage_metadata": {
+   "candidates_token_count": 35,
+   "prompt_token_count": 996,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 996
+    }
+   ],
+   "total_token_count": 1031
+  }
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "kind": "agent",
+ "request": {
+  "contents": [
+   {
+    "parts": [
+     {
+      "text": "What is the status of my last claim?"
+     }
+    ],
+    "role": "user"
+   }
+  ],
+  "kind": "agent",
+  "model": "gemini-3.5-flash-lite",
+  "system_instruction": "You are FinnacleDesk, the FinWorks Finance help desk. Use the tools to answer. For a Finance rule question, search the handbook and cite the rule ID (for example FIN-001) from the passages only. For a question about the employee's own claims, read their claims. If the tools don't answer the question, say so and suggest the Finance team. Keep answers short.",
+  "tools": [
+   "get_my_expense_claims",
+   "search_handbook"
+  ]
+ },
+ "latency_seconds": 1.808,
+ "response": {
+  "candidates": [
+   {
+    "content": {
+     "parts": [
+      {
+       "function_call": {
+        "id": "call_8297264129641390537",
+        "args": {},
+        "name": "get_my_expense_claims"
+       },
+       "thought_signature": "EpYBCpMBAWkUfRPUNIhEMNt8bbLIc17l_FEzeoEHrBNZhKJUB8uDpnc1l-5EK-PkvMzdRF8y7w1VjHHI77moEdcHEGFiP1e2OxqZzyD5VThdCExPP2NOD5mF-_jnwiIfMm8EIuxCVydXw21cmBS-mU5_vT7HUzyCImGtfj4yBqfdjDo0Pk96EiLJ0LRTPs8EbZzwJmVZZPFf"
+      }
+     ],
+     "role": "model"
+    },
+    "finish_reason": "STOP",
+    "index": 0
+   }
+  ],
+  "model_version": "gemini-3.5-flash-lite",
+  "response_id": "0rQGa_3zNerkz7sPgLvBkAc",
+  "usage_metadata": {
+   "candidates_token_count": 14,
+   "prompt_token_count": 498,
+   "prompt_tokens_details": [
+    {
+     "modality": "TEXT",
+     "token_count": 498
+    }
+   ],
+   "total_token_count": 512
+  }
+ }
+}

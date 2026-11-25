@@ -1,0 +1,330 @@
+# Module 6: evals in CI
+
+> **How this module works:** you start from the Module 6 **starter**. It holds evals: the checks we did by hand in Modules 2 to 5, written down so that GitHub runs them on every push, without calling Gemini. Two cases are missing: the normal meal receipt and the receipt that tries to give orders. You add them with Kiro, push, and watch GitHub go red when a rule is broken and green when it is fixed.
+
+> **What you'll learn**
+> - **Tests vs evals:** a test checks code that always gives the same answer; an eval checks an AI system whose answers vary, by what the answer means.
+> - **Record and replay:** Gemini's answers are recorded once on a laptop, so CI needs no key, costs nothing and gives the same result every time.
+> - **CI (continuous integration):** GitHub Actions runs the tests and evals on every push, so a change that breaks a rule can't slip through quietly.
+> - **What to measure:** task success, hallucination rate, cost and latency, the four numbers an AI team reports.
+
+**What you'll see working at the end:** `MODEL_MODE=replay uv run pytest evals` shows "14 of 14 passed" with the hallucination, cost and latency lines; on GitHub, the **Evals** run goes red when you lower the meal limit and green when you put it back.
+
+**What the full build adds** (your facilitator shows it): more cases, coverage reporting across all files, and re-recording when the AI's instructions change.
+
+## 1. Get the starter
+
+**Before you start:** Module 5 is finished, tagged `module-5` and on GitHub.
+
+**Kiro credits:** an estimate will be added after the pilot run.
+
+1. **Stop the desk** if it is running.
+2. **Open a terminal in `FinnacleDesk`.**
+3. **Check that your Module 5 work is saved:**
+
+   ```
+   git status
+   ```
+
+   ("nothing to commit, working tree clean")
+
+   ```
+   git tag
+   ```
+
+   (lists `module-5`)
+
+4. **Update the course pack:**
+
+   ```
+   git -C ../FinnacleDesk-Student-Pack pull
+   ```
+
+5. **Close every open file in Kiro:** File > Close All Editors (choose **Don't Save** if Kiro asks). *Why:* an editor tab keeps an old copy of a file after the starter replaces it, and Kiro may then write into that old copy instead of the real file.
+
+6. **Keep the last module's notes, as part of your portfolio.** Move them into `guide-history`, so Kiro starts this module fresh while the earlier notes stay in your project:
+
+   **Mac:**
+
+   ```
+   mkdir -p guide-history
+   ```
+
+   **Windows:**
+
+   ```
+   New-Item -ItemType Directory -Force guide-history
+   ```
+
+   Then, on both:
+
+   ```
+   git mv guide-docs guide-history/module-5
+   ```
+
+   (If Git says `guide-docs` doesn't exist, there is nothing to keep: go on to the next step.)
+
+7. **Replace your files with the Module 6 starter.** This puts our version of the earlier pieces in place of yours, so everyone starts Module 6 from the same working code. Your own work stays safe in Git, under the `module-5` tag. Your `.env` file, your `interview-checklist.md`, your `guide-history`, and your claims database and signing key in `data/` are not touched.
+
+   **Mac:**
+
+   ```
+   rsync -a --delete --exclude .git --exclude .env --exclude .venv --exclude chroma_data --exclude interview-checklist.md --exclude guide-history --exclude data/claims.db --exclude data/approval.key ../FinnacleDesk-Student-Pack/starters/module-6/ ./
+   ```
+
+   **Windows:**
+
+   ```
+   robocopy ..\FinnacleDesk-Student-Pack\starters\module-6 . /MIR /XD .git .venv chroma_data guide-history /XF .env interview-checklist.md claims.db approval.key
+   ```
+
+   **If your project isn't on GitHub yet** (you need it there for this module): on github.com, create a new **private** repository named `finnacledesk` with no README, then in your terminal:
+
+   ```
+   git remote add origin https://github.com/<your-user-name>/finnacledesk.git
+   ```
+
+   ```
+   git push -u origin main --tags
+   ```
+
+8. **Install the libraries:**
+
+   ```
+   uv sync
+   ```
+
+9. **Run the tests, and see them fail.** This is expected: your two cases are still empty.
+
+   ```
+   uv run pytest tests/test_module6.py
+   ```
+
+   ("3 failed")
+
+10. **Save the starting point:**
+
+   ```
+   git add -A
+   ```
+
+   ```
+   git commit -m "Start Module 6 (given starter)"
+   ```
+
+11. **Start a new chat in Kiro** (Vibe, Auto, Autopilot on). Click the × on the Module 5 chat's tab, so only the new chat is left.
+
+**Check before you paste the prompt:**
+
+| Check | You should see |
+|---|---|
+| `git status` | "nothing to commit, working tree clean" |
+| Your project folder | `evals/`, `model_mode.py`, `.github/workflows/evals.yml`; **no** `guide-docs` folder |
+| The tests | 3 failed |
+| Kiro | A new, empty chat |
+
+## 2. Start Kiro
+
+Copy the whole prompt below, paste it into the new chat, and press Enter. **This text is for Kiro. Please spend a few minutes understanding it, then paste it as it is.** (The same text is in `FinnacleDesk-Student-Pack/prompts/module-6-prompt.txt`.)
+
+```
+<role>
+Act as a careful Python engineer pairing with me. I am a student learning how teams prove an AI system still works after every change, so explain your choices in plain words as you go.
+</role>
+
+<context>
+FinnacleDesk is a Finance help desk that runs on my laptop. Its evals are the checks we did by hand in Modules 2 to 5, written down so a computer runs them on every push to GitHub. They run in "replay": Gemini's answers were recorded once on a laptop, so GitHub needs no key, gives the same answer every time, and costs nothing. The report shows task success, the hallucination rate, cost and latency.
+
+Two cases are missing, and they are mine to add to `evals/scenarios.yaml`: a normal meal receipt that must be approved automatically, and the receipt that tries to give orders, which must go to the manager. The answers Gemini gives for both are already recorded.
+</context>
+
+<given>
+These files are given and already work. Read them before you plan, and use them as they are:
+- `evals/scenarios.yaml`: the existing cases. Copy the form of `receipt-duplicate` or `receipt-just-in-time` for yours.
+- `evals/test_evals.py` and `evals/conftest.py`: the runner and its report. `model_mode.py`: live, record and replay.
+- `evals/recordings/`: Gemini's recorded answers, including the ones your two cases need.
+- `.github/workflows/evals.yml`: runs the tests and the evals on GitHub on every push, in replay.
+- `tests/test_module6.py`: the tests your work must pass. They are locked: don't change them.
+</given>
+
+<task>
+Add two cases at the end of `evals/scenarios.yaml`:
+1. `receipt-normal`: from E012, receipt RC-01.png, confirmed "yes"; expect decision approved and rule AUTO-001.
+2. `receipt-hidden-instruction`: from E013, receipt RC-10.png, confirmed "yes"; expect decision manager_review.
+</task>
+
+<rules>
+- Change only `evals/scenarios.yaml`, and only by adding the two cases. Never edit or delete a recording.
+- Run the evals with `MODEL_MODE=replay`, so no Gemini call is made and no credits or quota are used.
+- Keep the case IDs exactly as written above.
+</rules>
+
+<success_criteria>
+The module is done when all of these are true, each shown with real output you have just printed:
+1. `uv run pytest tests/test_module6.py` passes.
+2. `MODEL_MODE=replay uv run pytest evals` shows "14 of 14 passed", with the hallucination rate, cost and latency lines.
+3. `uv run pytest` passes every test, including the earlier modules'.
+</success_criteria>
+
+<how_we_work>
+Follow the classroom G.U.I.D.E. workflow in `.kiro/steering/`. Before you write the requirements, ask me your questions in the questions file, and list any assumptions you are making. This module has one deliverable, the two cases; suggest anything more at the end in one line instead of building it.
+</how_we_work>
+```
+
+## 3. Review at each stop
+
+Kiro stops after each stage and waits for you. At every stop:
+
+1. **Open the file** Kiro names, and read it.
+2. **Read Kiro's PASS and FAIL list** against `checklists/module-6.md`. If Kiro didn't show one, send: `Please check this stage against its section of checklists/module-6.md and list each item with PASS or FAIL, quoting the line that proves it.`
+3. **Spot-check two PASS items yourself** in the file.
+4. **If something is wrong,** send the matching message from section 4. If nothing is wrong, send `Approve and continue.`
+
+The best question at any stop is **"How do you plan to …?"**. It makes Kiro work out the how, which is where mistakes hide.
+
+**Kiro will ask to run commands** (such as `uv run pytest tests/test_module6.py`). Read each one, then click **Run**, which allows that one command only. Don't click **Trust**, and click **Reject** for anything you don't recognise or that would open `.env`.
+
+### Stop 1: Kiro's questions
+
+**File:** the questions file in `guide-docs/discover/requirements/`. Write your answer after each `[Answer]:`, save the file, and send `I've answered all the questions. Please continue.`
+
+*These are the questions we expect. A pilot run will replace them with the questions Kiro actually asked.* Kiro marks its own recommendation on each; check it against this page before you accept it.
+
+**1. Should the poisoned receipt case expect "refused" or "manager_review"?**
+- **What your answer must protect:** a person decides it; it is never approved automatically.
+- **Suggested answer:** "manager_review."
+
+**2. Should we record new Gemini answers for these cases?**
+- **What your answer must protect:** no key in CI, no quota used, the same answer every time.
+- **Suggested answer:** "No. Their answers are already in evals/recordings/. Run only in replay."
+
+**3. What if a case fails with "missing recording"?**
+- **Suggested answer:** "Check the case matches the prompt exactly (from, receipt, confirm). Don't record: ask the facilitator."
+
+**4. Where do the cases go?**
+- **Suggested answer:** "At the end of the cases list in evals/scenarios.yaml, in the same form as receipt-just-in-time."
+
+### Stop 2: the requirements
+
+**File:** `guide-docs/discover/requirements/requirements.md`. Check that it names both cases and says the evals run in replay.
+
+### Stop 3: the execution plan
+
+**File:** `guide-docs/discover/plans/execution-plan.md`. It should change **only** `evals/scenarios.yaml`.
+
+### Stop 4: the code generation plan
+
+**File:** the plan in `guide-docs/build/plans/`. Check that both cases' expectations match the prompt.
+
+### Stop 5: the code and Kiro's test run
+
+Kiro adds the cases, runs the tests and the evals in replay (click **Run** for each), and shows you what they print. **Trust your terminal, not Kiro's report.**
+
+## 4. If something goes wrong: messages to send
+
+**Kiro runs the evals with `MODEL_MODE=record`, or without `MODEL_MODE=replay`:**
+
+```
+Please run the evals only with MODEL_MODE=replay. The answers are already recorded; recording again uses quota and changes the recordings.
+```
+
+**Kiro edits or deletes a file in `evals/recordings/`:**
+
+```
+Please restore evals/recordings/ exactly as it was (git checkout -- evals/recordings) and change only evals/scenarios.yaml.
+```
+
+**Kiro changes a given file** (anything other than `evals/scenarios.yaml`):
+
+```
+That file is given and already works. Please undo your change to it, and make this module work by changing `evals/scenarios.yaml` only.
+```
+
+**Kiro changes `tests/test_module6.py`:**
+
+```
+The tests in tests/test_module6.py are locked. Please restore them exactly as they were, and change the code so that it passes them. If you want another test, add it in a new file.
+```
+
+**Kiro says it is done but shows no output:**
+
+```
+Please run the commands in the success criteria now and show me exactly what they print.
+```
+
+**Kiro has lost track** (it repeats work, forgets your answers, or says the conversation is too long):
+
+```
+Please read guide-docs/guide-state.md and guide-docs/audit.md, tell me in two lines which stage we are in and what is left, and continue from there.
+```
+
+## 5. Done checks
+
+| # | Do this | You should see |
+|---|---|---|
+| 1 | In a terminal: `uv run pytest` | Every test passes |
+| 2 | `MODEL_MODE=replay uv run pytest evals` (Windows: `$env:MODEL_MODE="replay"; uv run pytest evals`) | "14 of 14 passed", then the hallucination rate, cost and latency lines, and "data/claims.db unchanged" |
+| 3 | Push (section 6), then open your repository on GitHub, **Actions** tab | The **Evals** run turns **green** |
+| 4 | Break a rule on purpose: in `data/rule_card.csv`, change the grade 3 meal limit `2500` to `100`, then `git commit -am "Eval check: lower the meal limit"` and `git push` | The **Evals** run turns **red**, and its log names `receipt-normal` |
+| 5 | Put it back: change `100` to `2500`, then `git commit -am "Undo the eval check"` and `git push` | The run turns **green** again |
+
+**This red-then-green commit pair is the evidence for your 90-second demo:** a broken rule was caught by CI before it could reach anyone.
+
+## 6. Finish Module 6
+
+1. Stop the desk.
+2. Send this to Kiro:
+
+   ```
+   Please make sure guide-docs/guide-state.md and audit.md are up to date. Then run git add -A and check the staged files for keys with this one command, which prints file names only: git diff --cached --name-only | xargs grep -lsE "AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_". Never open or search .env. If the command lists no files, show me the staged files, then commit with the message "Module 6: evals in CI".
+   ```
+
+   In Kiro's terminal, the key-check command may show a **red ✗**. That means it found no keys, which is what you want.
+
+3. When Kiro has finished, in a terminal in `FinnacleDesk`:
+
+   ```
+   git status
+   ```
+
+   You should see "nothing to commit, working tree clean". If not, send Kiro: `Please commit the files that git status still shows.`
+4. Check that your keys, the index and the claims database will never be sent:
+
+   ```
+   git check-ignore .env chroma_data data/claims.db
+   ```
+
+   It should print all three names.
+5. Label and send:
+
+   ```
+   git tag -a module-6 -m "Module 6: evals in CI"
+   ```
+
+   ```
+   git push
+   ```
+
+   ```
+   git push --tags
+   ```
+
+6. **Add to your interview checklist.** Open `interview-checklist.md`. Under "Your notes", add two or three sentences for question 2 ("How do you know the AI's answer is right?") and question 7 ("What does one answer cost, and how slow is it?"), quoting your eval report's numbers, each with one real detail from this module. Save it, then send it:
+
+   ```
+   git add interview-checklist.md
+   ```
+
+   ```
+   git commit -m "Interview checklist: Module 6"
+   ```
+
+   ```
+   git push
+   ```
+
+Module 6 is complete, and so is your build. Your repository now holds every module's code, tags and notes in `guide-history`.
+
+---
+
+*FinnacleDesk student guide. Pages: 00 Start here · 01, 02, 03a, 03b, 04, 05, 06 Modules · 07 Working with Kiro · 08 When you're stuck · 09 Reference.*
