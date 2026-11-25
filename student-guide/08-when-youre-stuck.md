@@ -1,0 +1,128 @@
+# When you're stuck
+
+Copy each message exactly. Send it **once**, then wait for Kiro's reply before you send anything else.
+
+## Kiro says "Too many requests" or "throttled"
+
+Kiro's service is busy. Your work is saved in the project folder. Wait one minute, then send:
+
+```
+Resume the G.U.I.D.E. workflow. First check guide-docs/guide-state.md against the files that actually exist and correct it, then continue with the next stage. Run any build or test commands yourself.
+```
+
+If it is throttled again at once, wait 5 minutes, then send it again.
+
+**Why this wording:** Kiro can lose its place after a pause. The message makes it read its own progress file and carry on from the right stage.
+
+## Kiro says "The model is experiencing high traffic"
+
+Change the model to **Auto** (at the bottom of the chat box), and send the resume message above.
+
+## Kiro asks "Would you like to start a dedicated spec session?"
+
+Choose **No**.
+
+## Kiro asked you no questions, and went straight to a plan
+
+Send:
+
+```
+Before we continue, please ask me your requirement questions, as my first message asked. Put them in a questions file and wait for my answers.
+```
+
+**Why:** the questions are where you make the design decisions. Without them, Kiro guesses. **Check:** a new file appears in `guide-docs/discover/requirements/`, with `[Answer]:` tags.
+
+## A command Kiro ran failed, and Kiro has stopped
+
+Send:
+
+```
+The last step failed. Please read the error, fix it, and continue.
+```
+
+**Why:** Kiro can read the error itself; you only need to point it back to it. **Check:** the terminal output shown in Kiro's chat.
+
+## Kiro wants to run a command that shows your keys
+
+Click **Reject**, then send:
+
+```
+Please don't display any value from .env. Check only whether each setting is present, and continue.
+```
+
+## A command stops with "GEMINI_API_KEY not found in environment"
+
+Your `.env` file has no Gemini key yet, or the key was pasted but the file isn't saved. Open `.env` in the editor, paste your key after `GEMINI_API_KEY=` (no spaces or quotes), check the LangSmith lines too, **save the file**, and run the command again. Never paste a key into Kiro's chat.
+
+## Kiro says it wrote a file, but the file is empty
+
+Usually an editor tab still holds an older copy of that file (for example after you copied a new starter). If Kiro shows "Failed to save … The content of the file is newer", see the next entry. Otherwise send:
+
+```
+The file you just wrote is empty when I open it. Please write it again, then tell me its size.
+```
+
+## Kiro shows "Failed to save '…': The content of the file is newer"
+
+An editor tab holds an older copy of the file than the one on disk. Look at the tab: if it shows what Kiro has just written (for example the new questions), click **Overwrite** to save it to disk. If you are not sure, click the × on the message, close the tab, choose **Don't Save**, and ask Kiro to write the file again. If Kiro then wants to delete the file with `rm`, click **Reject**. To avoid this, close all editor tabs before you copy a starter (File > Close All Editors).
+
+## The chat page shows "Not Found", a blank page or someone else's page
+
+Check, in this order:
+1. **The address:** it must be `http://127.0.0.1:8000`, not `localhost`. Another program can hold `localhost:8000` (in a rehearsal, an old Chroma server did).
+2. **The desk is running:** its terminal shows `Uvicorn running on http://127.0.0.1:8000`. If it says the address is already in use, another program holds port 8000: tell your facilitator.
+3. **The desk serves the page:** run `uv run check.py`. Its line "GET / returns the chat page" must say PASS.
+
+## A done check fails
+
+Replace the two parts in square brackets, then send:
+
+```
+Done check failed: [what you did] → [what happened instead]. Please find the cause, fix it, and tell me what you changed.
+```
+
+For example: `Done check failed: I sent RC-07 and replied yes → it was approved instead of refused as a duplicate. Please find the cause, fix it, and tell me what you changed.`
+
+**Why this wording:** describe what you saw, not how to fix it. Kiro finds the cause in its own code. **Check first:** `uv run check.py` (which link is broken), the steps under the reply in the chat page, the desk's terminal (errors), and LangSmith (what each step did).
+
+**Never paste a key to Kiro.** Before you paste a command, a log or a screenshot into Kiro's chat, check that it shows no key. `uv run check.py` never prints one, so its output is always safe to paste.
+
+## After Module 6, an eval fails with "missing recording"
+
+A change to a prompt or to the handbook changes what is sent to the AI, so the old recordings no longer match. Send:
+
+```
+The evals fail with a missing recording after my last change. Please record the answers again with MODEL_MODE=record, check that all cases pass, and commit the new recordings.
+```
+
+## Kiro says "You've reached your monthly usage limit"
+
+Your Kiro credits are used up. Tell your facilitator. Then:
+1. In Kiro, sign out (click your account icon, at the bottom left, and choose **Sign out**).
+2. Sign in with another Kiro account.
+3. Open the **same folder**, start a **new chat** (Vibe, Auto, Autopilot on), and send the resume message.
+
+
+## Kiro has shown "working" for over 10 minutes with nothing new
+
+Press the stop button next to the chat box, wait one minute, and send the resume message.
+
+## You typed into the wrong Kiro window
+
+Press stop in that window at once, and tell your facilitator before you do anything else.
+
+## `git tag` doesn't list the last module, or `git status` isn't clean
+
+Don't move `guide-docs` into `guide-history` yet. Go back to that module's "Finish" section and do it again: ask Kiro to commit, then tag and push. Only then start the next module.
+
+## `git push` is refused, or asks for a password
+
+Run `gh auth login` again (page **00 Start here**, "Set up your workspace", step 3). If it still fails, check the address with `git remote -v`: it must be your own repository's address. Then ask your facilitator.
+
+## Your module isn't working, and time is running out
+
+Commit what you have (`git add -A`, then `git commit -m "Module N: work in progress"`), so nothing is lost, and tell your facilitator. You don't need your piece to work to go on: the next module's starter brings the course team's working version of everything before it, so you start the next module from working code like everyone else. Ask your facilitator to go through your piece with you later, using the module's locked tests.
+
+---
+
+*FinnacleDesk student guide. Pages: 00 Start here · 01, 02, 03a, 03b, 04, 05, 06 Modules · 07 Working with Kiro · 08 When you're stuck · 09 Reference.*

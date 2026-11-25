@@ -1,0 +1,163 @@
+# FinnacleDesk: the student guide
+
+In this course you build **FinnacleDesk**, a chat help desk for the Finance team of a made-up company, FinWorks. It runs on your own laptop, and you talk to it in a chat page in your browser. An employee can ask it about Finance rules, about their own expense claims, and later send it a receipt photo to claim.
+
+You build it in seven short parts: Modules 1, 2, 3a, 3b, 4, 5 and 6. In each one, a coding assistant called **Kiro** writes the code with you, and you guide it, check its work and test the result.
+
+## How each module works
+
+1. **You start from a starter.** It is a working desk with everything from the earlier modules, plus the tricky wiring this module needs, already done. **One piece is missing.**
+2. **Tests come with it, and they fail.** They are written by the course team before your code, and they are locked: they show what "right" means. You watch them fail first.
+3. **Kiro builds the missing piece with you,** stage by stage: it asks you questions, writes the requirements and a plan, then the code. It stops after each stage, and you review it using the module page.
+4. **You check the result yourself:** the tests pass in your terminal, and the desk answers correctly in the chat page.
+5. **You save it:** Kiro commits, and you tag the module and push it to GitHub. Kiro's notes for the module are kept in your project, so your repository shows how you built every part.
+
+Your facilitator also **shows the full FinnacleDesk** in class, which does more than you build. Seeing it tells you where each piece leads, and gives you the extended story for interviews.
+
+## How to use this guide
+
+| Page | Use it… |
+|---|---|
+| **00 Start here** | Once, before Module 1. |
+| **01, 02, 03a, 03b, 04, 05, 06** | One module at a time, top to bottom. |
+| **07 Working with Kiro** | At every stop Kiro makes. |
+| **08 When you're stuck** | Whenever Kiro or your desk does something unexpected. |
+| **09 Reference** | To look up a word, a terminal command or Git. |
+
+Each module page has the same sections: **1. Get the starter**, **2. Start Kiro** (the prompt to paste), **3. Review at each stop**, **4. If something goes wrong** (messages to send), **5. Done checks** and **6. Finish**.
+
+# Start here
+
+## The three golden rules
+
+1. **Don't build or fix code yourself.** When something goes wrong, tell Kiro what happened, using the module page's messages, and let Kiro fix it.
+2. **Never change the locked tests,** and don't let Kiro change them either.
+3. **Type into Kiro only when it waits for you.** A message you send while it works cancels that work.
+
+## What you need
+
+- **Your laptop, with the tools installed** (below): Kiro, `uv` (which installs Python for you), Git and the GitHub command-line tool (`gh`).
+- **Accounts:**
+  - a **GitHub account**, where your project is saved at the end of every module: https://github.com/signup;
+  - a **Gemini API key**: https://aistudio.google.com/apikey, signed in with a Google account, then **Create API key**. The free tier is enough;
+  - a **LangSmith API key**: https://smith.langchain.com, sign up free, then **Settings → API Keys → Create API Key**.
+
+  Keep each key somewhere private, such as a password manager. **Never paste a key into Kiro's chat.** Module 1 tells you where keys go.
+- **Kiro credits:** a free Kiro account has 50 credits a month. In the pilot, Module 3 (3a and 3b together) used about 28. Have a **spare free Kiro account** ready, or ask your facilitator.
+- **The course pack,** a folder called `FinnacleDesk-Student-Pack`, which you copy from GitHub in step 4 below. Your facilitator gives you access.
+
+## Install the tools (once, before Day 1)
+
+Open a terminal (see page **09 Reference**, "The terminal") and run the commands for your system.
+
+**Mac.** If `brew --version` says "command not found", install Homebrew first, from https://brew.sh. Then:
+
+```
+brew install uv git gh
+```
+
+```
+brew install --cask kiro
+```
+
+**Windows.** Run each line, then close the terminal and open a new one, so the new commands are found:
+
+```
+winget install --id astral-sh.uv -e
+```
+
+```
+winget install --id Git.Git -e
+```
+
+```
+winget install --id GitHub.cli -e
+```
+
+Then download and install **Kiro** from https://kiro.dev.
+
+You don't install Python yourself: `uv` fetches Python 3.12 the first time a module needs it.
+
+## Set up your workspace (once)
+
+1. Open a terminal and make your workspace folder. On a Mac it goes in your home folder; on Windows, in `C:\Users\<your name>` (not in OneDrive).
+
+   **Mac:**
+
+   ```
+   mkdir -p ~/Workspaces
+   ```
+
+   **Windows:**
+
+   ```
+   mkdir $HOME\Workspaces
+   ```
+
+2. Tell Git who you are. Use your own name and email:
+
+   ```
+   git config --global user.name "Your Name"
+   ```
+
+   ```
+   git config --global user.email "you@example.com"
+   ```
+
+3. Sign in to GitHub from the terminal, so Git can copy the course pack and send your work there:
+
+   ```
+   gh auth login
+   ```
+
+   Answer its questions: **GitHub.com**, then **HTTPS**, then **Yes** (to sign Git in), then **Login with a web browser**. It shows a code: press Enter, paste the code in the browser page that opens, and allow access. Then give it one more permission, which Module 6 needs for its automatic checks:
+
+   ```
+   gh auth refresh -s workflow
+   ```
+
+4. Copy the course pack into your workspace folder:
+
+   **Mac:**
+
+   ```
+   cd ~/Workspaces
+   ```
+
+   **Windows:**
+
+   ```
+   cd $HOME\Workspaces
+   ```
+
+   Then, on both:
+
+   ```
+   git clone https://github.com/deployproai/finnacledesk-student-pack.git FinnacleDesk-Student-Pack
+   ```
+
+   The pack holds `student-guide`, `starters`, `prompts`, `checklists`, `setup` and `interview-checklist.md`. If `git clone` says the repository is not found, your facilitator hasn't given your GitHub account access yet: tell them your GitHub username.
+
+   *Why GitHub:* when the course team corrects the pack, you get the correction with one command, `git pull`, inside `FinnacleDesk-Student-Pack` (page **09 Reference**). Never change the pack's files yourself.
+
+5. Check that your laptop is ready. Each line says PASS or FAIL, and each FAIL says what to do. Fix them, and run the check again until it says "Ready".
+
+   **Mac:**
+
+   ```
+   sh FinnacleDesk-Student-Pack/setup/check.sh
+   ```
+
+   **Windows:**
+
+   ```
+   powershell -ExecutionPolicy Bypass -File FinnacleDesk-Student-Pack\setup\check.ps1
+   ```
+
+   The check only reads; it never reads or prints a key.
+
+You do this once. Page **01 Module 1** makes your `FinnacleDesk` project from the first starter. Next, go to page **01 Module 1**.
+
+---
+
+*FinnacleDesk student guide. Pages: 00 Start here · 01, 02, 03a, 03b, 04, 05, 06 Modules · 07 Working with Kiro · 08 When you're stuck · 09 Reference.*
