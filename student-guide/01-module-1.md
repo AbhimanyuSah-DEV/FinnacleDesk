@@ -1,0 +1,346 @@
+# Module 1: the Gemini call
+
+> **How this module works:** you start from a **starter** we give you. The chat page, the server and the desk already work in it. One piece is missing: the code that asks Gemini a question and reports what the answer cost. You build that piece with Kiro, and our tests tell you when it is right.
+
+> **What you'll learn**
+> - **An LLM API call:** your program sends text to a model over the internet and gets text back, with a count of the tokens it used.
+> - **Tokens and cost:** every call is paid for by the token; the real counts come back with the answer.
+> - **Retries with backoff:** a busy service is tried again after a short wait that grows each time.
+> - **Secrets:** keys live in one private file, `.env`, and nowhere else.
+> - **Tests you are given:** the tests are written before your code, and they fail until your code is right.
+
+**What you'll see working at the end:** in the chat page, a question gets Gemini's answer, with the tokens and seconds it took shown under it.
+
+**What the full build adds** (your facilitator shows it): the same call seen in LangSmith as a trace with its cost, and the steps panel under every answer.
+
+## 1. Get the starter
+
+**Before you start:** page **00 Start here** is done: the tools are installed, the course pack is in your `Workspaces` folder, and you have your Gemini and LangSmith keys.
+
+**Kiro credits:** an estimate will be added after the pilot run.
+
+1. **Open a terminal in your `Workspaces` folder.**
+2. **Update the course pack:**
+
+   ```
+   git -C FinnacleDesk-Student-Pack pull
+   ```
+
+3. **Copy the starter into a new project folder.** If a folder named `FinnacleDesk` already exists in `Workspaces`, don't copy into it: use another name, such as `FinnacleDesk-1`, everywhere this page says `FinnacleDesk`.
+
+   **Mac:**
+
+   ```
+   cp -R FinnacleDesk-Student-Pack/starters/module-1 FinnacleDesk
+   ```
+
+   ```
+   cp FinnacleDesk-Student-Pack/interview-checklist.md FinnacleDesk/
+   ```
+
+   **Windows:**
+
+   ```
+   Copy-Item -Recurse FinnacleDesk-Student-Pack\starters\module-1 FinnacleDesk
+   ```
+
+   ```
+   Copy-Item FinnacleDesk-Student-Pack\interview-checklist.md FinnacleDesk\
+   ```
+
+4. **Open a terminal in `FinnacleDesk`,** and make it a Git project with your name on the commits:
+
+   ```
+   git init
+   ```
+
+   ```
+   git config --local user.name "Your Name"
+   ```
+
+   ```
+   git config --local user.email "you@example.com"
+   ```
+
+5. **Make your `.env` file.** Copy `.env.example` to `.env`, open `.env` in the editor, and paste your own Gemini and LangSmith keys after the `=` signs (no spaces or quotes). **Save the file.** Never paste a key into Kiro's chat.
+6. **Save the starting point:**
+
+   ```
+   git add -A
+   ```
+
+   ```
+   git commit -m "Start Module 1 (given starter)"
+   ```
+
+7. **Install the libraries** the starter uses:
+
+   ```
+   uv sync
+   ```
+
+8. **Run the tests, and see them fail.** This is expected: `call_gemini()` is empty.
+
+   ```
+   uv run pytest tests/test_module1.py
+   ```
+
+   ("6 failed, 1 skipped"). Each failure is one short line, "fill in call_gemini()": that is the piece you are about to build. The skipped test calls the real Gemini; it runs only when you ask for it.
+
+9. **Open `FinnacleDesk` in Kiro** (File > Open Folder), and start a new chat (Vibe, Auto, Autopilot on).
+
+**Check before you paste the prompt:**
+
+| Check | You should see |
+|---|---|
+| `git status` | "nothing to commit, working tree clean" |
+| Your project folder | `main.py`, `handler.py`, `gemini_client.py`, `tests`, `ui`; **no** `guide-docs` folder |
+| `.kiro/steering` | Only `core-workflow-cr.md` |
+| The tests | 6 failed, 1 skipped |
+| Kiro | A new, empty chat |
+
+## 2. Start Kiro
+
+Copy the whole prompt below, paste it into the new chat, and press Enter. **This text is for Kiro. Please spend a few minutes understanding it, then paste it as it is.** (The same text is in `FinnacleDesk-Student-Pack/prompts/module-1-prompt.txt`.)
+
+```
+<role>
+Act as a careful Python engineer pairing with me. I am a student learning how an application talks to an AI model, so explain your choices in plain words as you go.
+</role>
+
+<context>
+FinnacleDesk is a Finance help desk that runs on my laptop. Its chat page sends every message to `handle(message, asker)` in `handler.py`, which asks Gemini through `call_gemini()` in `gemini_client.py` and shows the reply with its token counts.
+
+Everything works except the one piece that talks to Gemini: `call_gemini()` is empty. A real service desk must answer reliably and know what each answer costs, so the call has to retry when Gemini is busy and report the real token counts that Gemini charges for.
+</context>
+
+<given>
+These files are given and already work. Read them before you plan, and use them as they are:
+- `gemini_client.py`: the imports, `MODEL_NAME`, `GeminiAPIError`, and the `@traceable` line above `call_gemini()`, which sends each call to LangSmith with its tokens and cost. Only the body of `call_gemini()` is yours.
+- `handler.py`, `main.py`, `ask.py`, `check.py` and `ui/`: the desk, the chat page's server, the terminal command and the setup check. `handler.py` turns a `GeminiAPIError` into a friendly reply.
+- `tests/test_module1.py`: the tests your work must pass. They use a fake Gemini, so they need no key. They are locked: don't change them. If you want an extra test, add it in a new file.
+</given>
+
+<task>
+Fill the body of `call_gemini(message_text, system_instruction)` in `gemini_client.py`, as its docstring describes.
+</task>
+
+<rules>
+- Call Gemini with `genai.Client(api_key=os.getenv("GEMINI_API_KEY"))` and `client.models.generate_content(model=MODEL_NAME, contents=message_text, config=types.GenerateContentConfig(system_instruction=system_instruction))`.
+- Read the token counts from the response's `usage_metadata` (`prompt_token_count`, `candidates_token_count`, `total_token_count`). Never estimate or invent them: LangSmith's cost comes from these numbers.
+- Try at most 3 times in all, waiting a little longer each time (tenacity's `stop_after_attempt(3)` and `wait_exponential(multiplier=1, min=1, max=4)`), then raise `GeminiAPIError` with a short message.
+- The key stays in `.env`. Never print it, log it, or write it into any file.
+- Keep the `@traceable` line and the library versions in `pyproject.toml` as they are. If you think a version is wrong, check PyPI rather than your memory.
+</rules>
+
+<success_criteria>
+The module is done when all of these are true, each shown with real output you have just printed:
+1. `uv run pytest tests/test_module1.py` passes (the live test is skipped).
+2. `uv run ask.py "What is FinnacleDesk?" --as E012` prints a reply, and its usage shows real token counts above zero.
+3. `uv run check.py` passes every line.
+</success_criteria>
+
+<how_we_work>
+Follow the classroom G.U.I.D.E. workflow in `.kiro/steering/`. Before you write the requirements, ask me your questions in the questions file, and list any assumptions you are making. This module has one deliverable, `call_gemini()`; suggest anything more at the end in one line instead of building it.
+</how_we_work>
+```
+
+## 3. Review at each stop
+
+Kiro stops after each stage and waits for you. At every stop:
+
+1. **Open the file** Kiro names, and read it.
+2. **Read Kiro's PASS and FAIL list** against `checklists/module-1.md`. Kiro should put it in its message, with a quote for each item. If it didn't, send: `Please check this stage against its section of checklists/module-1.md and list each item with PASS or FAIL, quoting the line that proves it.`
+3. **Spot-check two PASS items yourself** in the file.
+4. **If something is wrong,** send the matching message from section 4. If nothing is wrong, send `Approve and continue.`
+
+The best question at any stop is **"How do you plan to …?"**. It makes Kiro work out the how, which is where mistakes hide.
+
+**Kiro will ask to run commands** (about four in this module, such as `uv run pytest tests/test_module1.py`). Read each one, then click **Run**, which allows that one command only. Don't click **Trust**, and click **Reject** for anything you don't recognise or that would open `.env`.
+
+### Stop 1: Kiro's questions
+
+**File:** the questions file in `guide-docs/discover/requirements/`. Write your answer after each `[Answer]:`, save the file, and send `I've answered all the questions. Please continue.`
+
+Kiro words its questions differently every time, and may ask fewer or more. Find the question that asks for the same decision, and read what your answer must protect. Pick the option that says the same thing, or choose **Other** and write the suggested answer in your own words. Kiro marks one option "Recommended": **check its recommendation against the tests and this page before you accept it.**
+
+*These are the questions we expect. They will be replaced by the questions Kiro actually asks once this module has had its pilot run.*
+**1. Where do the token counts come from?**
+- **What your answer must protect:** LangSmith shows the real tokens and cost for every AI call.
+- **Suggested answer:** "From Gemini's response: its usage_metadata already carries them."
+- **Why:** counting tokens by hand gives different numbers from the ones Gemini charges for.
+
+**2. How many times should the desk try, and how long should it wait?**
+- **What your answer must protect:** a busy Gemini gets time to recover, and the employee still hears back within seconds.
+- **Suggested answer:** "At most 3 attempts in all, waiting 1, then 2 seconds (exponential backoff)."
+- **Why:** each wait doubles. It is the usual pattern, and a good interview example of an algorithm in your own build.
+
+**3. What happens after the last failed attempt?**
+- **What your answer must protect:** the employee always gets a reply, and the desk keeps running.
+- **Suggested answer:** "Raise GeminiAPIError with a short message; the given handler.py turns it into a friendly reply."
+
+**4. What should the reply be if Gemini returns no text?**
+- **Suggested answer:** "An empty string; the desk shows whatever Gemini returned."
+
+**5. What should be logged?**
+- **What your answer must protect:** no key ever reaches the terminal, a file or Git.
+- **Suggested answer:** "Only short messages such as a failed attempt; never the key or the settings."
+
+### Stop 2: the requirements
+
+**File:** `guide-docs/discover/requirements/requirements.md`. Check that it says, in its own words, that the token counts come from Gemini's response, that there are at most 3 attempts with a growing wait, and that the key stays in `.env`.
+
+### Stop 3: the execution plan
+
+**File:** `guide-docs/discover/plans/execution-plan.md`. It should change **only** `gemini_client.py`, plus a new test file if Kiro wants one. If it plans to change `handler.py`, `main.py`, `ask.py` or `tests/test_module1.py`, send the "changes given files" message.
+
+### Stop 4: the code generation plan
+
+**File:** the plan in `guide-docs/build/plans/`. Find where it reads the token counts: from the response's `usage_metadata`. Only if the plan doesn't say, ask: `How do you plan to get the token counts, and how many attempts will you make?`
+
+### Stop 5: the code and Kiro's test run
+
+Kiro writes `call_gemini()`, runs the tests and the commands from the prompt (click **Run** for each), and shows you what they print. It then points you to the done checks in section 5. Check that every line it quotes really is the output: if a result looks too neat, run the command yourself. **Trust your terminal, not Kiro's report.**
+
+## 4. If something goes wrong: messages to send
+
+Copy the message that matches what you see.
+
+**Kiro estimates the tokens** (for example by counting words or characters):
+
+```
+Please read the token counts from the response's usage_metadata (prompt_token_count, candidates_token_count, total_token_count). Never estimate them: LangSmith's cost comes from these numbers.
+```
+
+**Kiro retries forever, or not at all:**
+
+```
+Please make at most 3 attempts in all, with a growing wait (tenacity's stop_after_attempt(3) and wait_exponential(multiplier=1, min=1, max=4)), then raise GeminiAPIError.
+```
+
+**Kiro removes or changes the `@traceable` line:**
+
+```
+The @traceable line above call_gemini() is given: it sends each call to LangSmith with its tokens and cost. Please put it back exactly as it was.
+```
+
+**Kiro wants to print, open or search `.env`:** click **Reject**, then send:
+
+```
+Please never open, print or search .env. Refer to the key by its name, GEMINI_API_KEY, only.
+```
+
+**Kiro changes a given file** (`handler.py`, `main.py`, `ask.py`, `check.py`, `ui/`):
+
+```
+That file is given and already works. Please undo your change to it, and make this module work by changing gemini_client.py only.
+```
+
+**Kiro changes `tests/test_module1.py`:**
+
+```
+The tests in tests/test_module1.py are locked. Please restore them exactly as they were, and change the code so that it passes them. If you want another test, add it in a new file.
+```
+
+**Kiro says it is done but shows no output:**
+
+```
+Please run the commands in the success criteria now and show me exactly what they print.
+```
+
+**Kiro has lost track** (it repeats work, forgets your answers, or says the conversation is too long):
+
+```
+Please read guide-docs/guide-state.md and guide-docs/audit.md, tell me in two lines which stage we are in and what is left, and continue from there.
+```
+## 5. Done checks
+
+Start the desk and open the chat page:
+
+```
+uv run main.py
+```
+
+Then open **http://127.0.0.1:8000** in your browser (not `localhost`).
+
+| # | Do this | You should see |
+|---|---|---|
+| 1 | In a second terminal: `uv run pytest tests/test_module1.py` | "6 passed, 1 skipped" |
+| 2 | In the page: `What is FinnacleDesk?` | A short answer. Under it, "What I did" shows one AI call with its tokens and seconds |
+| 3 | In the page: `Say hello in three languages.` | An answer, with a different token count from check 2 |
+| 4 | In a terminal: `uv run ask.py "What is FinnacleDesk?" --as E012` | A reply, and usage with tokens above zero |
+| 5 | In a terminal: `uv run check.py` | Every line PASS |
+| 6 | Turn off Wi-Fi, ask one more question in the page, then turn Wi-Fi back on | After a few seconds, a friendly "having trouble connecting" reply, not an error page |
+
+If a check fails, see page **08**, "A done check fails".
+
+## 6. Finish Module 1
+
+1. Stop the desk if it is running.
+2. Send this to Kiro:
+
+   ```
+   Please make sure guide-docs/guide-state.md and audit.md are up to date. Then run git add -A and check the staged files for keys with this one command, which prints file names only: git diff --cached --name-only | xargs grep -lsE "AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_". Never open or search .env. If the command lists no files, show me the staged files, then commit with the message "Module 1: the Gemini call".
+   ```
+
+   In Kiro's terminal, the key-check command may show a **red ✗**. That means it found no keys, which is what you want.
+
+3. When Kiro has finished, in a terminal in `FinnacleDesk`:
+
+   ```
+   git status
+   ```
+
+   You should see "nothing to commit, working tree clean". If not, send Kiro: `Please commit the files that git status still shows.`
+4. Check that your keys will never be sent:
+
+   ```
+   git check-ignore .env
+   ```
+
+   It should print `.env`. If not, send Kiro: `Please add .env to .gitignore and commit.`
+5. Label this point as the end of Module 1:
+
+   ```
+   git tag -a module-1 -m "Module 1: the Gemini call"
+   ```
+
+6. **Make your GitHub repository (once).** A repository is your project's copy on GitHub.
+   1. On github.com, click **+** (top right), then **New repository**.
+   2. Name it `finnacledesk`. Choose **Private**. Leave "Add a README", ".gitignore" and "license" **off**: the repository must be empty.
+   3. Click **Create repository**. Copy the web address it shows that starts with `https://` and ends in `.git`.
+7. Connect your project to it (`origin` is the name Git gives your GitHub copy), and send your work:
+
+   ```
+   git remote add origin <the address you copied>
+   ```
+
+   ```
+   git push -u origin main
+   ```
+
+   ```
+   git push --tags
+   ```
+
+   Refresh the repository page on GitHub: you should see your files, and the **Tags** tab lists `module-1`.
+
+8. **Add to your interview checklist.** Open `interview-checklist.md`. Under "Your notes", add two or three sentences for questions 4 ("What happens when the model API fails?") and 7 ("What does one answer cost?"), each with one real number from your own build, such as the tokens and seconds of your first answer. Save it, then send it:
+
+   ```
+   git add interview-checklist.md
+   ```
+
+   ```
+   git commit -m "Interview checklist: Module 1"
+   ```
+
+   ```
+   git push
+   ```
+
+Module 1 is complete. Next, go to page **02 Module 2**.
+
+---
+
+*FinnacleDesk student guide. Pages: 00 Start here · 01, 02, 03a, 03b, 04, 05, 06 Modules · 07 Working with Kiro · 08 When you're stuck · 09 Reference.*
