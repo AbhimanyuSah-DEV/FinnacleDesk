@@ -4,7 +4,6 @@ import ctypes
 import logging
 import os
 import platform
-import re
 from pathlib import Path
 from typing import List
 
@@ -28,8 +27,6 @@ logger = logging.getLogger(__name__)
 CHROMA_DATA_DIR = "chroma_data"
 COLLECTION_NAME = "finance_handbook"
 
-# Rule ID pattern: capital letters, hyphen, three digits
-RULE_ID_PATTERN = re.compile(r'\b([A-Z]+-\d{3})\b')
 
 # System instruction for Gemini
 SYSTEM_INSTRUCTION = (
@@ -156,21 +153,9 @@ def handle(message: dict, asker: dict) -> dict:
         duration = result["duration"]
         tokens = result["usage_metadata"]
         
-        # Module 2: Extract and validate rule IDs
-        cited_rule_ids = set(RULE_ID_PATTERN.findall(reply))
-        valid_rule_ids = {p["rule_id"] for p in passages}
-        invalid_rule_ids = cited_rule_ids - valid_rule_ids
-        
-        # Remove invalid rule IDs from reply
-        if invalid_rule_ids:
-            logger.warning(f"Removing invalid rule IDs from reply: {invalid_rule_ids}")
-            for invalid_id in invalid_rule_ids:
-                # Remove the invalid ID but keep sentence readable
-                reply = reply.replace(f"({invalid_id})", "")
-                reply = reply.replace(invalid_id, "")
-            # Clean up extra spaces
-            reply = re.sub(r'\s+', ' ', reply).strip()
-        
+        # Module 2: the rule IDs the reply names that the search really found (handbook_search.found_rule_ids)
+        cited_ids = handbook_search.found_rule_ids(reply, passages) if passages else []
+
         # Build steps
         steps = []
         
@@ -203,25 +188,23 @@ def handle(message: dict, asker: dict) -> dict:
             }
         }
         
-        # Module 2: Add citations and confidence
+        # Module 2: sources are only the rules the reply cites; confidence says how well they matched.
+        # verified: a cited rule matched well (0.7 or more); partial: cited, but a weaker match;
+        # unsure ("Not covered" in the page): the reply cites no rule the search found.
         if passages:
-            response["citations"] = [
-                {
-                    "id": p["rule_id"],
-                    "title": p["title"],
-                    "text": p["text"],
-                    "source": p["source"],
-                    "score": round(p["score"], 2)
-                }
-                for p in passages
-            ]
-            
-            best_score = passages[0]["score"]
-            response["confidence"] = {
-                "level": "verified" if best_score >= 0.7 else "unsure",
-                "score": round(best_score, 2)
-            }
-        
+            cited = sorted((p for p in passages if p["rule_id"] in cited_ids), key=lambda p: p["score"], reverse=True)
+            if cited:
+                response["citations"] = [
+                    {"id": p["rule_id"], "title": p["title"], "text": p["text"],
+                     "source": p["source"], "score": round(p["score"], 2)}
+                    for p in cited
+                ]
+                top = cited[0]["score"]
+                response["confidence"] = {"level": "verified" if top >= 0.7 else "partial", "score": round(top, 2)}
+            else:
+                response["confidence"] = {"level": "unsure", "score": round(passages[0]["score"], 2),
+                                          "note": "The answer cites no handbook rule."}
+
         logger.info(f"Successfully generated reply: {tokens['total_tokens']} tokens")
         return response
         

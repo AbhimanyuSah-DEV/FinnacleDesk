@@ -44,7 +44,7 @@ The last step failed. Please read the error, fix it, and continue.
 
 ## Kiro wants to run a command that shows your keys
 
-Click **Reject**, then send:
+Don't allow it. Then send:
 
 ```
 Please don't display any value from .env. Check only whether each setting is present, and continue.
@@ -64,7 +64,7 @@ The file you just wrote is empty when I open it. Please write it again, then tel
 
 ## Kiro shows "Failed to save '…': The content of the file is newer"
 
-An editor tab holds an older copy of the file than the one on disk. Look at the tab: if it shows what Kiro has just written (for example the new questions), click **Overwrite** to save it to disk. If you are not sure, click the × on the message, close the tab, choose **Don't Save**, and ask Kiro to write the file again. If Kiro then wants to delete the file with `rm`, click **Reject**. To avoid this, close all editor tabs before you copy a starter (File > Close All Editors).
+An editor tab holds an older copy of the file than the one on disk. Look at the tab: if it shows what Kiro has just written (for example the new questions), click **Overwrite** to save it to disk. If you are not sure, click the × on the message, close the tab, choose **Don't Save**, and ask Kiro to write the file again. If Kiro then wants to delete the file with `rm`, click **Deny**. To avoid this, close all editor tabs before you copy a starter (**Cmd+Shift+P**, Windows **Ctrl+Shift+P**, then `Close All Editors`).
 
 ## The chat page shows "Not Found", a blank page or someone else's page
 
@@ -100,16 +100,42 @@ The evals fail with a missing recording after my last change. Please record the 
 Your Kiro credits are used up. Tell your facilitator. Then:
 1. In Kiro, sign out (click your account icon, at the bottom left, and choose **Sign out**).
 2. Sign in with another Kiro account.
-3. Open the **same folder**, start a **new chat** (Vibe, Auto, Autopilot on), and send the resume message.
+3. Open the **same folder**, start a **new chat** (at the bottom of the chat box: mode **Default**, model **Claude Sonnet 4.5**, and **Accept file changes**), and send the resume message.
 
 
-## Kiro has shown "working" for over 10 minutes with nothing new
+## Kiro shows "Working…" for several minutes, and nothing new appears
 
-Press the stop button next to the chat box, wait one minute, and send the resume message.
+The most likely cause is Kiro's hourly limit on how fast an account can use credits. Kiro shows no message about it; it just waits. In the internal run this happened after about 22 credits in 75 minutes, and Kiro carried on by itself about 10 minutes later.
+
+1. **Wait 10 minutes.** Don't type anything: a new message cancels what Kiro is doing.
+2. If nothing has moved after 15 minutes, click **Cancel** (on the right of **Working…**, just above the chat box), wait one minute, and send the resume message.
+3. If it still doesn't move, quit Kiro and open it again (it may update itself first), open the **same folder**, start a **new chat**, and send the resume message.
+
+Tell your facilitator if it happens more than once: pacing the class avoids it, and your facilitator may switch the class to the cheaper **Auto** model.
+
+## Kiro summarised the project and is waiting, before asking any questions
+
+This is the workflow's first stage, "Start". Check that the summary names the one piece you build in this module, then send:
+
+```
+Approve and continue.
+```
+
+## A done check says "Refused (FIN-008)", a duplicate, when you expected another result
+
+The same employee has already filed that receipt, either in an earlier check or in a test Kiro ran. The desk is right to refuse it. Don't ask Kiro to delete claims: tell your facilitator, who will give you another receipt and employee to use for the check.
+
+## You clicked "Revert changes" by mistake
+
+That bar above the chat box undoes the files Kiro changed in its last turns. Send:
+
+```
+I clicked Revert changes by mistake. Please check guide-docs/guide-state.md against the files that actually exist, redo whatever was undone, and tell me what you rewrote.
+```
 
 ## You typed into the wrong Kiro window
 
-Press stop in that window at once, and tell your facilitator before you do anything else.
+Click **Cancel** in that window at once, and tell your facilitator before you do anything else.
 
 ## `git tag` doesn't list the last module, or `git status` isn't clean
 

@@ -5,8 +5,9 @@
 | Word | Meaning |
 |---|---|
 | **Kiro** | The coding assistant that writes and tests the code for you. |
-| **Credit** | Kiro's unit of use. A free account has 50 a month; each module uses 20 to 55. |
-| **Vibe, Auto and Autopilot** | Kiro's chat mode, model choice and file-change setting, all at the bottom of the chat box. Always use Vibe mode with the Auto model, and Autopilot on. |
+| **Credit** | Kiro's unit of use. A free account has 50 a month; each module uses about 7 to 14 on Claude Sonnet 4.5 (the whole course about 70 in the internal run). |
+| **Default, Claude Sonnet 4.5 and Accept file changes** | Kiro's chat mode, model and file-change setting, all at the bottom of the chat box. Use mode **Default** (Kiro's free-form chat; older versions called it Vibe), model **Claude Sonnet 4.5** (open the model menu and check it is chosen; switch to **Auto**, which costs fewer credits, only if page 08 or your facilitator says so), and **Accept file changes** (Kiro edits files without asking but asks before running a command; older versions had an Autopilot switch for this). |
+| **Files-changed bar** | After Kiro edits files, a bar above the chat box shows "N files changed · View changes · Revert changes". Leave it alone. **Never click Revert changes:** it undoes Kiro's work. |
 | **G.U.I.D.E.** | The step-by-step method Kiro follows, stopping after each stage for your review. |
 | **`guide-docs`** | The folder where Kiro keeps one module's questions, requirements, plan, design, test results and progress. |
 | **Trusted commands, denylist** | Kiro settings: commands it may run without asking you, and words that make it always ask. |

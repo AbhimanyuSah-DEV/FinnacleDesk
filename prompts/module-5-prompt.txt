@@ -34,7 +34,7 @@ Fill in the four functions in `links.py`.
 The module is done when all of these are true, each shown with real output you have just printed:
 1. `uv run pytest tests/test_module5.py` passes.
 2. `uv run pytest` passes every test, including the earlier modules'.
-3. After filing `receipts/RC-10.png` as E013 (`uv run ask.py --receipt receipts/RC-10.png --as E013`, then `uv run ask.py "Yes, file it" --as E013`), `uv run approvals.py list` shows it with an Approve and a Reject link.
+3. `uv run approvals.py list` shows a waiting claim with an Approve and a Reject link (Sneha's RC-10, filed in Module 4's done checks). If the list is empty because you already decided that claim earlier in this module, don't file anything: quote the output you printed then. Only if no claim has been waiting at any point, file it first: `uv run ask.py --receipt receipts/RC-10.png --as E013`, then `uv run ask.py "Yes, file it" --as E013`.
 4. `uv run approvals.py decide "<the Approve link>"` prints "Decision recorded: approved", and running it again prints "Decision already recorded".
 5. `uv run check.py` passes every line.
 </success_criteria>

@@ -14,7 +14,7 @@
 
 ## 1. Get the starter
 
-**Kiro credits:** about 10. In the pilot run, Module 3a used 9.5 credits over 8 Kiro runs, and Kiro's own work took about 25 minutes; reading and answering at each stop adds your time.
+**Kiro credits:** about 10 on Claude Sonnet 4.5 (9.9 in the internal run, 26 Nov 2026; the pilot used 9.5 over 8 Kiro runs), and Kiro's own work took about 25 minutes; reading and answering at each stop adds your time.
 
 ### If you have a FinnacleDesk project from Module 2
 
@@ -40,7 +40,7 @@
    git -C ../FinnacleDesk-Student-Pack pull
    ```
 
-5. **Close every open file in Kiro:** File > Close All Editors (choose **Don't Save** if Kiro asks). *Why:* an editor tab keeps an old copy of a file after the starter replaces it, and Kiro may then write into that old copy instead of the real file.
+5. **Close every open file in Kiro:** press **Cmd+Shift+P** (Windows: **Ctrl+Shift+P**), type `Close All Editors` and press Enter (choose **Don't Save** if Kiro asks). Kiro's File menu has no "Close All" item. *Why:* an editor tab keeps an old copy of a file after the starter replaces it, and Kiro may then write into that old copy instead of the real file.
 
 6. **Keep the last module's notes, as part of your portfolio.** Move them into `guide-history`, so Kiro starts this module fresh while the earlier notes stay in your project:
 
@@ -129,7 +129,7 @@
    git config --local user.email "you@example.com"
    ```
 
-5. **Make your `.env` file.** Copy `.env.example` to `.env`, open `.env` in the editor, and paste your own Gemini and LangSmith keys after the `=` signs. Never paste a key into Kiro's chat.
+5. **Make your `.env` file.** Copy `.env.example` to `.env` (Mac: `cp .env.example .env`; Windows: `Copy-Item .env.example .env`), open `.env` in the editor, and paste your own Gemini and LangSmith keys after the `=` signs. Never paste a key into Kiro's chat.
 6. **Save the starting point:**
 
    ```
@@ -166,7 +166,7 @@
 
    ("7 failed"). Each failure is one short line, such as "Unknown tool: get_my_expense_claims": that is the piece you are about to build.
 
-4. **Start a new chat in Kiro** (Vibe, Auto, Autopilot on). If an earlier chat is open, click the × on its tab, so only the new chat is left.
+4. **Start a new chat in Kiro** (at the bottom of the chat box: mode **Default**, model **Claude Sonnet 4.5**, and **Accept file changes**). If an earlier chat is open, click the × on its tab, so only the new chat is left.
 
 **Check before you paste the prompt:**
 
@@ -239,7 +239,9 @@ Kiro stops after each stage and waits for you. At every stop:
 
 The best question at any stop is **"How do you plan to …?"**. It makes Kiro work out the how, which is where mistakes hide.
 
-**Kiro will ask to run commands** (about five in this module, such as `uv run pytest tests/test_module3a.py`). Read each one, then click **Run**, which allows that one command only. Don't click **Trust**, and click **Reject** for anything you don't recognise or that would open `.env`.
+**Kiro will ask to run commands** (about five in this module, such as `uv run pytest tests/test_module3a.py`). Read each one, and allow it if you understand it. Allow it for this one time only, never for every time. Don't allow anything you don't recognise or that would open `.env`.
+
+Kiro may first summarise the project and wait, before any questions: this is the workflow's "Start" stage. Check that the summary names the one piece you build in this module, then send `Approve and continue.`
 
 ### Stop 1: Kiro's questions
 
@@ -270,6 +272,8 @@ These are the questions Kiro asked in the pilot run, with its letters. Kiro mark
 **6. Read the file on every call, or keep it in memory?** (A: every call; B: once at start; C: a database)
 - **Suggested answer:** A. The file is small, and the answer is always current.
 
+**In the internal run (26 Nov 2026)** Kiro asked six similar questions. It recommended sorting by the date **submitted** and claimed the test requires it, which is not true (both dates give the same order for E012's claims). Keep the expense date. Its plan read the asker through the given helper `asker_id_from(ctx)`, which is correct: that helper already uses `getattr`.
+
 **If Kiro asks whether the tool should take inputs** (such as an employee ID or a date range): "No inputs at all. The tool reads who is asking from `_meta` and returns only that person's claims." *Why:* the AI model writes a tool's inputs; if the tool took an employee ID, a cleverly worded message could make the model pass someone else's.
 
 ### Stop 2: the requirements
@@ -282,11 +286,11 @@ These are the questions Kiro asked in the pilot run, with its letters. Kiro mark
 
 ### Stop 4: the code generation plan
 
-**File:** the plan in `guide-docs/build/plans/`. Find the step that reads who is asking: it must use `getattr(ctx.request_context.meta, "asker_id", None)`. Only if the plan doesn't say, ask: `How do you plan to read who is asking?`
+**File:** the plan in `guide-docs/build/plans/`. Find the step that reads who is asking: it must use the given helper `asker_id_from(ctx)`, or `getattr(ctx.request_context.meta, "asker_id", None)` directly. Both are right. Only if the plan doesn't say, ask: `How do you plan to read who is asking?`
 
 ### Stop 5: the code and Kiro's test run
 
-Kiro writes the tool, runs the tests and the commands from the prompt (click **Run** for each), and shows you what they print. It then points you to the done checks in section 5. In 3a the chat page can't use the new tool yet, so the done checks are all in the terminal. Check that every line it quotes really is the output: if a result looks too neat, run the command yourself. **Trust your terminal, not Kiro's report.**
+Kiro writes the tool, runs the tests and the commands from the prompt (allow each one), and shows you what they print. It then points you to the done checks in section 5. In 3a the chat page can't use the new tool yet, so the done checks are all in the terminal. Check that every line it quotes really is the output: if a result looks too neat, run the command yourself. **Trust your terminal, not Kiro's report.**
 
 ## 4. If something goes wrong: messages to send
 
@@ -361,6 +365,8 @@ Run each of these yourself, in a terminal in `FinnacleDesk`:
    ```
    Please make sure guide-docs/guide-state.md and audit.md are up to date. Then run git add -A and check the staged files for keys with this one command, which prints file names only: git diff --cached --name-only | xargs grep -lsE "AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_". Never open or search .env. If the command lists no files, show me the staged files, then commit with the message "Module 3a: the claims tool".
    ```
+
+   If Kiro asks you for a commit message instead, send: `Please commit with the message "Module 3a: the claims tool".`
 
    In Kiro's terminal, the key-check command may show a **red ✗**. That means it found no keys, which is what you want.
 

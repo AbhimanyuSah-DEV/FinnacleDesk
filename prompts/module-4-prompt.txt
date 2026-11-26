@@ -34,7 +34,7 @@ Fill in `decide_claim()` in `claim_rules.py` with the three rules its docstring 
 The module is done when all of these are true, each shown with real output you have just printed:
 1. `uv run pytest tests/test_module4.py` passes.
 2. `uv run pytest` passes every test, including the earlier modules'.
-3. `uv run ask.py --receipt receipts/RC-01.png --as E012`, then `uv run ask.py "Yes, file it" --as E012`, gives "Approved automatically (AUTO-001)".
+3. `uv run ask.py --receipt receipts/RC-14.png --as E012`, then `uv run ask.py "Yes, file it" --as E012`, gives "Approved automatically (AUTO-001)". (Use RC-14 here, not RC-01: the student files RC-01 in their own checks, and filing it now would make theirs a duplicate.)
 4. `uv run check.py` passes every line.
 </success_criteria>
 

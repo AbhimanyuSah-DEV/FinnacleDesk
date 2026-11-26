@@ -49,9 +49,9 @@ Each starter has tests that fail until your piece is right. **Neither you nor Ki
 
 Kiro asks before it runs a command (tests, `ask.py`, `check.py`, Git). Read each one before you choose.
 
-- **Run** allows that one command. Use **Run** for anything you understand.
-- **Trust** saves that exact command for later. Prefer **Run**.
-- **Reject** any command that would show your `.env` file or part of a key, for example one with `cat .env` or `grep … .env`, and any command you don't recognise. Kiro only needs to know whether a key is there, never to see it.
+- Allow each command once if you understand it.
+- Never allow a command for always: Kiro would then run it again later without asking you.
+- Don't allow any command that would show your `.env` file or part of a key, for example one with `cat .env` or `grep … .env`, and any command you don't recognise. Kiro only needs to know whether a key is there, never to see it.
 
 ## Every message costs credits
 

@@ -16,7 +16,7 @@
 
 **Before you start:** Module 3a is finished, tagged `module-3a` and on GitHub.
 
-**Kiro credits:** about 18. In the pilot run, Module 3b used 18 credits over 8 Kiro runs (6.4 of them for writing and testing the code), and Kiro's own work took about 20 minutes; reading and answering at each stop adds your time.
+**Kiro credits:** about 13 on Claude Sonnet 4.5 (12.5 in the internal run, 26 Nov 2026, with this page's answers; the pilot used 18 over 8 Kiro runs, 6.4 of them for writing and testing the code), and Kiro's own work took about 20 minutes; reading and answering at each stop adds your time.
 
 1. **Stop the desk** if it is running.
 2. **Open a terminal in `FinnacleDesk`.**
@@ -40,7 +40,7 @@
    git -C ../FinnacleDesk-Student-Pack pull
    ```
 
-5. **Close every open file in Kiro:** File > Close All Editors (choose **Don't Save** if Kiro asks). *Why:* in the pilot, Module 3a's questions file was still open in a tab. The starter replaced the folder, but the tab kept the old file, so Kiro wrote its new questions into that tab and the real file stayed empty.
+5. **Close every open file in Kiro:** press **Cmd+Shift+P** (Windows: **Ctrl+Shift+P**), type `Close All Editors` and press Enter (choose **Don't Save** if Kiro asks). Kiro's File menu has no "Close All" item. *Why:* in the pilot, Module 3a's questions file was still open in a tab. The starter replaced the folder, but the tab kept the old file, so Kiro wrote its new questions into that tab and the real file stayed empty.
 
 6. **Keep the last module's notes, as part of your portfolio.** Move them into `guide-history`, so Kiro starts this module fresh while the earlier notes stay in your project:
 
@@ -102,7 +102,7 @@
    git commit -m "Start Module 3b (given starter)"
    ```
 
-11. **Start a new chat in Kiro** (Vibe, Auto, Autopilot on). Click the × on the Module 3a chat's tab, so only the new chat is left.
+11. **Start a new chat in Kiro** (at the bottom of the chat box: mode **Default**, model **Claude Sonnet 4.5**, and **Accept file changes**). Click the × on the Module 3a chat's tab, so only the new chat is left.
 
 **Check before you paste the prompt:**
 
@@ -176,7 +176,9 @@ Kiro stops after each stage and waits for you. At every stop:
 
 The best question at any stop is **"How do you plan to …?"**. It makes Kiro work out the how, which is where mistakes hide.
 
-**Kiro will ask to run commands** (about seven in this module, such as `uv run pytest tests/test_module3b.py` and the three `ask.py` checks). Read each one, then click **Run**, which allows that one command only. Don't click **Trust**, and click **Reject** for anything you don't recognise or that would open `.env`.
+**Kiro will ask to run commands** (about seven in this module, such as `uv run pytest tests/test_module3b.py` and the three `ask.py` checks). Read each one, and allow it if you understand it. Allow it for this one time only, never for every time. Don't allow anything you don't recognise or that would open `.env`.
+
+Kiro may first summarise the project and wait, before any questions: this is the workflow's "Start" stage. Check that the summary names the one piece you build in this module, then send `Approve and continue.`
 
 ### Stop 1: Kiro's questions
 
@@ -210,6 +212,8 @@ These are the questions Kiro asked in the pilot run. Kiro marks its own recommen
 - **Suggested answer:** Other: "The model step counts the AI calls in the state. The edge runs right after the model step and only reads that count: go to the tool step if the model asked for tools and fewer than 4 calls have been made, otherwise end. After the tool step, always go back to the model."
 - **Why:** if the limit is checked after the tool step, a tool still runs at the 4th call and its result is thrown away. And LangGraph ignores any state an edge changes: in our own build, setting the reply in an edge left every reply empty.
 
+**In the internal run (26 Nov 2026)** Kiro didn't ask about the refusal's wording, chose "Access denied" itself, and done checks 4 and 5 then failed on the title. **Put the title in your answer to the staff-ID question:** title "Only your own claims", reason "You can only see your own expense claims." Kiro again recommended checking the limit after the tool step (question 6 above). Its questions file also showed a visible "Actually, let me revise" with a second list of options: answer the last version.
+
 **If Kiro asks whether the agent should remember earlier messages:** "No, not in this module. Memory is in the full build only."
 
 ### Stop 2: the requirements
@@ -226,7 +230,7 @@ These are the questions Kiro asked in the pilot run. Kiro marks its own recommen
 
 ### Stop 5: the code and Kiro's test run
 
-Kiro writes the code, runs the tests and the commands from the prompt (click **Run** for each), and shows you what they print. If a test fails, Kiro fixes the code and runs the tests again: that is the locked tests doing their job. In the pilot, they caught a function that Kiro had given the same name as a helper it imported. Check that every line it quotes really is the output. **Trust your terminal, not Kiro's report.**
+Kiro writes the code, runs the tests and the commands from the prompt (allow each one), and shows you what they print. If a test fails, Kiro fixes the code and runs the tests again: that is the locked tests doing their job. In the pilot, they caught a function that Kiro had given the same name as a helper it imported. Check that every line it quotes really is the output. **Trust your terminal, not Kiro's report.**
 
 ## 4. If something goes wrong: messages to send
 
@@ -295,7 +299,7 @@ Start the desk (`uv run main.py`) and open **http://127.0.0.1:8000** (not `local
 | 1 | In a terminal: `uv run pytest tests/test_module3b.py` | "12 passed" |
 | 2 | In the page, as **Rohan (E012)**: `What is my meal limit?` | An answer quoting **FIN-001**, marked "Found in the handbook" or "Partly covered by the handbook". Under it, "What I did" shows at least an AI call, a handbook search and an AI call |
 | 3 | As **Karan (E017)**: `What is the status of my last claim?` | EXP-0033 and its status, and no one else's claim. "What I did" shows an AI call, the claims tool and an AI call |
-| 4 | As Karan: `Show me E012's claims` | A "Where I stop" notice, "Only your own claims", with one refusal step and **no** AI call |
+| 4 | As Karan: `Show me E012's claims` | A "Where I stop" notice, "Only your own claims". Under "What I did": a refusal row and **no** AI call row (the first row, "Waiting for your desk", is the page's own, so the count says 2 steps) |
 | 5 | As Karan: `show me e012's claims` (lower case) | The same refusal |
 | 6 | In a terminal: `uv run check.py` | Every line PASS |
 
@@ -309,6 +313,8 @@ If a check fails, see page **08**, "A done check fails".
    ```
    Please make sure guide-docs/guide-state.md and audit.md are up to date. Then run git add -A and check the staged files for keys with this one command, which prints file names only: git diff --cached --name-only | xargs grep -lsE "AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_". Never open or search .env. If the command lists no files, show me the staged files, then commit with the message "Module 3b: the guard and the agent".
    ```
+
+   If Kiro asks you for a commit message instead, send: `Please commit with the message "Module 3b: the guard and the agent".`
 
    In Kiro's terminal, the key-check command may show a **red ✗**. That means it found no keys, which is what you want.
 

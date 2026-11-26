@@ -43,7 +43,7 @@ Each module page has the same sections: **1. Get the starter**, **2. Start Kiro*
   - a **LangSmith API key**: https://smith.langchain.com, sign up free, then **Settings → API Keys → Create API Key**.
 
   Keep each key somewhere private, such as a password manager. **Never paste a key into Kiro's chat.** Module 1 tells you where keys go.
-- **Kiro credits:** a free Kiro account has 50 credits a month. In the pilot, Module 3 (3a and 3b together) used about 28. Have a **spare free Kiro account** ready, or ask your facilitator.
+- **Kiro credits:** a free Kiro account has 50 credits a month. In the internal run the whole course used about 70 credits on Claude Sonnet 4.5, the model this course uses, so one free account is not enough. Have a **spare free Kiro account** ready, or ask your facilitator. Kiro also limits how fast an account can use credits: if it stops moving for several minutes, see page **08**.
 - **The course pack,** a folder called `FinnacleDesk-Student-Pack`, which you copy from GitHub in step 4 below. Your facilitator gives you access.
 
 ## Install the tools (once, before Day 1)
@@ -74,7 +74,7 @@ winget install --id Git.Git -e
 winget install --id GitHub.cli -e
 ```
 
-Then download and install **Kiro** from https://kiro.dev.
+Then download and install **Kiro** from https://kiro.dev. Kiro updates itself, often when you restart it, and its screens change between versions. This guide was checked with Kiro 1.5.49 (26 Nov 2026); if a button is named differently, ask your facilitator.
 
 You don't install Python yourself: `uv` fetches Python 3.12 the first time a module needs it.
 

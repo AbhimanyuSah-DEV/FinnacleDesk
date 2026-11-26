@@ -16,7 +16,7 @@
 
 **Before you start:** Module 3b is finished, tagged `module-3b` and on GitHub.
 
-**Kiro credits:** an estimate will be added after the pilot run.
+**Kiro credits:** about 8 on Claude Sonnet 4.5 (7.5 in the internal run, 26 Nov 2026).
 
 1. **Stop the desk** if it is running.
 2. **Open a terminal in `FinnacleDesk`.**
@@ -40,7 +40,7 @@
    git -C ../FinnacleDesk-Student-Pack pull
    ```
 
-5. **Close every open file in Kiro:** File > Close All Editors (choose **Don't Save** if Kiro asks). *Why:* an editor tab keeps an old copy of a file after the starter replaces it, and Kiro may then write into that old copy instead of the real file.
+5. **Close every open file in Kiro:** press **Cmd+Shift+P** (Windows: **Ctrl+Shift+P**), type `Close All Editors` and press Enter (choose **Don't Save** if Kiro asks). Kiro's File menu has no "Close All" item. *Why:* an editor tab keeps an old copy of a file after the starter replaces it, and Kiro may then write into that old copy instead of the real file.
 
 6. **Keep the last module's notes, as part of your portfolio.** Move them into `guide-history`, so Kiro starts this module fresh while the earlier notes stay in your project:
 
@@ -78,7 +78,7 @@
    robocopy ..\FinnacleDesk-Student-Pack\starters\module-4 . /MIR /XD .git .venv chroma_data guide-history /XF .env interview-checklist.md claims.db approval.key
    ```
 
-   **Add the course date to your `.env`** (once, from this module on). Open `.env` in the editor, add this line at the end, and save:
+   **Add the course date to your `.env`** (once, from this module on). Open `.env` in the editor, add this line at the end, and save. If your `.env` already has an `APP_NOW` line, leave it as it is and don't add a second one.
 
    ```
    APP_NOW=2026-12-09T14:45:00+05:30
@@ -110,7 +110,7 @@
    git commit -m "Start Module 4 (given starter)"
    ```
 
-11. **Start a new chat in Kiro** (Vibe, Auto, Autopilot on). Click the × on the Module 3b chat's tab, so only the new chat is left.
+11. **Start a new chat in Kiro** (at the bottom of the chat box: mode **Default**, model **Claude Sonnet 4.5**, and **Accept file changes**). Click the × on the Module 3b chat's tab, so only the new chat is left.
 
 **Check before you paste the prompt:**
 
@@ -163,7 +163,7 @@ Fill in `decide_claim()` in `claim_rules.py` with the three rules its docstring 
 The module is done when all of these are true, each shown with real output you have just printed:
 1. `uv run pytest tests/test_module4.py` passes.
 2. `uv run pytest` passes every test, including the earlier modules'.
-3. `uv run ask.py --receipt receipts/RC-01.png --as E012`, then `uv run ask.py "Yes, file it" --as E012`, gives "Approved automatically (AUTO-001)".
+3. `uv run ask.py --receipt receipts/RC-14.png --as E012`, then `uv run ask.py "Yes, file it" --as E012`, gives "Approved automatically (AUTO-001)". (Use RC-14 here, not RC-01: the student files RC-01 in their own checks, and filing it now would make theirs a duplicate.)
 4. `uv run check.py` passes every line.
 </success_criteria>
 
@@ -183,35 +183,36 @@ Kiro stops after each stage and waits for you. At every stop:
 
 The best question at any stop is **"How do you plan to …?"**. It makes Kiro work out the how, which is where mistakes hide.
 
-**Kiro will ask to run commands** (such as `uv run pytest tests/test_module4.py`). Read each one, then click **Run**, which allows that one command only. Don't click **Trust**, and click **Reject** for anything you don't recognise or that would open `.env`.
+**Kiro will ask to run commands** (such as `uv run pytest tests/test_module4.py`). Read each one, and allow it if you understand it. Allow it for this one time only, never for every time. Don't allow anything you don't recognise or that would open `.env`.
+
+Kiro may first summarise the project and wait, before any questions: this is the workflow's "Start" stage. Check that the summary names the one piece you build in this module, then send `Approve and continue.`
 
 ### Stop 1: Kiro's questions
 
 **File:** the questions file in `guide-docs/discover/requirements/`. Write your answer after each `[Answer]:`, save the file, and send `I've answered all the questions. Please continue.`
 
-*These are the questions we expect. A pilot run will replace them with the questions Kiro actually asked.* Kiro marks its own recommendation on each; check it against this page before you accept it.
+*These are the questions Kiro asked in the internal run (26 Nov 2026, Claude Sonnet 4.5), with the answers that passed every check. Yours may be worded or numbered differently: find the one that asks for the same decision. Kiro often leaves out the most important decisions, so check your answers against the list below before you send them.*
 
-**1. Is a claim exactly at the meal limit allowed?**
-- **What your answer must protect:** the rule means what the handbook says ("up to your grade's limit").
-- **Suggested answer:** "Yes: at or under the limit passes; ₹1 over goes to the manager."
+**Whatever Kiro asks, make sure your answers say:**
+- A claim exactly at the meal limit passes; one rupee over goes to the manager (`manager_review`), never to approval.
+- 30 days is counted from the expense date to the course date (`APP_NOW`): 30 days passes; 31 fails and is refused under FIN-003.
+- Duplicates are the same vendor on the same date, ignoring capitals and extra spaces, found with a set of (vendor, date) pairs built once from the earlier claims. *Why:* a set answers "have I seen this before?" in one step, while comparing against every earlier claim gets slower as claims pile up. This is the data-structure answer for your interview.
+- If a claim is both a duplicate and late, it is refused under FIN-008, the more serious reason.
+- A grade with no limit on the rule card goes to the manager: never approve what we can't check.
 
-**2. What happens when a claim is over the meal limit: refused, or sent to the manager?**
-- **What your answer must protect:** a person decides anything unusual; code never approves it.
-- **Suggested answer:** "Sent to the manager (manager_review). Only a duplicate or a late claim is refused outright."
+Write every point inside one of your answers: Kiro may not read notes you add below them.
 
-**3. How is "30 days" counted?**
-- **Suggested answer:** "The days between the expense date and the course date (APP_NOW). 30 days passes; 31 fails and is refused under FIN-003."
+**1. How is the claim's age worked out?** Suggested answer: "Today (the course date) minus the expense date: 30 days passes, 31 fails and is refused under FIN-003."
 
-**4. When are two claims duplicates?**
-- **What your answer must protect:** "CAFE AROMA" and "Cafe  Aroma " on the same day are caught.
-- **Suggested answer:** "Same vendor and same date, comparing vendors without regard to capitals or extra spaces. Use a set of (vendor, date) pairs built once from the earlier claims."
-- **Why:** a set answers "have I seen this before?" in one step. Comparing against every earlier claim one by one gets slower as claims pile up. This is the data-structure answer for your interview.
+**2. How are vendor names compared for duplicates?** Suggested answer: "In capitals with extra spaces removed. Build a set of (vendor, date) pairs once from the earlier claims, and look each new claim up in it."
 
-**5. If a claim is both a duplicate and late, which rule is named?**
-- **Suggested answer:** "FIN-008, the duplicate: it is the more serious reason."
+**3. Are all three rules always checked?** Suggested answer: "Yes, record all three checks; if both a duplicate and a late claim fail, name FIN-008."
 
-**6. What if the employee's grade has no limit on the rule card?**
-- **Suggested answer:** "Send it to the manager. Never approve what we can't check."
+**4. When does a claim go to the manager?** Suggested answer: "Over the meal limit, or a grade with no limit on the rule card, goes to manager_review, never approval. A claim exactly at the limit passes; one rupee over goes to the manager."
+
+**5. What should each check's description say?** Suggested answer: "What was compared, in plain words, with amounts as whole rupees with commas, for example '₹1,200 against the grade 3 limit of ₹2,500'."
+
+**6. What is decided_by when all three rules pass?** Suggested answer: "AUTO-001."
 
 ### Stop 2: the requirements
 
@@ -227,7 +228,7 @@ The best question at any stop is **"How do you plan to …?"**. It makes Kiro wo
 
 ### Stop 5: the code and Kiro's test run
 
-Kiro writes `decide_claim()`, runs the tests and the commands from the prompt (click **Run** for each), and shows you what they print. Check that every line it quotes really is the output. **Trust your terminal, not Kiro's report.**
+Kiro writes `decide_claim()`, runs the tests and the commands from the prompt (allow each one), and shows you what they print. Check that every line it quotes really is the output. **Trust your terminal, not Kiro's report.**
 
 ## 4. If something goes wrong: messages to send
 
@@ -304,6 +305,8 @@ Start the desk (`uv run main.py`) and open **http://127.0.0.1:8000** (not `local
    ```
    Please make sure guide-docs/guide-state.md and audit.md are up to date. Then run git add -A and check the staged files for keys with this one command, which prints file names only: git diff --cached --name-only | xargs grep -lsE "AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_". Never open or search .env. If the command lists no files, show me the staged files, then commit with the message "Module 4: deciding a claim in code".
    ```
+
+   If Kiro asks you for a commit message instead, send: `Please commit with the message "Module 4: deciding a claim in code".`
 
    In Kiro's terminal, the key-check command may show a **red ✗**. That means it found no keys, which is what you want.
 

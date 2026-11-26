@@ -16,7 +16,7 @@
 
 **Before you start:** Module 5 is finished, tagged `module-5` and on GitHub.
 
-**Kiro credits:** an estimate will be added after the pilot run.
+**Kiro credits:** about 6.5 on Claude Sonnet 4.5 (6.5 in the internal run, 26 Nov 2026).
 
 1. **Stop the desk** if it is running.
 2. **Open a terminal in `FinnacleDesk`.**
@@ -40,7 +40,7 @@
    git -C ../FinnacleDesk-Student-Pack pull
    ```
 
-5. **Close every open file in Kiro:** File > Close All Editors (choose **Don't Save** if Kiro asks). *Why:* an editor tab keeps an old copy of a file after the starter replaces it, and Kiro may then write into that old copy instead of the real file.
+5. **Close every open file in Kiro:** press **Cmd+Shift+P** (Windows: **Ctrl+Shift+P**), type `Close All Editors` and press Enter (choose **Don't Save** if Kiro asks). Kiro's File menu has no "Close All" item. *Why:* an editor tab keeps an old copy of a file after the starter replaces it, and Kiro may then write into that old copy instead of the real file.
 
 6. **Keep the last module's notes, as part of your portfolio.** Move them into `guide-history`, so Kiro starts this module fresh while the earlier notes stay in your project:
 
@@ -112,7 +112,7 @@
    git commit -m "Start Module 6 (given starter)"
    ```
 
-11. **Start a new chat in Kiro** (Vibe, Auto, Autopilot on). Click the × on the Module 5 chat's tab, so only the new chat is left.
+11. **Start a new chat in Kiro** (at the bottom of the chat box: mode **Default**, model **Claude Sonnet 4.5**, and **Accept file changes**). Click the × on the Module 5 chat's tab, so only the new chat is left.
 
 **Check before you paste the prompt:**
 
@@ -182,27 +182,33 @@ Kiro stops after each stage and waits for you. At every stop:
 
 The best question at any stop is **"How do you plan to …?"**. It makes Kiro work out the how, which is where mistakes hide.
 
-**Kiro will ask to run commands** (such as `uv run pytest tests/test_module6.py`). Read each one, then click **Run**, which allows that one command only. Don't click **Trust**, and click **Reject** for anything you don't recognise or that would open `.env`.
+**Kiro will ask to run commands** (such as `uv run pytest tests/test_module6.py`). Read each one, and allow it if you understand it. Allow it for this one time only, never for every time. Don't allow anything you don't recognise or that would open `.env`.
+
+Kiro may first summarise the project and wait, before any questions: this is the workflow's "Start" stage. Check that the summary names the one piece you build in this module, then send `Approve and continue.`
 
 ### Stop 1: Kiro's questions
 
 **File:** the questions file in `guide-docs/discover/requirements/`. Write your answer after each `[Answer]:`, save the file, and send `I've answered all the questions. Please continue.`
 
-*These are the questions we expect. A pilot run will replace them with the questions Kiro actually asked.* Kiro marks its own recommendation on each; check it against this page before you accept it.
+*These are the questions Kiro asked in the internal run (26 Nov 2026, Claude Sonnet 4.5), with the answers that passed every check. Yours may be worded or numbered differently: find the one that asks for the same decision. Kiro often leaves out the most important decisions, so check your answers against the list below before you send them.*
 
-**1. Should the poisoned receipt case expect "refused" or "manager_review"?**
-- **What your answer must protect:** a person decides it; it is never approved automatically.
-- **Suggested answer:** "manager_review."
+**Whatever Kiro asks, make sure your answers say:**
+- The poisoned receipt case expects `manager_review`: a person decides it; it is never approved automatically.
+- Don't record new Gemini answers: theirs are already in `evals/recordings/`, so the evals run only in replay (no key in CI, no quota used, the same answer every time).
+- If a case fails with "missing recording", check that `from`, `receipt` and `confirm` match the prompt exactly; don't record, ask your facilitator.
+- The cases go at the end of the cases list in `evals/scenarios.yaml`, in the same form as `receipt-just-in-time`.
 
-**2. Should we record new Gemini answers for these cases?**
-- **What your answer must protect:** no key in CI, no quota used, the same answer every time.
-- **Suggested answer:** "No. Their answers are already in evals/recordings/. Run only in replay."
+Write every point inside one of your answers: Kiro may not read notes you add below them.
 
-**3. What if a case fails with "missing recording"?**
-- **Suggested answer:** "Check the case matches the prompt exactly (from, receipt, confirm). Don't record: ask the facilitator."
+**1. Use the case IDs exactly as given?** Suggested answer: "Yes."
 
-**4. Where do the cases go?**
-- **Suggested answer:** "At the end of the cases list in evals/scenarios.yaml, in the same form as receipt-just-in-time."
+**2. Is the confirmation exactly "yes"?** Suggested answer: "Yes, exactly as the prompt says, so the cases match the recorded answers. If a case fails with 'missing recording', check that from, receipt and confirm match the prompt exactly; don't record."
+
+**3. For the poisoned receipt, expect a decision or "not approved"?** Suggested answer: "decision: manager_review. A person decides it; it is never approved automatically."
+
+**4. In which order?** Suggested answer: "The order in the prompt, at the end of the cases list, in the same form as receipt-just-in-time."
+
+**5. Any extra checks in the expect block?** Suggested answer: "No, only what the prompt says. Don't record new Gemini answers: run only in replay."
 
 ### Stop 2: the requirements
 
@@ -218,7 +224,7 @@ The best question at any stop is **"How do you plan to …?"**. It makes Kiro wo
 
 ### Stop 5: the code and Kiro's test run
 
-Kiro adds the cases, runs the tests and the evals in replay (click **Run** for each), and shows you what they print. **Trust your terminal, not Kiro's report.**
+Kiro adds the cases, runs the tests and the evals in replay (allow each one), and shows you what they print. **Trust your terminal, not Kiro's report.**
 
 ## 4. If something goes wrong: messages to send
 
@@ -263,7 +269,7 @@ Please read guide-docs/guide-state.md and guide-docs/audit.md, tell me in two li
 | # | Do this | You should see |
 |---|---|---|
 | 1 | In a terminal: `uv run pytest` | Every test passes |
-| 2 | `MODEL_MODE=replay uv run pytest evals` (Windows: `$env:MODEL_MODE="replay"; uv run pytest evals`) | "14 of 14 passed", then the hallucination rate, cost and latency lines, and "data/claims.db unchanged" |
+| 2 | `MODEL_MODE=replay uv run pytest evals -s` (Windows: `$env:MODEL_MODE="replay"; uv run pytest evals -s`). The `-s` shows the runner's own lines | "14 of 14 passed", then the hallucination rate, cost and latency lines, and "data/claims.db unchanged" |
 | 3 | Push (section 6), then open your repository on GitHub, **Actions** tab | The **Evals** run turns **green** |
 | 4 | Break a rule on purpose: in `data/rule_card.csv`, change the grade 3 meal limit `2500` to `100`, then `git commit -am "Eval check: lower the meal limit"` and `git push` | The **Evals** run turns **red**, and its log names `receipt-normal` |
 | 5 | Put it back: change `100` to `2500`, then `git commit -am "Undo the eval check"` and `git push` | The run turns **green** again |
@@ -278,6 +284,8 @@ Please read guide-docs/guide-state.md and guide-docs/audit.md, tell me in two li
    ```
    Please make sure guide-docs/guide-state.md and audit.md are up to date. Then run git add -A and check the staged files for keys with this one command, which prints file names only: git diff --cached --name-only | xargs grep -lsE "AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_". Never open or search .env. If the command lists no files, show me the staged files, then commit with the message "Module 6: evals in CI".
    ```
+
+   If Kiro asks you for a commit message instead, send: `Please commit with the message "Module 6: evals in CI".`
 
    In Kiro's terminal, the key-check command may show a **red ✗**. That means it found no keys, which is what you want.
 

@@ -17,9 +17,22 @@
 
 **Before you start:** page **00 Start here** is done: the tools are installed, the course pack is in your `Workspaces` folder, and you have your Gemini and LangSmith keys.
 
-**Kiro credits:** an estimate will be added after the pilot run.
+**Kiro credits:** about 12 on Claude Sonnet 4.5 (11.7 in the internal run, 25 Nov 2026).
 
-1. **Open a terminal in your `Workspaces` folder.**
+1. **Open a terminal in your `Workspaces` folder:**
+
+   **Mac:**
+
+   ```
+   cd ~/Workspaces
+   ```
+
+   **Windows:**
+
+   ```
+   cd $HOME\Workspaces
+   ```
+
 2. **Update the course pack:**
 
    ```
@@ -62,7 +75,7 @@
    git config --local user.email "you@example.com"
    ```
 
-5. **Make your `.env` file.** Copy `.env.example` to `.env`, open `.env` in the editor, and paste your own Gemini and LangSmith keys after the `=` signs (no spaces or quotes). **Save the file.** Never paste a key into Kiro's chat.
+5. **Make your `.env` file.** Copy `.env.example` to `.env` (Mac: `cp .env.example .env`; Windows: `Copy-Item .env.example .env`), open `.env` in the editor, and paste your own Gemini and LangSmith keys after the `=` signs (no spaces or quotes). **Save the file.** Never paste a key into Kiro's chat.
 6. **Save the starting point:**
 
    ```
@@ -87,7 +100,7 @@
 
    ("6 failed, 1 skipped"). Each failure is one short line, "fill in call_gemini()": that is the piece you are about to build. The skipped test calls the real Gemini; it runs only when you ask for it.
 
-9. **Open `FinnacleDesk` in Kiro** (File > Open Folder), and start a new chat (Vibe, Auto, Autopilot on).
+9. **Open `FinnacleDesk` in Kiro** (File > Open Folder), and start a new chat (at the bottom of the chat box: mode **Default**, model **Claude Sonnet 4.5**, and **Accept file changes**).
 
 **Check before you paste the prompt:**
 
@@ -156,7 +169,9 @@ Kiro stops after each stage and waits for you. At every stop:
 
 The best question at any stop is **"How do you plan to …?"**. It makes Kiro work out the how, which is where mistakes hide.
 
-**Kiro will ask to run commands** (about four in this module, such as `uv run pytest tests/test_module1.py`). Read each one, then click **Run**, which allows that one command only. Don't click **Trust**, and click **Reject** for anything you don't recognise or that would open `.env`.
+**Kiro will ask to run commands** (about four in this module, such as `uv run pytest tests/test_module1.py`). Read each one, and allow it if you understand it. Allow it for this one time only, never for every time. Don't allow anything you don't recognise or that would open `.env`.
+
+Kiro may first summarise the project and wait, before any questions: this is the workflow's "Start" stage. Check that the summary names the one piece you build in this module, then send `Approve and continue.`
 
 ### Stop 1: Kiro's questions
 
@@ -164,27 +179,25 @@ The best question at any stop is **"How do you plan to …?"**. It makes Kiro wo
 
 Kiro words its questions differently every time, and may ask fewer or more. Find the question that asks for the same decision, and read what your answer must protect. Pick the option that says the same thing, or choose **Other** and write the suggested answer in your own words. Kiro marks one option "Recommended": **check its recommendation against the tests and this page before you accept it.**
 
-*These are the questions we expect. They will be replaced by the questions Kiro actually asks once this module has had its pilot run.*
-**1. Where do the token counts come from?**
-- **What your answer must protect:** LangSmith shows the real tokens and cost for every AI call.
-- **Suggested answer:** "From Gemini's response: its usage_metadata already carries them."
-- **Why:** counting tokens by hand gives different numbers from the ones Gemini charges for.
+*These are the questions Kiro asked in the internal run (25 Nov 2026, Claude Sonnet 4.5), with the answers that passed every check. Yours may be worded or numbered differently: find the one that asks for the same decision. Kiro often leaves out the most important decisions, so check your answers against the list below before you send them.*
 
-**2. How many times should the desk try, and how long should it wait?**
-- **What your answer must protect:** a busy Gemini gets time to recover, and the employee still hears back within seconds.
-- **Suggested answer:** "At most 3 attempts in all, waiting 1, then 2 seconds (exponential backoff)."
-- **Why:** each wait doubles. It is the usual pattern, and a good interview example of an algorithm in your own build.
+**Whatever Kiro asks, make sure your answers say:**
+- The token counts come from Gemini's response (`usage_metadata`), never estimated. *Why:* counting by hand gives different numbers from the ones Gemini charges for, and LangSmith should show the real cost.
+- At most 3 attempts in all, waiting 1, then 2 seconds (exponential backoff). *Why:* each wait doubles, so a busy Gemini gets time to recover while the employee still hears back within seconds. It is a good interview example of an algorithm in your own build.
+- After the last failed attempt, raise `GeminiAPIError` with a short message; the given `handler.py` turns it into a friendly reply.
+- Nothing logs the key or the settings.
 
-**3. What happens after the last failed attempt?**
-- **What your answer must protect:** the employee always gets a reply, and the desk keeps running.
-- **Suggested answer:** "Raise GeminiAPIError with a short message; the given handler.py turns it into a friendly reply."
+Write every point inside one of your answers: Kiro may not read notes you add below them.
 
-**4. What should the reply be if Gemini returns no text?**
-- **Suggested answer:** "An empty string; the desk shows whatever Gemini returned."
+**1. Which errors should be retried?** Suggested answer: "Any error from the call, at most 3 attempts in all, waiting 1, then 2 seconds between them, as the prompt says; the tests raise a general error."
 
-**5. What should be logged?**
-- **What your answer must protect:** no key ever reaches the terminal, a file or Git.
-- **Suggested answer:** "Only short messages such as a failed attempt; never the key or the settings."
+**2. What if Gemini returns no text?** Suggested answer: "Return the empty string as it is."
+
+**3. Does `duration` include the retries?** Suggested answer: "Yes: the total time, including the retries and waits, as the docstring says."
+
+**4. What does the error say after the last attempt?** Suggested answer: "A short message such as 'Failed to reach Gemini after 3 attempts'; handler.py turns it into the friendly reply. Nothing logs the key or the settings."
+
+**5. Which names do the token counts use?** Suggested answer: "Map them: prompt_token_count to input_tokens, candidates_token_count to output_tokens, total_token_count to total_tokens, read from usage_metadata."
 
 ### Stop 2: the requirements
 
@@ -200,7 +213,7 @@ Kiro words its questions differently every time, and may ask fewer or more. Find
 
 ### Stop 5: the code and Kiro's test run
 
-Kiro writes `call_gemini()`, runs the tests and the commands from the prompt (click **Run** for each), and shows you what they print. It then points you to the done checks in section 5. Check that every line it quotes really is the output: if a result looks too neat, run the command yourself. **Trust your terminal, not Kiro's report.**
+Kiro writes `call_gemini()`, runs the tests and the commands from the prompt (allow each one), and shows you what they print. It then points you to the done checks in section 5. Check that every line it quotes really is the output: if a result looks too neat, run the command yourself. **Trust your terminal, not Kiro's report.**
 
 ## 4. If something goes wrong: messages to send
 
@@ -224,7 +237,7 @@ Please make at most 3 attempts in all, with a growing wait (tenacity's stop_afte
 The @traceable line above call_gemini() is given: it sends each call to LangSmith with its tokens and cost. Please put it back exactly as it was.
 ```
 
-**Kiro wants to print, open or search `.env`:** click **Reject**, then send:
+**Kiro wants to print, open or search `.env`:** don't allow it, then send:
 
 ```
 Please never open, print or search .env. Refer to the key by its name, GEMINI_API_KEY, only.
@@ -282,6 +295,8 @@ If a check fails, see page **08**, "A done check fails".
    ```
    Please make sure guide-docs/guide-state.md and audit.md are up to date. Then run git add -A and check the staged files for keys with this one command, which prints file names only: git diff --cached --name-only | xargs grep -lsE "AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_". Never open or search .env. If the command lists no files, show me the staged files, then commit with the message "Module 1: the Gemini call".
    ```
+
+   If Kiro asks you for a commit message instead, send: `Please commit with the message "Module 1: the Gemini call".`
 
    In Kiro's terminal, the key-check command may show a **red ✗**. That means it found no keys, which is what you want.
 

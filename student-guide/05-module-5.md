@@ -8,7 +8,7 @@
 > - **Constant-time comparison:** `hmac.compare_digest` takes the same time whatever the guess, so it leaks nothing.
 > - **"First click wins":** one guarded database UPDATE whose row count tells you whether you were first; a race between two clicks can't record two decisions.
 
-**What you'll see working at the end:** Sneha files the receipt that tries to give orders; it waits in the manager's inbox; the manager opens its Approve link and confirms; Sneha asks "What is the status of my last claim?" and hears "approved by your manager". A second click changes nothing, and a link with one changed letter is refused.
+**What you'll see working at the end:** Ishaan files a lunch receipt over his grade's meal limit; it waits in the manager's inbox; the manager opens its Approve link and confirms; Ishaan asks "What is the status of my last claim?" and hears "approved by your manager". A second click changes nothing, and a link with one changed letter is refused.
 
 **What the full build adds** (your facilitator shows it): link expiry protection against old links after a database reset, a link expiry window you can set, and the manager's sign-in that a real company would add.
 
@@ -16,7 +16,7 @@
 
 **Before you start:** Module 4 is finished, tagged `module-4` and on GitHub.
 
-**Kiro credits:** an estimate will be added after the pilot run.
+**Kiro credits:** about 8.5 on Claude Sonnet 4.5 (8.4 in the internal run, 26 Nov 2026).
 
 1. **Stop the desk** if it is running.
 2. **Open a terminal in `FinnacleDesk`.**
@@ -40,7 +40,7 @@
    git -C ../FinnacleDesk-Student-Pack pull
    ```
 
-5. **Close every open file in Kiro:** File > Close All Editors (choose **Don't Save** if Kiro asks). *Why:* an editor tab keeps an old copy of a file after the starter replaces it, and Kiro may then write into that old copy instead of the real file.
+5. **Close every open file in Kiro:** press **Cmd+Shift+P** (Windows: **Ctrl+Shift+P**), type `Close All Editors` and press Enter (choose **Don't Save** if Kiro asks). Kiro's File menu has no "Close All" item. *Why:* an editor tab keeps an old copy of a file after the starter replaces it, and Kiro may then write into that old copy instead of the real file.
 
 6. **Keep the last module's notes, as part of your portfolio.** Move them into `guide-history`, so Kiro starts this module fresh while the earlier notes stay in your project:
 
@@ -102,7 +102,7 @@
    git commit -m "Start Module 5 (given starter)"
    ```
 
-11. **Start a new chat in Kiro** (Vibe, Auto, Autopilot on). Click the × on the Module 4 chat's tab, so only the new chat is left.
+11. **Start a new chat in Kiro** (at the bottom of the chat box: mode **Default**, model **Claude Sonnet 4.5**, and **Accept file changes**). Click the × on the Module 4 chat's tab, so only the new chat is left.
 
 **Check before you paste the prompt:**
 
@@ -154,7 +154,7 @@ Fill in the four functions in `links.py`.
 The module is done when all of these are true, each shown with real output you have just printed:
 1. `uv run pytest tests/test_module5.py` passes.
 2. `uv run pytest` passes every test, including the earlier modules'.
-3. After filing `receipts/RC-10.png` as E013 (`uv run ask.py --receipt receipts/RC-10.png --as E013`, then `uv run ask.py "Yes, file it" --as E013`), `uv run approvals.py list` shows it with an Approve and a Reject link.
+3. `uv run approvals.py list` shows a waiting claim with an Approve and a Reject link (Sneha's RC-10, filed in Module 4's done checks). If the list is empty because you already decided that claim earlier in this module, don't file anything: quote the output you printed then. Only if no claim has been waiting at any point, file it first: `uv run ask.py --receipt receipts/RC-10.png --as E013`, then `uv run ask.py "Yes, file it" --as E013`.
 4. `uv run approvals.py decide "<the Approve link>"` prints "Decision recorded: approved", and running it again prints "Decision already recorded".
 5. `uv run check.py` passes every line.
 </success_criteria>
@@ -175,35 +175,37 @@ Kiro stops after each stage and waits for you. At every stop:
 
 The best question at any stop is **"How do you plan to …?"**. It makes Kiro work out the how, which is where mistakes hide.
 
-**Kiro will ask to run commands** (such as `uv run pytest tests/test_module5.py`). Read each one, then click **Run**, which allows that one command only. Don't click **Trust**, and click **Reject** for anything you don't recognise or that would open `.env`.
+**Kiro will ask to run commands** (such as `uv run pytest tests/test_module5.py`). Read each one, and allow it if you understand it. Allow it for this one time only, never for every time. Don't allow anything you don't recognise or that would open `.env`.
+
+Kiro may first summarise the project and wait, before any questions: this is the workflow's "Start" stage. Check that the summary names the one piece you build in this module, then send `Approve and continue.`
 
 ### Stop 1: Kiro's questions
 
 **File:** the questions file in `guide-docs/discover/requirements/`. Write your answer after each `[Answer]:`, save the file, and send `I've answered all the questions. Please continue.`
 
-*These are the questions we expect. A pilot run will replace them with the questions Kiro actually asked.* Kiro marks its own recommendation on each; check it against this page before you accept it.
+*These are the questions Kiro asked in the internal run (26 Nov 2026, Claude Sonnet 4.5), with the answers that passed every check. Yours may be worded or numbered differently: find the one that asks for the same decision. Kiro often leaves out the most important decisions, so check your answers against the list below before you send them.*
 
-**1. What exactly is signed?**
-- **What your answer must protect:** changing the claim, the decision or the expiry breaks the signature.
-- **Suggested answer:** "The first three parts joined by dots: claim ID, decision and expiry."
+**Whatever Kiro asks, make sure your answers say:**
+- The signature covers the first three parts joined by dots (claim ID, decision and expiry), so changing any of them breaks it.
+- Signatures are compared with `hmac.compare_digest`, never `==`. *Why:* `==` stops at the first different character, so its timing can reveal how much of a forged signature was right.
+- At or after the expiry, the link is expired.
+- `record_decision()` is one UPDATE with `WHERE claim_id = ? AND status = 'manager_review'`, and the row count says whether it changed a row; there is no separate read first. *Why:* reading the status and then writing leaves a gap in which a second click can also read "waiting".
+- `approvals.py` commits; `record_decision()` doesn't.
+- The secret key stays in `data/approval.key`, made by `approvals.py` and already in `.gitignore`; it is never printed, logged or committed.
 
-**2. How are signatures compared?**
-- **Suggested answer:** "With hmac.compare_digest, never ==."
-- **Why:** `==` stops at the first different character, so its timing can reveal how much of a forged signature was right.
+Write every point inside one of your answers: Kiro may not read notes you add below them. In the internal run Kiro asked about none of the first, second, fourth or last points, so they went into the answers below.
 
-**3. Is a link valid at the exact moment it expires?**
-- **Suggested answer:** "No: at or after the expiry it is expired."
+**1. Is a link valid at the exact moment it expires?** Suggested answer: "No: at or after the expiry it is expired."
 
-**4. How do you make sure only the first click counts?**
-- **What your answer must protect:** two clicks at the same moment can't both record a decision.
-- **Suggested answer:** "One UPDATE with WHERE claim_id = ? AND status = 'manager_review'; the row count says whether it changed a row. No separate read first."
-- **Why:** reading the status and then writing leaves a gap in which a second click can also read "waiting".
+**2. If a token is both badly formed and expired, which wins?** Suggested answer: "Invalid wins: check the form and the signature before the expiry. Sign the first three parts joined by dots, and compare signatures with hmac.compare_digest, never ==."
 
-**5. Who commits the decision?**
-- **Suggested answer:** "approvals.py, which runs record_decision() inside its own transaction. record_decision() doesn't commit."
+**3. Must the claim ID look like EXP- and digits?** Suggested answer: "Yes."
 
-**6. Where is the secret key kept?**
-- **Suggested answer:** "In data/approval.key, made by approvals.py the first time, and already in .gitignore. It is never printed, logged or committed."
+**4. What about an empty token?** Suggested answer: "Return ('invalid', '', '')."
+
+**5. What happens to the transaction when the claim isn't waiting?** Suggested answer: "record_decision() is one UPDATE with WHERE claim_id = ? AND status = 'manager_review', and the row count says whether it changed a row. No separate read first. approvals.py commits; record_decision() doesn't."
+
+**6. Should we add our own extra tests?** Suggested answer: "No, the locked tests are enough. The secret key stays in data/approval.key; it is never printed, logged or committed."
 
 ### Stop 2: the requirements
 
@@ -219,7 +221,7 @@ The best question at any stop is **"How do you plan to …?"**. It makes Kiro wo
 
 ### Stop 5: the code and Kiro's test run
 
-Kiro writes the four functions, runs the tests and the commands from the prompt (click **Run** for each), and shows you what they print. **Trust your terminal, not Kiro's report.**
+Kiro writes the four functions, runs the tests and the commands from the prompt (allow each one), and shows you what they print. **Trust your terminal, not Kiro's report.**
 
 ## 4. If something goes wrong: messages to send
 
@@ -278,12 +280,12 @@ Start the desk (`uv run main.py`) and open **http://127.0.0.1:8000**. Then:
 | # | Do this | You should see |
 |---|---|---|
 | 1 | In a terminal: `uv run pytest` | Every test passes |
-| 2 | As **Sneha (E013)**: attach `receipts/RC-10.png` and click **Yes, file it** | "Marked for your manager's review … waiting for your manager, who has an Approve link and a Reject link" |
-| 3 | Open **http://127.0.0.1:8000/manager** | Sneha's claim with its failed checks, and **Approve** and **Reject** links |
+| 2 | As **Ishaan (E015)**: attach `receipts/RC-14.png` and click **Yes, file it** | "Marked for your manager's review … waiting for your manager, who has an Approve link and a Reject link" |
+| 3 | Open **http://127.0.0.1:8000/manager** | Ishaan's claim (EXP-…, UDUPI CORNER, ₹1,800) with its failed check, and **Approve** and **Reject** links |
 | 4 | Open its **Approve** link | A confirm page that says nothing is recorded yet |
-| 5 | As Sneha, before confirming: `What is the status of my last claim?` | "waiting for your manager's review" |
+| 5 | As Ishaan, before confirming: `What is the status of my last claim?` | "waiting for your manager's review" |
 | 6 | Press **Confirm** | "Decision recorded: approved" |
-| 7 | As Sneha, ask again | "approved by your manager" |
+| 7 | As Ishaan, ask again | "approved by your manager" |
 | 8 | Open the same Approve link again, and the Reject link | "Decision already recorded … Nothing was changed" |
 | 9 | Change one letter at the end of the link in the address bar, and open it | "Link refused" |
 | 10 | In a terminal: `uv run approvals.py list`, then `uv run check.py` | The list (or "No claims are waiting"), and every line PASS |
@@ -296,6 +298,8 @@ Start the desk (`uv run main.py`) and open **http://127.0.0.1:8000**. Then:
    ```
    Please make sure guide-docs/guide-state.md and audit.md are up to date. Then run git add -A and check the staged files for keys with this one command, which prints file names only: git diff --cached --name-only | xargs grep -lsE "AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_". Never open or search .env. If the command lists no files, show me the staged files, then commit with the message "Module 5: the manager decides".
    ```
+
+   If Kiro asks you for a commit message instead, send: `Please commit with the message "Module 5: the manager decides".`
 
    In Kiro's terminal, the key-check command may show a **red ✗**. That means it found no keys, which is what you want.
 

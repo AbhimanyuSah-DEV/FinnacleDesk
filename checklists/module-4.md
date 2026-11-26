@@ -18,7 +18,7 @@
 ## Code and test run
 - [ ] **Must** `uv run pytest tests/test_module4.py`: all passed (quote the summary line).
 - [ ] **Must** `uv run pytest`: every earlier test still passes.
-- [ ] **Must** `uv run ask.py --receipt receipts/RC-01.png --as E012` then `uv run ask.py "Yes, file it" --as E012`: approved (AUTO-001).
+- [ ] **Must** `uv run ask.py --receipt receipts/RC-14.png --as E012` then `uv run ask.py "Yes, file it" --as E012`: approved (AUTO-001). (RC-14, not RC-01: RC-01 is kept for the student's done checks.)
 - [ ] **Must** `uv run check.py`: every line PASS.
 
 ## Finish
