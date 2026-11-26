@@ -114,7 +114,7 @@
 
 ## 2. Start Kiro
 
-Copy the whole prompt below, paste it into the new chat, and press Enter. **This text is for Kiro. Please spend a few minutes understanding it, then paste it as it is.** (The same text is in `FinnacleDesk-Student-Pack/prompts/module-1-prompt.txt`.)
+Copy the whole prompt below, paste it into the new chat, and press Enter. **This text is for Kiro. Please spend a few minutes understanding it, then paste it as it is.**
 
 ```
 <role>
