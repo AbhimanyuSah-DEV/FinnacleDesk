@@ -3,20 +3,20 @@
 > **How this module works:** you start from the Module 5 **starter**. Claims that can't be approved automatically now reach a manager's inbox at `/manager`, with an Approve and a Reject link each. Four functions are empty, in **`links.py`**: signing a link, checking a link, and recording the manager's decision so that only the first click counts. You build them with Kiro, and our tests tell you when they are right.
 
 > **What you'll learn**
-> - **Human in the loop:** the AI and the code can send a claim to a person, and only that person decides it.
+> - **Human in the loop:** the code sends any claim it can't approve to a person, and only that person decides it.
 > - **A signed link (HMAC):** a link carries a signature made with a secret key, so changing one character breaks it, and nobody without the key can make one.
-> - **Constant-time comparison:** `hmac.compare_digest` takes the same time whatever the guess, so it leaks nothing.
-> - **"First click wins":** one guarded database UPDATE whose row count tells you whether you were first; a race between two clicks can't record two decisions.
+> - **Constant-time comparison:** `hmac.compare_digest` compares values in a way that reduces timing leaks, making it harder to guess a secret from how long the comparison takes.
+> - **"First click wins":** one guarded database UPDATE, whose row count tells you whether your click was first. Even if two clicks arrive together, only one decision is recorded.
 
-**What you'll see working at the end:** Ishaan files a lunch receipt over his grade's meal limit; it waits in the manager's inbox; the manager opens its Approve link and confirms; Ishaan asks "What is the status of my last claim?" and hears "approved by your manager". A second click changes nothing, and a link with one changed letter is refused.
+**What you'll see working at the end:** Ishaan files a lunch receipt that's over his grade's meal limit, and it waits in the manager's inbox. The manager opens its Approve link and confirms. When Ishaan asks "What is the status of my last claim?", he hears "approved by your manager". A second click changes nothing, and a link with one changed letter is refused.
 
-**What the full build adds** (your facilitator shows it): link expiry protection against old links after a database reset, a link expiry window you can set, and the manager's sign-in that a real company would add.
+**What a real company would add:** a sign-in for managers, and a link expiry time it can change.
 
 ## 1. Get the starter
 
 **Before you start:** Module 4 is finished, tagged `module-4` and on GitHub.
 
-**Kiro credits:** about 8.5 on Claude Sonnet 4.5 (8.4 in the internal run, 26 Nov 2026).
+**Kiro credits:** about 8.5 on Claude Sonnet 4.5 (8.4 when the course team built it).
 
 1. **Stop the desk** if it is running.
 2. **Open a terminal in `FinnacleDesk`.**
@@ -62,7 +62,7 @@
    git mv guide-docs guide-history/module-4
    ```
 
-   (If Git says `guide-docs` doesn't exist, there is nothing to keep: go on to the next step.)
+   (If Git says `guide-docs` doesn't exist, there is nothing to keep, so go on to the next step.)
 
 7. **Replace your files with the Module 5 starter.** This puts our version of the earlier pieces in place of yours, so everyone starts Module 5 from the same working code. Your own work stays safe in Git, under the `module-4` tag. Your `.env` file, your `interview-checklist.md`, your `guide-history`, and your claims database and signing key in `data/` are not touched.
 
@@ -90,7 +90,7 @@
    uv run pytest tests/test_module5.py
    ```
 
-   ("9 failed")
+   You should see "9 failed".
 
 10. **Save the starting point:**
 
@@ -102,7 +102,7 @@
    git commit -m "Start Module 5 (given starter)"
    ```
 
-11. **Start a new chat in Kiro** (at the bottom of the chat box: mode **Default**, model **Claude Sonnet 4.5**, and **Accept file changes**). Click the × on the Module 4 chat's tab, so only the new chat is left.
+11. **Start a new chat in Kiro** (at the bottom of the chat box: mode **Default**, model **Claude Sonnet 4.5**, and allow file changes). Click the × on the Module 4 chat's tab, so only the new chat is left.
 
 **Check before you paste the prompt:**
 
@@ -135,7 +135,7 @@ These files are given and already work. Read them before you plan, and use them 
 - `links.py`: the four empty functions, `sign()`, `make_token()`, `check_token()` and `record_decision()`. Their docstrings are the contract, including the token's exact form.
 - `approvals.py`: holds the secret key in `data/approval.key`, stores each link's expiry, and calls your functions. Its commands `uv run approvals.py list` and `uv run approvals.py decide "<link>"` test the links from the terminal.
 - `approval_pages.py`: the manager's pages, `/manager` and `/approve`.
-- `tests/test_module5.py`: the tests your work must pass. They are locked: don't change them. If you want an extra test, add it in a new file.
+- `tests/test_module5.py`: the tests your work must pass. They are regression tests: don't change them. If you want an extra test, add it in a new file.
 </given>
 
 <task>
@@ -154,8 +154,8 @@ Fill in the four functions in `links.py`.
 The module is done when all of these are true, each shown with real output you have just printed:
 1. `uv run pytest tests/test_module5.py` passes.
 2. `uv run pytest` passes every test, including the earlier modules'.
-3. `uv run approvals.py list` shows a waiting claim with an Approve and a Reject link (Sneha's RC-10, filed in Module 4's done checks). If the list is empty because you already decided that claim earlier in this module, don't file anything: quote the output you printed then. Only if no claim has been waiting at any point, file it first: `uv run ask.py --receipt receipts/RC-10.png --as E013`, then `uv run ask.py "Yes, file it" --as E013`.
-4. `uv run approvals.py decide "<the Approve link>"` prints "Decision recorded: approved", and running it again prints "Decision already recorded".
+3. Run this check and the next one on a copy of the database, so that no real claim is changed: copy `data/claims.db` into a new folder outside the project (for example in the system's temporary folder), and set the environment variable `FINNACLE_DB_PATH` to the copy's path for these commands only. With it set, `uv run approvals.py list` shows a waiting claim with an Approve and a Reject link (Sneha's RC-10, filed in Module 4's done checks). Only if no claim is waiting, file it first, with the same setting: `uv run ask.py --receipt receipts/RC-10.png --as E013`, then `uv run ask.py "Yes, file it" --as E013`.
+4. With the same setting, `uv run approvals.py decide "<the Approve link>"` prints "Decision recorded: approved", and running it again prints "Decision already recorded". Then unset `FINNACLE_DB_PATH` and delete the copy's folder: `data/claims.db` is unchanged.
 5. `uv run check.py` passes every line.
 </success_criteria>
 
@@ -173,17 +173,17 @@ Kiro stops after each stage and waits for you. At every stop:
 3. **Spot-check two PASS items yourself** in the file.
 4. **If something is wrong,** send the matching message from section 4. If nothing is wrong, send `Approve and continue.`
 
-The best question at any stop is **"How do you plan to …?"**. It makes Kiro work out the how, which is where mistakes hide.
+The best question at any stop is **"How do you plan to …?"**. It makes Kiro explain how it will do something, and that is where mistakes show up.
 
 **Kiro will ask to run commands** (such as `uv run pytest tests/test_module5.py`). Read each one, and allow it if you understand it. Allow it for this one time only, never for every time. Don't allow anything you don't recognise or that would open `.env`.
 
-Kiro may first summarise the project and wait, before any questions: this is the workflow's "Start" stage. Check that the summary names the one piece you build in this module, then send `Approve and continue.`
+Kiro may first summarise the project and wait before asking any questions. This is the workflow's "Start" stage. Check that the summary names the one piece you build in this module, then send `Approve and continue.`
 
 ### Stop 1: Kiro's questions
 
 **File:** the questions file in `guide-docs/discover/requirements/`. Write your answer after each `[Answer]:`, save the file, and send `I've answered all the questions. Please continue.`
 
-*These are the questions Kiro asked in the internal run (26 Nov 2026, Claude Sonnet 4.5), with the answers that passed every check. Yours may be worded or numbered differently: find the one that asks for the same decision. Kiro often leaves out the most important decisions, so check your answers against the list below before you send them.*
+*These are the questions Kiro asked while the course team was building this module (26 Nov 2026, Claude Sonnet 4.5), with the answers that passed every check. Yours may be worded or numbered differently, so find the one that asks for the same decision. Kiro often leaves out the most important decisions, so check your answers against the list below before you send them.*
 
 **Whatever Kiro asks, make sure your answers say:**
 - The signature covers the first three parts joined by dots (claim ID, decision and expiry), so changing any of them breaks it.
@@ -193,7 +193,7 @@ Kiro may first summarise the project and wait, before any questions: this is the
 - `approvals.py` commits; `record_decision()` doesn't.
 - The secret key stays in `data/approval.key`, made by `approvals.py` and already in `.gitignore`; it is never printed, logged or committed.
 
-Write every point inside one of your answers: Kiro may not read notes you add below them. In the internal run Kiro asked about none of the first, second, fourth or last points, so they went into the answers below.
+Write every point inside one of your answers, because Kiro may not read notes you add below them. When the course team built this module, Kiro did not ask about points 1, 2, 4 or the last point. The answers below cover them.
 
 **1. Is a link valid at the exact moment it expires?** Suggested answer: "No: at or after the expiry it is expired."
 
@@ -205,7 +205,7 @@ Write every point inside one of your answers: Kiro may not read notes you add be
 
 **5. What happens to the transaction when the claim isn't waiting?** Suggested answer: "record_decision() is one UPDATE with WHERE claim_id = ? AND status = 'manager_review', and the row count says whether it changed a row. No separate read first. approvals.py commits; record_decision() doesn't."
 
-**6. Should we add our own extra tests?** Suggested answer: "No, the locked tests are enough. The secret key stays in data/approval.key; it is never printed, logged or committed."
+**6. Should we add our own extra tests?** Suggested answer: "No, the regression tests are enough. The secret key stays in data/approval.key; it is never printed, logged or committed."
 
 ### Stop 2: the requirements
 
@@ -258,7 +258,7 @@ That file is given and already works. Please undo your change to it, and make th
 **Kiro changes `tests/test_module5.py`:**
 
 ```
-The tests in tests/test_module5.py are locked. Please restore them exactly as they were, and change the code so that it passes them. If you want another test, add it in a new file.
+The tests in tests/test_module5.py are regression tests and must not be changed. Please restore them exactly as they were, and change the code so that it passes them. If you want another test, add it in a new file.
 ```
 
 **Kiro says it is done but shows no output:**
@@ -331,7 +331,7 @@ Start the desk (`uv run main.py`) and open **http://127.0.0.1:8000**. Then:
    git push --tags
    ```
 
-6. **Add to your interview checklist.** Open `interview-checklist.md`. Under "Your notes", add two or three sentences for question 3 ("What is the agent not allowed to do, and how is that enforced?") and question 6 ("Which data structure or algorithm does your system rely on?"), for example the signed link and the guarded UPDATE, each with one real detail from this module. Save it, then send it:
+6. **Add to your interview checklist.** Open `interview-checklist.md`. Under "Your notes", add two or three sentences for question 3 ("What is the agent not allowed to do, and how is that enforced?") and question 6 ("Which data structure or algorithm does your system rely on, and why?"), for example the signed link and the guarded UPDATE, each with one real detail from this module. Save it, then send it:
 
    ```
    git add interview-checklist.md

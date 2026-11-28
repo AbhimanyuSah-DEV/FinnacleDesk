@@ -3,20 +3,18 @@
 > **How this module works:** you start from the Module 6 **starter**. It holds evals: the checks we did by hand in Modules 2 to 5, written down so that GitHub runs them on every push, without calling Gemini. Two cases are missing: the normal meal receipt and the receipt that tries to give orders. You add them with Kiro, push, and watch GitHub go red when a rule is broken and green when it is fixed.
 
 > **What you'll learn**
-> - **Tests vs evals:** a test checks code that always gives the same answer; an eval checks an AI system whose answers vary, by what the answer means.
+> - **Tests vs evals:** a test checks whether code behaves as expected. An eval checks whether an AI system gives the right answer, even when the wording varies.
 > - **Record and replay:** Gemini's answers are recorded once on a laptop, so CI needs no key, costs nothing and gives the same result every time.
 > - **CI (continuous integration):** GitHub Actions runs the tests and evals on every push, so a change that breaks a rule can't slip through quietly.
 > - **What to measure:** task success, hallucination rate, cost and latency, the four numbers an AI team reports.
 
-**What you'll see working at the end:** `MODEL_MODE=replay uv run pytest evals` shows "14 of 14 passed" with the hallucination, cost and latency lines; on GitHub, the **Evals** run goes red when you lower the meal limit and green when you put it back.
-
-**What the full build adds** (your facilitator shows it): more cases, coverage reporting across all files, and re-recording when the AI's instructions change.
+**What you'll see working at the end:** `MODEL_MODE=replay uv run pytest evals` shows "14 of 14 passed" with the hallucination, cost and latency lines. On GitHub, the **Evals** run goes red when you lower the meal limit, and green again when you put it back.
 
 ## 1. Get the starter
 
 **Before you start:** Module 5 is finished, tagged `module-5` and on GitHub.
 
-**Kiro credits:** about 6.5 on Claude Sonnet 4.5 (6.5 in the internal run, 26 Nov 2026).
+**Kiro credits:** about 6.5 on Claude Sonnet 4.5 (6.5 when the course team built it).
 
 1. **Stop the desk** if it is running.
 2. **Open a terminal in `FinnacleDesk`.**
@@ -62,7 +60,7 @@
    git mv guide-docs guide-history/module-5
    ```
 
-   (If Git says `guide-docs` doesn't exist, there is nothing to keep: go on to the next step.)
+   (If Git says `guide-docs` doesn't exist, there is nothing to keep, so go on to the next step.)
 
 7. **Replace your files with the Module 6 starter.** This puts our version of the earlier pieces in place of yours, so everyone starts Module 6 from the same working code. Your own work stays safe in Git, under the `module-5` tag. Your `.env` file, your `interview-checklist.md`, your `guide-history`, and your claims database and signing key in `data/` are not touched.
 
@@ -100,7 +98,7 @@
    uv run pytest tests/test_module6.py
    ```
 
-   ("3 failed")
+   You should see "3 failed".
 
 10. **Save the starting point:**
 
@@ -112,7 +110,7 @@
    git commit -m "Start Module 6 (given starter)"
    ```
 
-11. **Start a new chat in Kiro** (at the bottom of the chat box: mode **Default**, model **Claude Sonnet 4.5**, and **Accept file changes**). Click the × on the Module 5 chat's tab, so only the new chat is left.
+11. **Start a new chat in Kiro** (at the bottom of the chat box: mode **Default**, model **Claude Sonnet 4.5**, and allow file changes). Click the × on the Module 5 chat's tab, so only the new chat is left.
 
 **Check before you paste the prompt:**
 
@@ -144,7 +142,7 @@ These files are given and already work. Read them before you plan, and use them 
 - `evals/test_evals.py` and `evals/conftest.py`: the runner and its report. `model_mode.py`: live, record and replay.
 - `evals/recordings/`: Gemini's recorded answers, including the ones your two cases need.
 - `.github/workflows/evals.yml`: runs the tests and the evals on GitHub on every push, in replay.
-- `tests/test_module6.py`: the tests your work must pass. They are locked: don't change them.
+- `tests/test_module6.py`: the tests your work must pass. They are regression tests: don't change them.
 </given>
 
 <task>
@@ -180,17 +178,17 @@ Kiro stops after each stage and waits for you. At every stop:
 3. **Spot-check two PASS items yourself** in the file.
 4. **If something is wrong,** send the matching message from section 4. If nothing is wrong, send `Approve and continue.`
 
-The best question at any stop is **"How do you plan to …?"**. It makes Kiro work out the how, which is where mistakes hide.
+The best question at any stop is **"How do you plan to …?"**. It makes Kiro explain how it will do something, and that is where mistakes show up.
 
 **Kiro will ask to run commands** (such as `uv run pytest tests/test_module6.py`). Read each one, and allow it if you understand it. Allow it for this one time only, never for every time. Don't allow anything you don't recognise or that would open `.env`.
 
-Kiro may first summarise the project and wait, before any questions: this is the workflow's "Start" stage. Check that the summary names the one piece you build in this module, then send `Approve and continue.`
+Kiro may first summarise the project and wait before asking any questions. This is the workflow's "Start" stage. Check that the summary names the one piece you build in this module, then send `Approve and continue.`
 
 ### Stop 1: Kiro's questions
 
 **File:** the questions file in `guide-docs/discover/requirements/`. Write your answer after each `[Answer]:`, save the file, and send `I've answered all the questions. Please continue.`
 
-*These are the questions Kiro asked in the internal run (26 Nov 2026, Claude Sonnet 4.5), with the answers that passed every check. Yours may be worded or numbered differently: find the one that asks for the same decision. Kiro often leaves out the most important decisions, so check your answers against the list below before you send them.*
+*These are the questions Kiro asked while the course team was building this module (26 Nov 2026, Claude Sonnet 4.5), with the answers that passed every check. Yours may be worded or numbered differently, so find the one that asks for the same decision. Kiro often leaves out the most important decisions, so check your answers against the list below before you send them.*
 
 **Whatever Kiro asks, make sure your answers say:**
 - The poisoned receipt case expects `manager_review`: a person decides it; it is never approved automatically.
@@ -198,7 +196,7 @@ Kiro may first summarise the project and wait, before any questions: this is the
 - If a case fails with "missing recording", check that `from`, `receipt` and `confirm` match the prompt exactly; don't record, ask your facilitator.
 - The cases go at the end of the cases list in `evals/scenarios.yaml`, in the same form as `receipt-just-in-time`.
 
-Write every point inside one of your answers: Kiro may not read notes you add below them.
+Write every point inside one of your answers, because Kiro may not read notes you add below them.
 
 **1. Use the case IDs exactly as given?** Suggested answer: "Yes."
 
@@ -249,7 +247,7 @@ That file is given and already works. Please undo your change to it, and make th
 **Kiro changes `tests/test_module6.py`:**
 
 ```
-The tests in tests/test_module6.py are locked. Please restore them exactly as they were, and change the code so that it passes them. If you want another test, add it in a new file.
+The tests in tests/test_module6.py are regression tests and must not be changed. Please restore them exactly as they were, and change the code so that it passes them. If you want another test, add it in a new file.
 ```
 
 **Kiro says it is done but shows no output:**
@@ -269,12 +267,12 @@ Please read guide-docs/guide-state.md and guide-docs/audit.md, tell me in two li
 | # | Do this | You should see |
 |---|---|---|
 | 1 | In a terminal: `uv run pytest` | Every test passes |
-| 2 | `MODEL_MODE=replay uv run pytest evals -s` (Windows: `$env:MODEL_MODE="replay"; uv run pytest evals -s`). The `-s` shows the runner's own lines | "14 of 14 passed", then the hallucination rate, cost and latency lines, and "data/claims.db unchanged" |
+| 2 | `MODEL_MODE=replay uv run pytest evals -s` (Windows: `$env:MODEL_MODE="replay"; uv run pytest evals -s`). The report lines print without `-s`; the `-s` also shows the desk's own log lines | "14 of 14 passed", then the hallucination rate, cost and latency lines, and "data/claims.db unchanged" |
 | 3 | Push (section 6), then open your repository on GitHub, **Actions** tab | The **Evals** run turns **green** |
 | 4 | Break a rule on purpose: in `data/rule_card.csv`, change the grade 3 meal limit `2500` to `100`, then `git commit -am "Eval check: lower the meal limit"` and `git push` | The **Evals** run turns **red**, and its log names `receipt-normal` |
 | 5 | Put it back: change `100` to `2500`, then `git commit -am "Undo the eval check"` and `git push` | The run turns **green** again |
 
-**This red-then-green commit pair is the evidence for your 90-second demo:** a broken rule was caught by CI before it could reach anyone.
+**This red-then-green pair of commits is the evidence for your 90-second demo.** It shows that CI caught a broken rule before it could reach anyone.
 
 ## 6. Finish Module 6
 

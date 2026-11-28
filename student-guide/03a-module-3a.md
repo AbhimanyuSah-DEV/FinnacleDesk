@@ -14,7 +14,7 @@
 
 ## 1. Get the starter
 
-**Kiro credits:** about 10 on Claude Sonnet 4.5 (9.9 in the internal run, 26 Nov 2026; the pilot used 9.5 over 8 Kiro runs), and Kiro's own work took about 25 minutes; reading and answering at each stop adds your time.
+**Kiro credits:** about 10 on Claude Sonnet 4.5 (9.9 when the course team built it), and Kiro's own work took about 25 minutes; reading and answering at each stop adds your time.
 
 ### If you have a FinnacleDesk project from Module 2
 
@@ -62,7 +62,7 @@
    git mv guide-docs guide-history/module-2
    ```
 
-   (If Git says `guide-docs` doesn't exist, there is nothing to keep: go on to the next step.)
+   (If Git says `guide-docs` doesn't exist, there is nothing to keep, so go on to the next step.)
 
 7. **Replace your files with the Module 3a starter.** Your own work stays safe in Git, under the `module-2` tag. Your `.env` file with your keys, your `interview-checklist.md` and your `guide-history` are not touched.
 
@@ -99,7 +99,7 @@
    git -C FinnacleDesk-Student-Pack pull
    ```
 
-3. **Copy the starter into a new project folder.** If a folder named `FinnacleDesk` already exists in `Workspaces`, don't copy into it: use another name, such as `FinnacleDesk-3`, everywhere this page says `FinnacleDesk`.
+3. **Copy the starter into a new project folder.** If a folder named `FinnacleDesk` already exists in `Workspaces`, don't copy into it. Use another name, such as `FinnacleDesk-3`, everywhere this page says `FinnacleDesk`.
 
    **Mac:**
 
@@ -156,7 +156,7 @@
 
    (ends with "Rules indexed: 12")
 
-   If it stops with "GEMINI_API_KEY not found in environment", your `.env` has no key yet or isn't saved: paste your keys into `.env`, save the file, and run the command again.
+   If it stops with "GEMINI_API_KEY not found in environment", your `.env` has no key yet, or it isn't saved. Paste your keys into `.env`, save the file, and run the command again.
 
 3. **Run the tests, and see them fail.** This is expected: the tool doesn't exist yet.
 
@@ -164,9 +164,9 @@
    uv run pytest tests/test_module3a.py
    ```
 
-   ("7 failed"). Each failure is one short line, such as "Unknown tool: get_my_expense_claims": that is the piece you are about to build.
+   You should see "7 failed". Each failure is one short line, such as "Unknown tool: get_my_expense_claims", which is the piece you are about to build.
 
-4. **Start a new chat in Kiro** (at the bottom of the chat box: mode **Default**, model **Claude Sonnet 4.5**, and **Accept file changes**). If an earlier chat is open, click the × on its tab, so only the new chat is left.
+4. **Start a new chat in Kiro** (at the bottom of the chat box: mode **Default**, model **Claude Sonnet 4.5**, and allow file changes). If an earlier chat is open, click the × on its tab, so only the new chat is left.
 
 **Check before you paste the prompt:**
 
@@ -199,7 +199,7 @@ This is part 3a. Part 3b, later, builds the agent that decides when to call this
 These files are given and already work. Read them before you plan, and use them as they are:
 - `finnacle_mcp_server/server.py`: an MCP server built with FastMCP. Its `search_handbook` tool is the pattern to follow: how a tool is declared, how its description is written, and how it reads who is asking.
 - `mcp_runtime.py`: opens a fresh connection to the MCP server for each message and passes who is asking in the request's `_meta`. You don't need to change it.
-- `tests/test_module3a.py`: the tests your work must pass. They are locked: don't change them. If you want an extra test, add it in a new file.
+- `tests/test_module3a.py`: the tests your work must pass. They are regression tests: don't change them. If you want an extra test, add it in a new file.
 - `data/expense_claims.csv` and `data/employees.csv`: synthetic claims and staff.
 </given>
 
@@ -237,11 +237,11 @@ Kiro stops after each stage and waits for you. At every stop:
 3. **Spot-check two PASS items yourself** in the file.
 4. **If something is wrong,** send the matching message from section 4. If nothing is wrong, send `Approve and continue.`
 
-The best question at any stop is **"How do you plan to …?"**. It makes Kiro work out the how, which is where mistakes hide.
+The best question at any stop is **"How do you plan to …?"**. It makes Kiro explain how it will do something, and that is where mistakes show up.
 
 **Kiro will ask to run commands** (about five in this module, such as `uv run pytest tests/test_module3a.py`). Read each one, and allow it if you understand it. Allow it for this one time only, never for every time. Don't allow anything you don't recognise or that would open `.env`.
 
-Kiro may first summarise the project and wait, before any questions: this is the workflow's "Start" stage. Check that the summary names the one piece you build in this module, then send `Approve and continue.`
+Kiro may first summarise the project and wait before asking any questions. This is the workflow's "Start" stage. Check that the summary names the one piece you build in this module, then send `Approve and continue.`
 
 ### Stop 1: Kiro's questions
 
@@ -249,7 +249,7 @@ Kiro may first summarise the project and wait, before any questions: this is the
 
 Kiro words its questions differently every time, and may ask fewer or more. Find the question that asks for the same decision, and read what your answer must protect. Kiro's letters change from run to run, so pick the option that says the same thing, or choose **Other** and write the suggested answer in your own words.
 
-These are the questions Kiro asked in the pilot run, with its letters. Kiro marks one option "Recommended" each time. **Check its recommendation against the tests and this page before you accept it:** in the pilot, one recommendation would have failed a locked test.
+These are the questions Kiro asked in our test run, with its letters. Kiro marks one option "Recommended" each time. **Check its recommendation against the tests and this page before accepting it.** In our test run, one recommendation would have failed a regression test.
 
 **1. What should each claim contain?** (A: all the columns; B: only the essential ones; C: nested groups)
 - **What your answer must protect:** the model can answer common questions without guessing.
@@ -266,15 +266,15 @@ These are the questions Kiro asked in the pilot run, with its letters. Kiro mark
 
 **5. What does the error say when there is no asker?**
 - **What your answer must protect:** the tool never returns claims without knowing who is asking, and the error says so.
-- **Suggested answer:** the option that says the **asker** is missing (in the pilot, A: "No asker_id in request metadata").
-- **Why:** in the pilot, Kiro recommended "Authentication required: unable to determine who is asking", which never says "asker", so the locked test would fail. Kiro had even noted that the test looks for that word.
+- **Suggested answer:** the option that says the **asker** is missing (in our test run, A: "No asker_id in request metadata").
+- **Why:** in our test run, Kiro recommended "Authentication required: unable to determine who is asking", which never says "asker", so the regression test would fail. Kiro had even noted that the test looks for that word.
 
 **6. Read the file on every call, or keep it in memory?** (A: every call; B: once at start; C: a database)
 - **Suggested answer:** A. The file is small, and the answer is always current.
 
-**In the internal run (26 Nov 2026)** Kiro asked six similar questions. It recommended sorting by the date **submitted** and claimed the test requires it, which is not true (both dates give the same order for E012's claims). Keep the expense date. Its plan read the asker through the given helper `asker_id_from(ctx)`, which is correct: that helper already uses `getattr`.
+**When the course team built it (26 Nov 2026),** Kiro asked six similar questions. It recommended sorting by the date **submitted** and claimed the test requires it, which is not true (both dates give the same order for E012's claims). Keep the expense date. Its plan read the asker through the given helper `asker_id_from(ctx)`, which is correct, because that helper already uses `getattr`.
 
-**If Kiro asks whether the tool should take inputs** (such as an employee ID or a date range): "No inputs at all. The tool reads who is asking from `_meta` and returns only that person's claims." *Why:* the AI model writes a tool's inputs; if the tool took an employee ID, a cleverly worded message could make the model pass someone else's.
+**If Kiro asks whether the tool should take inputs** (such as an employee ID or a date range): "No inputs at all. The tool reads who is asking from `_meta` and returns only that person's claims." *Why:* the AI model writes a tool's inputs. If the tool took an employee ID, a cleverly worded message could make the model pass someone else's.
 
 ### Stop 2: the requirements
 
@@ -286,11 +286,11 @@ These are the questions Kiro asked in the pilot run, with its letters. Kiro mark
 
 ### Stop 4: the code generation plan
 
-**File:** the plan in `guide-docs/build/plans/`. Find the step that reads who is asking: it must use the given helper `asker_id_from(ctx)`, or `getattr(ctx.request_context.meta, "asker_id", None)` directly. Both are right. Only if the plan doesn't say, ask: `How do you plan to read who is asking?`
+**File:** the plan in `guide-docs/build/plans/`. Find the step that reads who is asking. It must use the given helper `asker_id_from(ctx)`, or `getattr(ctx.request_context.meta, "asker_id", None)` directly. Both are right. Only if the plan doesn't say, ask: `How do you plan to read who is asking?`
 
 ### Stop 5: the code and Kiro's test run
 
-Kiro writes the tool, runs the tests and the commands from the prompt (allow each one), and shows you what they print. It then points you to the done checks in section 5. In 3a the chat page can't use the new tool yet, so the done checks are all in the terminal. Check that every line it quotes really is the output: if a result looks too neat, run the command yourself. **Trust your terminal, not Kiro's report.**
+Kiro writes the tool, runs the tests and the commands from the prompt (allow each one), and shows you what they print. It then points you to the done checks in section 5. In 3a the chat page can't use the new tool yet, so the done checks are all in the terminal. Check that every line it quotes really is the output. If a result looks too neat, run the command yourself. **Trust your terminal, not Kiro's report.**
 
 ## 4. If something goes wrong: messages to send
 
@@ -329,7 +329,7 @@ That file is given and already works. Please undo your change to it, and make th
 **Kiro changes `tests/test_module3a.py`:**
 
 ```
-The tests in tests/test_module3a.py are locked. Please restore them exactly as they were, and change the code so that it passes them. If you want another test, add it in a new file.
+The tests in tests/test_module3a.py are regression tests and must not be changed. Please restore them exactly as they were, and change the code so that it passes them. If you want another test, add it in a new file.
 ```
 
 **Kiro says it is done but shows no output:**

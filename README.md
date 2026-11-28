@@ -7,7 +7,7 @@ The course pack for the SPIT × DeployProAI Agentic AI Placement Readiness Progr
 | Folder or file | What it is | When you use it |
 |---|---|---|
 | `student-guide/` | The guide: 00 Start here; 01, 02, 03a, 03b, 04, 05, 06 the modules; 07 Working with Kiro; 08 When you're stuck; 09 Reference | Throughout |
-| `starters/` | One starter per module: a working desk with one piece missing, the locked tests for that piece, the module checklist (what Kiro checks its work against at each stop) and Kiro's classroom workflow | At the start of each module |
+| `starters/` | One starter per module: a working desk with one piece missing, the regression tests for that piece (nobody changes them), the module checklist (what Kiro checks its work against at each stop) and Kiro's classroom workflow | At the start of each module |
 | `setup/` | `check.sh` (Mac) and `check.ps1` (Windows): is your laptop ready? | Once, before Module 1 |
 | `interview-checklist.md` | The eight interview questions your project answers, with space for your own notes | At the end of each module |
 

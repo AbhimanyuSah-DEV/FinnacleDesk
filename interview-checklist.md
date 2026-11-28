@@ -27,7 +27,7 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 | 3b | The agent | A graph: a model step, a tool step, and an edge that checks the limits | The path is fixed and testable; it can't loop forever |
 | 3b | The guard | A pattern match on staff IDs, before any AI call | No wording can reach the model with someone else's ID |
 | 4 | The rule card | A decision table, read from a file | A limit changes without a code change |
-| 4 | The duplicate check | A key made of employee, vendor and date | One lookup finds an earlier claim for the same bill |
+| 4 | The duplicate check | A set of (vendor, date) pairs from the employee's earlier claims | Each duplicate check is one lookup, however many claims there are |
 | 5 | The claim's life | A state machine: waiting, then approved or rejected | No claim can skip a step or go back |
 | 5 | Exactly once | One conditional update, with a signature (a hash) on the link | The first click wins; a changed link is refused |
 

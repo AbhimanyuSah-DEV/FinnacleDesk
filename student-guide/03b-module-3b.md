@@ -16,7 +16,7 @@
 
 **Before you start:** Module 3a is finished, tagged `module-3a` and on GitHub.
 
-**Kiro credits:** about 13 on Claude Sonnet 4.5 (12.5 in the internal run, 26 Nov 2026, with this page's answers; the pilot used 18 over 8 Kiro runs, 6.4 of them for writing and testing the code), and Kiro's own work took about 20 minutes; reading and answering at each stop adds your time.
+**Kiro credits:** about 13 on Claude Sonnet 4.5 (12.5 when the course team built it), and Kiro's own work took about 20 minutes; reading and answering at each stop adds your time.
 
 1. **Stop the desk** if it is running.
 2. **Open a terminal in `FinnacleDesk`.**
@@ -40,7 +40,7 @@
    git -C ../FinnacleDesk-Student-Pack pull
    ```
 
-5. **Close every open file in Kiro:** press **Cmd+Shift+P** (Windows: **Ctrl+Shift+P**), type `Close All Editors` and press Enter (choose **Don't Save** if Kiro asks). Kiro's File menu has no "Close All" item. *Why:* in the pilot, Module 3a's questions file was still open in a tab. The starter replaced the folder, but the tab kept the old file, so Kiro wrote its new questions into that tab and the real file stayed empty.
+5. **Close every open file in Kiro:** press **Cmd+Shift+P** (Windows: **Ctrl+Shift+P**), type `Close All Editors` and press Enter (choose **Don't Save** if Kiro asks). Kiro's File menu has no "Close All" item. *Why:* in our test run, Module 3a's questions file was still open in a tab. The starter replaced the folder, but the tab kept the old file, so Kiro wrote its new questions into that tab and the real file stayed empty.
 
 6. **Keep the last module's notes, as part of your portfolio.** Move them into `guide-history`, so Kiro starts this module fresh while the earlier notes stay in your project:
 
@@ -62,7 +62,7 @@
    git mv guide-docs guide-history/module-3a
    ```
 
-   (If Git says `guide-docs` doesn't exist, there is nothing to keep: go on to the next step.)
+   (If Git says `guide-docs` doesn't exist, there is nothing to keep, so go on to the next step.)
 
 7. **Replace your files with the Module 3b starter.** This puts our version of the claims tool in place of yours, so everyone starts 3b from the same working code. Your own tool stays safe in Git, under the `module-3a` tag. Your `.env` file, your `interview-checklist.md` and your `guide-history` are not touched.
 
@@ -90,7 +90,7 @@
    uv run pytest tests/test_module3b.py
    ```
 
-   ("12 failed")
+   You should see "12 failed".
 
 10. **Save the starting point:**
 
@@ -102,7 +102,7 @@
    git commit -m "Start Module 3b (given starter)"
    ```
 
-11. **Start a new chat in Kiro** (at the bottom of the chat box: mode **Default**, model **Claude Sonnet 4.5**, and **Accept file changes**). Click the × on the Module 3a chat's tab, so only the new chat is left.
+11. **Start a new chat in Kiro** (at the bottom of the chat box: mode **Default**, model **Claude Sonnet 4.5**, and allow file changes). Click the × on the Module 3a chat's tab, so only the new chat is left.
 
 **Check before you paste the prompt:**
 
@@ -135,7 +135,7 @@ These files are given and already work. Read them before you plan, and use them 
 - `mcp_runtime.py`: runs one message's work with a fresh MCP connection, in its own event loop. Call it as `handler.py` already does; don't open connections yourself.
 - `model_tools.py`: `list_tools(session)` lists the MCP server's tools; `call_model(contents, tools)` makes one traced Gemini call that can request tools, and returns Gemini's own reply to keep in the conversation; `call_tool(session, name, arguments, asker_id)` calls an MCP tool with the asker in `_meta`; `tool_reply()` turns tool results into Gemini's next message; `ai_step()` and `tool_step()` make the "What I did" lines.
 - `handler.py`: already calls `guard.refusal_for(text, asker_id)` first, then `agent.answer(session, text, asker_id)`. You fill those two functions.
-- `tests/test_module3b.py`: the tests your work must pass. They are locked: don't change them. If you want an extra test, add it in a new file.
+- `tests/test_module3b.py`: the tests your work must pass. They are regression tests: don't change them. If you want an extra test, add it in a new file.
 </given>
 
 <task>
@@ -174,11 +174,11 @@ Kiro stops after each stage and waits for you. At every stop:
 3. **Spot-check two PASS items yourself** in the file.
 4. **If something is wrong,** send the matching message from section 4. If nothing is wrong, send `Approve and continue.`
 
-The best question at any stop is **"How do you plan to …?"**. It makes Kiro work out the how, which is where mistakes hide.
+The best question at any stop is **"How do you plan to …?"**. It makes Kiro explain how it will do something, and that is where mistakes show up.
 
 **Kiro will ask to run commands** (about seven in this module, such as `uv run pytest tests/test_module3b.py` and the three `ask.py` checks). Read each one, and allow it if you understand it. Allow it for this one time only, never for every time. Don't allow anything you don't recognise or that would open `.env`.
 
-Kiro may first summarise the project and wait, before any questions: this is the workflow's "Start" stage. Check that the summary names the one piece you build in this module, then send `Approve and continue.`
+Kiro may first summarise the project and wait before asking any questions. This is the workflow's "Start" stage. Check that the summary names the one piece you build in this module, then send `Approve and continue.`
 
 ### Stop 1: Kiro's questions
 
@@ -186,12 +186,12 @@ Kiro may first summarise the project and wait, before any questions: this is the
 
 Kiro words its questions differently every time. Find the question that asks for the same decision, and read what your answer must protect. Pick the option that says the same thing, or choose **Other** and write the suggested answer in your own words.
 
-These are the questions Kiro asked in the pilot run. Kiro marks its own recommendation on each, sometimes with an [X] already ticked. **Check each recommendation against this page before you accept it:** in the pilot, two of them were wrong.
+These are the questions Kiro asked in our test run. Kiro marks its own recommendation on each, sometimes with an [X] already ticked. Two of the recommendations were wrong. **Check each one against this page before accepting it.**
 
 **1. How strict is the staff ID pattern?** (A: E and exactly 3 digits; B: E and 1 or more digits; C: whole words only)
 - **What your answer must protect:** "E012" and "e012" are both caught, and harmless text is not refused.
 - **Suggested answer:** Other: "The letter E, in capitals or not, followed by three or four digits, as a whole word."
-- **Why:** in the pilot, Kiro recommended B, "1 or more digits", which is looser than our staff IDs need and could refuse a harmless message. In an earlier build, "e012" slipped past a check that only looked for capitals.
+- **Why:** in our test run, Kiro recommended B, "1 or more digits", which is looser than our staff IDs need and could refuse a harmless message. In an earlier build, "e012" slipped past a check that only looked for capitals.
 
 **2. What tone for the refusal?** (A: firm and clear; B: apologetic; C: "contact Finance")
 - **What your answer must protect:** the employee understands why, and the other person's ID isn't repeated back.
@@ -207,12 +207,12 @@ These are the questions Kiro asked in the pilot run. Kiro marks its own recommen
 **5. What if a tool fails?** (A: tell the model; B: stop; C: skip it)
 - **Suggested answer:** A. The given `tool_reply()` and `tool_step()` already handle a failed tool.
 
-**6. When does the edge go back to the model?** (in the pilot, Kiro recommended checking the limit **after the tool step**)
+**6. When does the edge go back to the model?** (in our test run, Kiro recommended checking the limit **after the tool step**)
 - **What your answer must protect:** no 5th AI call, no wasted tool call, and a reply that is never lost.
 - **Suggested answer:** Other: "The model step counts the AI calls in the state. The edge runs right after the model step and only reads that count: go to the tool step if the model asked for tools and fewer than 4 calls have been made, otherwise end. After the tool step, always go back to the model."
-- **Why:** if the limit is checked after the tool step, a tool still runs at the 4th call and its result is thrown away. And LangGraph ignores any state an edge changes: in our own build, setting the reply in an edge left every reply empty.
+- **Why:** if the limit is checked after the tool step, a tool still runs at the 4th call and its result is thrown away. And LangGraph ignores any state an edge changes. In our own build, setting the reply in an edge left every reply empty.
 
-**In the internal run (26 Nov 2026)** Kiro didn't ask about the refusal's wording, chose "Access denied" itself, and done checks 4 and 5 then failed on the title. **Put the title in your answer to the staff-ID question:** title "Only your own claims", reason "You can only see your own expense claims." Kiro again recommended checking the limit after the tool step (question 6 above). Its questions file also showed a visible "Actually, let me revise" with a second list of options: answer the last version.
+**When the course team built it (26 Nov 2026),** Kiro didn't ask about the refusal's wording, chose "Access denied" itself, and done checks 4 and 5 then failed on the title. **Put the title in your answer to the staff-ID question:** title "Only your own claims", reason "You can only see your own expense claims." Kiro again recommended checking the limit after the tool step (question 6 above). Its questions file also showed a visible "Actually, let me revise", with a second list of options. Answer the last version.
 
 **If Kiro asks whether the agent should remember earlier messages:** "No, not in this module. Memory is in the full build only."
 
@@ -230,7 +230,7 @@ These are the questions Kiro asked in the pilot run. Kiro marks its own recommen
 
 ### Stop 5: the code and Kiro's test run
 
-Kiro writes the code, runs the tests and the commands from the prompt (allow each one), and shows you what they print. If a test fails, Kiro fixes the code and runs the tests again: that is the locked tests doing their job. In the pilot, they caught a function that Kiro had given the same name as a helper it imported. Check that every line it quotes really is the output. **Trust your terminal, not Kiro's report.**
+Kiro writes the code, runs the tests and the commands from the prompt (allow each one), and shows you what they print. If a test fails, Kiro fixes the code and runs the tests again. That is what regression tests are for. In our test run, they caught a function that Kiro had given the same name as a helper it imported. Check that every line it quotes really is the output. **Trust your terminal, not Kiro's report.**
 
 ## 4. If something goes wrong: messages to send
 
@@ -275,7 +275,7 @@ That file is given and already works. Please undo your change to it, and make th
 **Kiro changes `tests/test_module3b.py`:**
 
 ```
-The tests in tests/test_module3b.py are locked. Please restore them exactly as they were, and change the code so that it passes them. If you want another test, add it in a new file.
+The tests in tests/test_module3b.py are regression tests and must not be changed. Please restore them exactly as they were, and change the code so that it passes them. If you want another test, add it in a new file.
 ```
 
 **Kiro says it is done but shows no output:**
@@ -360,7 +360,7 @@ If a check fails, see page **08**, "A done check fails".
    git push
    ```
 
-Module 3 is complete. Next, go to page **04 Module 4**.
+Modules 3a and 3b are complete. Next, go to page **04 Module 4**.
 
 ---
 

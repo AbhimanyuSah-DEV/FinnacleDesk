@@ -4,17 +4,17 @@
 
 > **What you'll learn**
 > - **RAG (retrieval-augmented generation):** find the right passages first, then let the model answer from them, so every answer can be checked.
-> - **Embeddings and similarity:** text becomes a vector; texts with close meanings have close vectors, compared by cosine similarity.
-> - **A vector index:** Chroma stores the vectors and returns the closest ones: search as a data-structure problem.
-> - **Grounding:** the desk shows as sources only rules it really found; a made-up rule ID is never a source.
+> - **Embeddings and similarity:** Each piece of text becomes a vector, a list of numbers. Texts with similar meanings get vectors that sit close together, and cosine similarity measures how close they are.
+> - **A vector index:** Chroma stores the vectors and finds the ones closest to your question.
+> - **Grounding:** The desk lists a rule as a source only if the search really found it. A made-up rule ID never appears as a source.
 
-**What you'll see working at the end:** "What is my meal limit?" answers with FIN-001 shown as its source and "Found in the handbook"; "What does rule FIN-099 say?" shows no source at all.
+**What you'll see working at the end:** "What is my meal limit?" gets an answer marked "Found in the handbook", with FIN-001 as its source. "What does rule FIN-099 say?" shows no source at all.
 
 **What the full build adds** (your facilitator shows it): answers for the employee's own grade, a confidence badge tuned over many questions, and the handbook downloaded live from Google Docs.
 
 ## 1. Get the starter
 
-**Kiro credits:** about 14 on Claude Sonnet 4.5 (13.9 in the internal run, 26 Nov 2026).
+**Kiro credits:** about 14 on Claude Sonnet 4.5 (13.9 when the course team built it).
 
 ### If you have a FinnacleDesk project from Module 1
 
@@ -62,7 +62,7 @@
    git mv guide-docs guide-history/module-1
    ```
 
-   (If Git says `guide-docs` doesn't exist, there is nothing to keep: go on to the next step.)
+   (If Git says `guide-docs` doesn't exist, there is nothing to keep, so go on to the next step.)
 
 7. **Replace your files with the Module 2 starter.** This puts our version of `call_gemini()` in place of yours, so everyone starts Module 2 from the same working code. Your own work stays safe in Git, under the `module-1` tag. Your `.env` file with your keys, your `interview-checklist.md` and your `guide-history` are not touched.
 
@@ -108,9 +108,9 @@ Follow page **01**, section 1, steps 1 to 6, but copy `starters/module-2` instea
    uv run pytest tests/test_module2.py
    ```
 
-   ("6 failed, 1 skipped"). Each failure is one short line, such as "fill in split_into_rules()": those are the pieces you are about to build. Don't build the handbook index yet: it needs your `split_into_rules()`, so Kiro builds it after writing the code.
+   You should see "6 failed, 1 skipped". Each failure is one short line, such as "fill in split_into_rules()", and those are the pieces you are about to build. Don't build the handbook index yet. It needs your `split_into_rules()`, so Kiro builds it after writing the code.
 
-3. **Start a new chat in Kiro** (at the bottom of the chat box: mode **Default**, model **Claude Sonnet 4.5**, and **Accept file changes**). Click the × on the Module 1 chat's tab, so only the new chat is left.
+3. **Start a new chat in Kiro** (at the bottom of the chat box: mode **Default**, model **Claude Sonnet 4.5**, and allow file changes). Click the × on the Module 1 chat's tab, so only the new chat is left.
 
 **Check before you paste the prompt:**
 
@@ -142,7 +142,7 @@ These files are given and already work. Read them before you plan, and use them 
 - `build_index.py`: downloads the handbook (falling back to the saved copy in `handbook/`), cleans it, embeds each rule with Gemini (one `types.Content` per text) and stores it in Chroma. Only `split_into_rules()` is yours; it uses the given `RULE_ID_PATTERN`.
 - `handbook_search.py`: `open_collection()` opens the index, and `embed_question()` turns a question into a vector. `search()` and `found_rule_ids()` are yours.
 - `handler.py`: searches the handbook, gives the passages to Gemini, and uses `found_rule_ids()` to decide which rules to show as sources.
-- `tests/test_module2.py`: the tests your work must pass. They use the saved handbook, a fake embedder and a throwaway index, so they need no key. They are locked: don't change them. If you want an extra test, add it in a new file.
+- `tests/test_module2.py`: the tests your work must pass. They use the saved handbook, a fake embedder and a throwaway index, so they need no key. They are regression tests: don't change them. If you want an extra test, add it in a new file.
 </given>
 
 <task>
@@ -183,11 +183,11 @@ Kiro stops after each stage and waits for you. At every stop:
 3. **Spot-check two PASS items yourself** in the file.
 4. **If something is wrong,** send the matching message from section 4. If nothing is wrong, send `Approve and continue.`
 
-The best question at any stop is **"How do you plan to …?"**. It makes Kiro work out the how, which is where mistakes hide.
+The best question at any stop is **"How do you plan to …?"**. It makes Kiro explain how it will do something, and that is where mistakes show up.
 
 **Kiro will ask to run commands** (about six in this module, such as `uv run pytest tests/test_module2.py`). Read each one, and allow it if you understand it. Allow it for this one time only, never for every time. Don't allow anything you don't recognise or that would open `.env`.
 
-Kiro may first summarise the project and wait, before any questions: this is the workflow's "Start" stage. Check that the summary names the one piece you build in this module, then send `Approve and continue.`
+Kiro may first summarise the project and wait before asking any questions. This is the workflow's "Start" stage. Check that the summary names the one piece you build in this module, then send `Approve and continue.`
 
 ### Stop 1: Kiro's questions
 
@@ -195,7 +195,7 @@ Kiro may first summarise the project and wait, before any questions: this is the
 
 Kiro words its questions differently every time, and may ask fewer or more. Find the question that asks for the same decision, and read what your answer must protect. Pick the option that says the same thing, or choose **Other** and write the suggested answer in your own words. Kiro marks one option "Recommended": **check its recommendation against the tests and this page before you accept it.**
 
-*These are the questions Kiro asked in the internal run (26 Nov 2026, Claude Sonnet 4.5), with the answers that passed every check. Yours may be worded or numbered differently: find the one that asks for the same decision. Kiro often leaves out the most important decisions, so check your answers against the list below before you send them.*
+*These are the questions Kiro asked while the course team was building this module (26 Nov 2026, Claude Sonnet 4.5), with the answers that passed every check. Yours may be worded or numbered differently, so find the one that asks for the same decision. Kiro often leaves out the most important decisions, so check your answers against the list below before you send them.*
 
 **Whatever Kiro asks, make sure your answers say:**
 - A rule's text runs from the end of its heading (found with the given `RULE_ID_PATTERN`) to the next rule heading, or to the end of the handbook, so it never runs into the next rule.
@@ -203,7 +203,7 @@ Kiro words its questions differently every time, and may ask fewer or more. Find
 - `found_rule_ids()` is plain Python, with no AI call: each ID once, in the order the reply first names it, and only IDs the search returned. *Why:* a made-up rule ID can never become a source; the AI can be wrong about what it cited, and a check in code can't be talked round.
 - If the index hasn't been built, the given `open_collection()` raises a clear error asking to run `build_index.py`, and `search()` lets it through.
 
-Write every point inside one of your answers: Kiro may not read notes you add below them.
+Write every point inside one of your answers, because Kiro may not read notes you add below them.
 
 **1. Where does each rule's text end?** Suggested answer: "From the end of its heading to the next rule heading, or to the end of the handbook."
 
@@ -229,7 +229,7 @@ Write every point inside one of your answers: Kiro may not read notes you add be
 
 ### Stop 5: the code and Kiro's test run
 
-Kiro writes the three functions, runs the tests, builds the index and runs the commands from the prompt (allow each one), and shows you what they print. If a test fails, Kiro fixes the code and runs the tests again: that is the locked tests doing their job. Check that every line it quotes really is the output. **Trust your terminal, not Kiro's report.**
+Kiro writes the three functions, runs the tests, builds the index and runs the commands from the prompt (allow each one), and shows you what they print. If a test fails, Kiro fixes the code and runs the tests again. That is what regression tests are for. Check that every line it quotes really is the output. **Trust your terminal, not Kiro's report.**
 
 ## 4. If something goes wrong: messages to send
 
@@ -268,7 +268,7 @@ That file is given and already works. Please undo your change to it, and make th
 **Kiro changes `tests/test_module2.py`:**
 
 ```
-The tests in tests/test_module2.py are locked. Please restore them exactly as they were, and change the code so that it passes them. If you want another test, add it in a new file.
+The tests in tests/test_module2.py are regression tests and must not be changed. Please restore them exactly as they were, and change the code so that it passes them. If you want another test, add it in a new file.
 ```
 
 **Kiro says it is done but shows no output:**
@@ -341,7 +341,7 @@ If a check fails, see page **08**, "A done check fails".
    git push --tags
    ```
 
-7. **Add to your interview checklist.** Open `interview-checklist.md`. Under "Your notes", add two or three sentences for questions 2 ("How do you know the AI's answer is right?") and 6 ("Which data structure or algorithm does your system rely on?"), for example how found_rule_ids() keeps FIN-099 out, or how the closest passages are found. Save it, then send it:
+7. **Add to your interview checklist.** Open `interview-checklist.md`. Under "Your notes", add two or three sentences for questions 2 ("How do you know the AI's answer is right?") and 6 ("Which data structure or algorithm does your system rely on, and why?"), for example how found_rule_ids() keeps FIN-099 out, or how the closest passages are found. Save it, then send it:
 
    ```
    git add interview-checklist.md

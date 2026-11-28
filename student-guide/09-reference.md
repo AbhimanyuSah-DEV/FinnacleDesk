@@ -5,8 +5,8 @@
 | Word | Meaning |
 |---|---|
 | **Kiro** | The coding assistant that writes and tests the code for you. |
-| **Credit** | Kiro's unit of use. A free account has 50 a month; each module uses about 7 to 14 on Claude Sonnet 4.5 (the whole course about 70 in the internal run). |
-| **Default, Claude Sonnet 4.5 and Accept file changes** | Kiro's chat mode, model and file-change setting, all at the bottom of the chat box. Use mode **Default** (Kiro's free-form chat; older versions called it Vibe), model **Claude Sonnet 4.5** (open the model menu and check it is chosen; switch to **Auto**, which costs fewer credits, only if page 08 or your facilitator says so), and **Accept file changes** (Kiro edits files without asking but asks before running a command; older versions had an Autopilot switch for this). |
+| **Credit** | Kiro's unit of use. A free account has 50 a month; each module uses about 7 to 14 on Claude Sonnet 4.5 (the whole course about 70 when the course team built it). |
+| **Default, Claude Sonnet 4.5 and allow file changes** | Kiro's chat mode, model and file-change setting, all at the bottom of the chat box. Use mode **Default** (Kiro's free-form chat; older versions called it Vibe), model **Claude Sonnet 4.5** (open the model menu and check it is chosen; switch to **Auto**, which costs fewer credits, only if page 08 or your facilitator says so), and set it to allow file changes (Kiro edits files without asking but asks before running a command; older versions had an Autopilot switch for this). |
 | **Files-changed bar** | After Kiro edits files, a bar above the chat box shows "N files changed · View changes · Revert changes". Leave it alone. **Never click Revert changes:** it undoes Kiro's work. |
 | **G.U.I.D.E.** | The step-by-step method Kiro follows, stopping after each stage for your review. |
 | **`guide-docs`** | The folder where Kiro keeps one module's questions, requirements, plan, design, test results and progress. |
@@ -15,26 +15,26 @@
 | **Terminal** | The window where you type commands: Terminal on a Mac, PowerShell on Windows. |
 | **Desk, server** | The program on your laptop that answers the chat page's messages. You start it with `uv run main.py`. |
 | **Chat page** | The page you open in your browser at `http://127.0.0.1:8000` to talk to your desk. It is given to you in `ui/`. |
-| **`127.0.0.1`, port** | `127.0.0.1` means "this laptop" (so does `localhost`, but use the number: another program can hold `localhost:8000`); the port (8000) is the door the desk listens at. Nobody outside your laptop can reach it. |
-| **Request, response, JSON** | The chat page sends the desk a request and gets a response back; both are written as JSON, a simple text format of names and values. |
+| **`127.0.0.1`, port** | `127.0.0.1` means "this computer". `localhost` means the same thing. Use the number because another program can hold `localhost:8000`. The port (8000) is the door the desk listens at. Nobody outside your laptop can reach it. |
+| **Request, response, JSON** | The chat page sends the desk a request and gets a response back. Both are written as JSON, a simple text format of names and values. |
 | **History** | The earlier turns of a conversation. The chat page keeps them and sends them with every message, so the desk itself keeps no conversations. |
 | **Steps** | The list under each reply that shows what the desk did: AI calls, searches, tool calls and checks. |
 | **`.env` file** | A private file in your project folder that holds your keys and settings. Git never saves it. Never share it. |
 | **API key** | A password that lets your program use a service, such as Gemini or LangSmith. |
-| **Token (in LangSmith)** | A different meaning: the unit an AI model counts and charges for, roughly three-quarters of a word. |
+| **Token (in LangSmith)** | The unit an AI model counts and charges for. One token is often roughly three-quarters of an English word. |
 | **Handbook index** | The searchable copy of the handbook that Module 2 builds. |
 | **CSV file** | A simple table stored as text, with commas between the values. |
-| **Git, commit** | Git keeps the history of your work; a commit is one saved version. |
+| **Git, commit** | Git keeps the history of your work. A commit is one saved version. |
 | **"Working tree clean"** | Git's way of saying every change is saved in a commit. |
-| **Tag** | A permanent label on one commit, such as `module-3`, with a one-line description. |
-| **GitHub, repository** | GitHub keeps a copy of your project online; a repository is that copy. |
+| **Tag** | A permanent label on one commit, such as `module-3a`, with a one-line description. |
+| **GitHub, repository** | GitHub keeps a copy of your project online. A repository is that copy. |
 | **Remote, `origin`** | Your GitHub copy, as Git names it in your project. |
 | **Branch, `main`** | A line of history. You use only one, called `main`. |
 | **Push** | Sending your new commits and tags to GitHub. |
-| **GitHub Actions, workflow** | GitHub's service that runs your checks on every push; a workflow is the file that tells it what to run. |
+| **GitHub Actions, workflow** | GitHub's service that runs your checks on every push. A workflow is the file that tells it what to run. |
 | **Eval** | An automatic check that the desk made the right decision for one case. |
 | **Recording, replay** | Saving the AI's answers once, then reusing them, so the checks are free and give the same result every time. |
-| **LangSmith, trace** | A website that records every step your desk takes; a trace is the record of one message. |
+| **LangSmith, trace** | A website that records every step your desk takes. A trace is the record of one message. |
 
 ## The terminal
 
@@ -47,7 +47,7 @@
 
 ## Starting your desk
 
-Module 1, section 5, "Starting your desk", shows how. Every module starts it the same way: `uv run main.py` in a terminal in `FinnacleDesk`, then `http://127.0.0.1:8000` in your browser.
+Module 1, section 5, shows how. Every module starts it the same way: `uv run main.py` in a terminal in `FinnacleDesk`, then `http://127.0.0.1:8000` in your browser.
 
 ## Reading LangSmith
 
@@ -92,7 +92,7 @@ Then, on both:
 git pull
 ```
 
-It prints the files that changed, or "Already up to date." You don't copy anything into your project here: each module's setup copies its own checklist ("Get the latest checklist"). This changes only the course pack, never your `FinnacleDesk` project. If it says you have local changes, you edited a pack file by mistake: tell your facilitator.
+It prints the files that changed, or "Already up to date." You don't copy anything into your project here: each module's starter brings its own checklist. This changes only the course pack, never your `FinnacleDesk` project. If it says you have local changes, you edited a pack file by mistake: tell your facilitator.
 
 ## Reading an earlier module
 

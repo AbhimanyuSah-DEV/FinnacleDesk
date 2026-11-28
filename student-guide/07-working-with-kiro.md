@@ -21,9 +21,9 @@ Please check this stage against its section of the module's checklist and list e
 
 1. Open the questions file Kiro names (in `guide-docs/discover/requirements/`).
 2. For each question, find the matching one on the module page and read **what your answer must protect**.
-3. Kiro marks one option "Recommended". **Check it against the module page and the tests before you accept it.** In the Module 3 pilot, three of Kiro's recommendations were wrong.
+3. Kiro marks one option "Recommended". **Check it against the module page and the tests before you accept it.** In our test run of Module 3, three of Kiro's recommendations were wrong.
 4. Write your answer after each `[Answer]:`, for example `[Answer]: A`, or `[Answer]: Other: …` in your own words.
-5. Read all your answers together: do they make sense as one design?
+5. Read all your answers together, and check that they make sense as one design.
 6. Save the file (**Cmd+S** or **Ctrl+S**), then send:
 
    ```
@@ -37,25 +37,25 @@ Please check this stage against its section of the module's checklist and list e
 3. If it is right, send `Approve and continue.`
 4. If something is wrong, send the matching message from the module page, or `Request changes:` and what to change.
 
-The best question at any stop is **"How do you plan to …?"**: it makes Kiro work out the how, which is where mistakes hide.
+The best question at any stop is **"How do you plan to …?"**. It makes Kiro explain how it will do something, and that is where mistakes show up.
 
-## The tests are locked
+## Nobody changes the regression tests
 
-Each starter has tests that fail until your piece is right. **Neither you nor Kiro changes them.** If you want another test, add it in a new file. If Kiro edits a locked test, send the module page's "Kiro changes the tests" message.
+Each starter has tests that fail until your piece is right. **Neither you nor Kiro changes them.** If you want another test, add it in a new file. If Kiro edits a regression test, send the module page's "Kiro changes the tests" message.
 
-**Trust your terminal, not Kiro's report:** when Kiro says a test passed, run it yourself in the done checks.
+**Trust your terminal, not Kiro's report.** When Kiro says a test passed, run it yourself in the done checks.
 
 ## When Kiro asks to run a command
 
 Kiro asks before it runs a command (tests, `ask.py`, `check.py`, Git). Read each one before you choose.
 
 - Allow each command once if you understand it.
-- Never allow a command for always: Kiro would then run it again later without asking you.
+- Never allow a command for always. Kiro would then run it again later without asking you.
 - Don't allow any command that would show your `.env` file or part of a key, for example one with `cat .env` or `grep … .env`, and any command you don't recognise. Kiro only needs to know whether a key is there, never to see it.
 
 ## Every message costs credits
 
-Each message you send Kiro uses credits, even "ok" or "thanks". In the Module 3 pilot, Module 3a used about 10 credits and Module 3b about 18; a free account has 50 a month. Send only the messages the module page gives, and start each module in a new chat.
+Each message you send Kiro uses credits, even "ok" or "thanks". When the course team built the course, Module 3a used about 10 credits and Module 3b used about 13. A free account gets 50 credits a month. Send only the messages the module page gives, and start each module in a new chat.
 
 ---
 

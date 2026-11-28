@@ -17,8 +17,9 @@
 ## Code and test run
 - [ ] **Must** `uv run pytest tests/test_module5.py`: all passed (quote the summary line).
 - [ ] **Must** `uv run pytest`: every earlier test still passes.
-- [ ] **Must** `uv run approvals.py list` shows a waiting claim with its Approve and Reject links (file RC-10 as E013 first, if none is waiting).
-- [ ] **Must** `uv run approvals.py decide "<approve link>"` prints "Decision recorded: approved", and the same command again prints "Decision already recorded".
+- [ ] **Must** The next two checks run on a copy of `data/claims.db` in a new folder outside the project, with `FINNACLE_DB_PATH` set to the copy for these commands only, so no real claim is changed.
+- [ ] **Must** `uv run approvals.py list` shows a waiting claim with its Approve and Reject links (file RC-10 as E013 first, in the copy, if none is waiting).
+- [ ] **Must** `uv run approvals.py decide "<approve link>"` prints "Decision recorded: approved", and the same command again prints "Decision already recorded". Then `FINNACLE_DB_PATH` is unset, the copy's folder is deleted, and `data/claims.db` is unchanged.
 - [ ] **Must** `uv run check.py`: every line PASS.
 
 ## Finish

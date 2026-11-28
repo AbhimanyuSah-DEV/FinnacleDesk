@@ -40,7 +40,7 @@ Send:
 The last step failed. Please read the error, fix it, and continue.
 ```
 
-**Why:** Kiro can read the error itself; you only need to point it back to it. **Check:** the terminal output shown in Kiro's chat.
+**Why:** Kiro can read the error message. You only need to show it where the error appears. **Check:** the terminal output shown in Kiro's chat.
 
 ## Kiro wants to run a command that shows your keys
 
@@ -64,13 +64,13 @@ The file you just wrote is empty when I open it. Please write it again, then tel
 
 ## Kiro shows "Failed to save '…': The content of the file is newer"
 
-An editor tab holds an older copy of the file than the one on disk. Look at the tab: if it shows what Kiro has just written (for example the new questions), click **Overwrite** to save it to disk. If you are not sure, click the × on the message, close the tab, choose **Don't Save**, and ask Kiro to write the file again. If Kiro then wants to delete the file with `rm`, click **Deny**. To avoid this, close all editor tabs before you copy a starter (**Cmd+Shift+P**, Windows **Ctrl+Shift+P**, then `Close All Editors`).
+An editor tab holds an older copy of the file than the one on disk. Look at the tab. If it shows what Kiro has just written (for example the new questions), click **Overwrite** to save it to disk. If you are not sure, click the × on the message, close the tab, choose **Don't Save**, and ask Kiro to write the file again. If Kiro then wants to delete the file with `rm`, click **Deny**. To avoid this, close all editor tabs before you copy a starter (**Cmd+Shift+P**, Windows **Ctrl+Shift+P**, then `Close All Editors`).
 
 ## The chat page shows "Not Found", a blank page or someone else's page
 
 Check, in this order:
 1. **The address:** it must be `http://127.0.0.1:8000`, not `localhost`. Another program can hold `localhost:8000` (in a rehearsal, an old Chroma server did).
-2. **The desk is running:** its terminal shows `Uvicorn running on http://127.0.0.1:8000`. If it says the address is already in use, another program holds port 8000: tell your facilitator.
+2. **The desk is running:** its terminal shows `Uvicorn running on http://127.0.0.1:8000`. If it says the address is already in use, another program holds port 8000, so tell your facilitator.
 3. **The desk serves the page:** run `uv run check.py`. Its line "GET / returns the chat page" must say PASS.
 
 ## A done check fails
@@ -83,11 +83,13 @@ Done check failed: [what you did] → [what happened instead]. Please find the c
 
 For example: `Done check failed: I sent RC-07 and replied yes → it was approved instead of refused as a duplicate. Please find the cause, fix it, and tell me what you changed.`
 
-**Why this wording:** describe what you saw, not how to fix it. Kiro finds the cause in its own code. **Check first:** `uv run check.py` (which link is broken), the steps under the reply in the chat page, the desk's terminal (errors), and LangSmith (what each step did).
+**Why this wording:** describe what you saw, and leave the fix to Kiro. Kiro finds the cause in its own code. **Check first:** `uv run check.py` (which link is broken), the steps under the reply in the chat page, the desk's terminal (errors), and LangSmith (what each step did).
 
 **Never paste a key to Kiro.** Before you paste a command, a log or a screenshot into Kiro's chat, check that it shows no key. `uv run check.py` never prints one, so its output is always safe to paste.
 
 ## After Module 6, an eval fails with "missing recording"
+
+Don't record during Module 6. If one of your two new cases fails with "missing recording", check the case against the prompt on page 06, and ask your facilitator. The message below is only for after Module 6, when you have changed a prompt or the handbook.
 
 A change to a prompt or to the handbook changes what is sent to the AI, so the old recordings no longer match. Send:
 
@@ -100,18 +102,18 @@ The evals fail with a missing recording after my last change. Please record the 
 Your Kiro credits are used up. Tell your facilitator. Then:
 1. In Kiro, sign out (click your account icon, at the bottom left, and choose **Sign out**).
 2. Sign in with another Kiro account.
-3. Open the **same folder**, start a **new chat** (at the bottom of the chat box: mode **Default**, model **Claude Sonnet 4.5**, and **Accept file changes**), and send the resume message.
+3. Open the **same folder**, start a **new chat** (at the bottom of the chat box: mode **Default**, model **Claude Sonnet 4.5**, and allow file changes), and send the resume message.
 
 
 ## Kiro shows "Working…" for several minutes, and nothing new appears
 
-The most likely cause is Kiro's hourly limit on how fast an account can use credits. Kiro shows no message about it; it just waits. In the internal run this happened after about 22 credits in 75 minutes, and Kiro carried on by itself about 10 minutes later.
+The most likely cause is Kiro's hourly limit on how fast an account can use credits. Kiro shows no message about it. It just waits. When the course team built the course, this happened after about 22 credits in 75 minutes, and Kiro carried on by itself about 10 minutes later.
 
-1. **Wait 10 minutes.** Don't type anything: a new message cancels what Kiro is doing.
+1. **Wait 10 minutes.** Don't type anything while Kiro is working. A new message cancels the work in progress.
 2. If nothing has moved after 15 minutes, click **Cancel** (on the right of **Working…**, just above the chat box), wait one minute, and send the resume message.
 3. If it still doesn't move, quit Kiro and open it again (it may update itself first), open the **same folder**, start a **new chat**, and send the resume message.
 
-Tell your facilitator if it happens more than once: pacing the class avoids it, and your facilitator may switch the class to the cheaper **Auto** model.
+Tell your facilitator if it happens more than once. Pacing the class helps avoid it, and your facilitator may switch the class to the cheaper **Auto** model.
 
 ## Kiro summarised the project and is waiting, before asking any questions
 
@@ -143,11 +145,11 @@ Don't move `guide-docs` into `guide-history` yet. Go back to that module's "Fini
 
 ## `git push` is refused, or asks for a password
 
-Run `gh auth login` again (page **00 Start here**, "Set up your workspace", step 3). If it still fails, check the address with `git remote -v`: it must be your own repository's address. Then ask your facilitator.
+Run `gh auth login` again (page **00 Start here**, "Set up your workspace", step 3). In Module 6, if the refusal mentions a workflow file (`.github/workflows/evals.yml`), run `gh auth refresh -s workflow` from the same step, because `gh auth login` alone doesn't give Git permission to push that file. If it still fails, check the address with `git remote -v`: it must be your own repository's address. Then ask your facilitator.
 
 ## Your module isn't working, and time is running out
 
-Commit what you have (`git add -A`, then `git commit -m "Module N: work in progress"`), so nothing is lost, and tell your facilitator. You don't need your piece to work to go on: the next module's starter brings the course team's working version of everything before it, so you start the next module from working code like everyone else. Ask your facilitator to go through your piece with you later, using the module's locked tests.
+Commit what you have (`git add -A`, then `git commit -m "Module N: work in progress"`), so nothing is lost, and tell your facilitator. You don't need your piece to work to go on. The next module's starter brings the course team's working version of everything before it, so you start the next module from working code like everyone else. Ask your facilitator to go through your piece with you later, using the module's regression tests.
 
 ---
 

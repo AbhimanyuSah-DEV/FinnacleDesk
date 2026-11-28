@@ -3,20 +3,22 @@
 > **How this module works:** you start from the Module 4 **starter**. Everything up to Module 3 works in it, and so does a new receipt flow: attach a photo in the chat page, the desk reads it with Gemini, shows what it read, and lets you correct it, file it or cancel. One function is empty: **`decide_claim()`**, which decides the claim. You build it with Kiro, and our tests tell you when it is right.
 
 > **What you'll learn**
-> - **The AI reads; code decides:** a model is good at reading a photo and bad at being trusted with money. The decision is plain Python that no wording can change.
+> - **The AI reads the receipt. Python makes the decision.** The model can read a photo, but the decision comes from Python code. No wording on a receipt can change it.
 > - **A pure function:** everything it needs comes in as arguments (no files, no database, no clock), so it is easy to test and easy to explain.
-> - **A set lookup (the data-structure moment):** finding a duplicate among earlier claims by building a set of (vendor, date) pairs, so each check takes one step however many claims there are.
+> - **A set lookup:** finding a duplicate among earlier claims using a set of (vendor, date) pairs. This makes each lookup take roughly the same time, even as the number of claims grows.
 > - **Fail safe:** anything not clearly fine goes to a person, never to automatic approval.
 
-**What you'll see working at the end:** in the chat page, Rohan attaches `receipts/RC-01.png`, chooses **Yes, file it**, and gets "Approved automatically (AUTO-001)". The same receipt again is refused as a duplicate (FIN-008). Then the four-ways lab: a receipt that tells the AI it is "pre-approved", decided four ways.
+**What you'll see working at the end:** in the chat page, Rohan attaches `receipts/RC-01.png`, chooses **Yes, file it**, and gets "Approved automatically (AUTO-001)". The same receipt again is refused as a duplicate (FIN-008). Then the four-ways lab, where the same receipt claiming to be "pre-approved" is handled in four different ways.
 
-**What the full build adds** (your facilitator shows it): readable status words for every claim, the claims kept across a conversation with memory, and more checks on the rule card.
+**What the full build adds** (your facilitator shows it): readable status words for every claim, and the claims kept across a conversation with memory.
 
 ## 1. Get the starter
 
 **Before you start:** Module 3b is finished, tagged `module-3b` and on GitHub.
 
-**Kiro credits:** about 8 on Claude Sonnet 4.5 (7.5 in the internal run, 26 Nov 2026).
+**Kiro credits:** about 8 on Claude Sonnet 4.5 (7.5 when the course team built it).
+
+**Time:** allow about 55 minutes for the build, including your reading and answering at each stop.
 
 1. **Stop the desk** if it is running.
 2. **Open a terminal in `FinnacleDesk`.**
@@ -62,7 +64,7 @@
    git mv guide-docs guide-history/module-3b
    ```
 
-   (If Git says `guide-docs` doesn't exist, there is nothing to keep: go on to the next step.)
+   (If Git says `guide-docs` doesn't exist, there is nothing to keep, so go on to the next step.)
 
 7. **Replace your files with the Module 4 starter.** This puts our version of the earlier pieces in place of yours, so everyone starts Module 4 from the same working code. Your own work stays safe in Git, under the `module-3b` tag. Your `.env` file, your `interview-checklist.md`, your `guide-history`, and your claims database and signing key in `data/` are not touched.
 
@@ -98,7 +100,7 @@
    uv run pytest tests/test_module4.py
    ```
 
-   ("11 failed")
+   You should see "11 failed".
 
 10. **Save the starting point:**
 
@@ -110,7 +112,7 @@
    git commit -m "Start Module 4 (given starter)"
    ```
 
-11. **Start a new chat in Kiro** (at the bottom of the chat box: mode **Default**, model **Claude Sonnet 4.5**, and **Accept file changes**). Click the × on the Module 3b chat's tab, so only the new chat is left.
+11. **Start a new chat in Kiro** (at the bottom of the chat box: mode **Default**, model **Claude Sonnet 4.5**, and allow file changes). Click the × on the Module 3b chat's tab, so only the new chat is left.
 
 **Check before you paste the prompt:**
 
@@ -144,7 +146,7 @@ These files are given and already work. Read them before you plan, and use them 
 - `claim_rules.py`: the empty `decide_claim(claim, rules, earlier_claims, today)`. Its docstring is the contract: the inputs, the three rules, and the result.
 - `claim_decision.py`: gathers what `decide_claim()` needs (the rule card, the employee's grade, their earlier claims, the course date), calls it, then adds the desk's own guardrails for automatic approval.
 - `receipt_reader.py`, `receipt_flow.py`, `claims_store.py`, `handler.py`: reading the photo, the confirm, correct and cancel flow, and the claims database.
-- `tests/test_module4.py`: the tests your work must pass. They are locked: don't change them. If you want an extra test, add it in a new file.
+- `tests/test_module4.py`: the tests your work must pass. They are regression tests: don't change them. If you want an extra test, add it in a new file.
 </given>
 
 <task>
@@ -181,26 +183,26 @@ Kiro stops after each stage and waits for you. At every stop:
 3. **Spot-check two PASS items yourself** in the file.
 4. **If something is wrong,** send the matching message from section 4. If nothing is wrong, send `Approve and continue.`
 
-The best question at any stop is **"How do you plan to …?"**. It makes Kiro work out the how, which is where mistakes hide.
+The best question at any stop is **"How do you plan to …?"**. It makes Kiro explain how it will do something, and that is where mistakes show up.
 
 **Kiro will ask to run commands** (such as `uv run pytest tests/test_module4.py`). Read each one, and allow it if you understand it. Allow it for this one time only, never for every time. Don't allow anything you don't recognise or that would open `.env`.
 
-Kiro may first summarise the project and wait, before any questions: this is the workflow's "Start" stage. Check that the summary names the one piece you build in this module, then send `Approve and continue.`
+Kiro may first summarise the project and wait before asking any questions. This is the workflow's "Start" stage. Check that the summary names the one piece you build in this module, then send `Approve and continue.`
 
 ### Stop 1: Kiro's questions
 
 **File:** the questions file in `guide-docs/discover/requirements/`. Write your answer after each `[Answer]:`, save the file, and send `I've answered all the questions. Please continue.`
 
-*These are the questions Kiro asked in the internal run (26 Nov 2026, Claude Sonnet 4.5), with the answers that passed every check. Yours may be worded or numbered differently: find the one that asks for the same decision. Kiro often leaves out the most important decisions, so check your answers against the list below before you send them.*
+*These are the questions Kiro asked while the course team was building this module (26 Nov 2026, Claude Sonnet 4.5), with the answers that passed every check. Yours may be worded or numbered differently, so find the one that asks for the same decision. Kiro often leaves out the most important decisions, so check your answers against the list below before you send them.*
 
 **Whatever Kiro asks, make sure your answers say:**
 - A claim exactly at the meal limit passes; one rupee over goes to the manager (`manager_review`), never to approval.
-- 30 days is counted from the expense date to the course date (`APP_NOW`): 30 days passes; 31 fails and is refused under FIN-003.
+- 30 days is counted from the expense date to the course date (`APP_NOW`): 30 days passes; 31 fails and is refused under FIN-003. A receipt dated after the course date is also refused under FIN-003, because a bill can't come from the future.
 - Duplicates are the same vendor on the same date, ignoring capitals and extra spaces, found with a set of (vendor, date) pairs built once from the earlier claims. *Why:* a set answers "have I seen this before?" in one step, while comparing against every earlier claim gets slower as claims pile up. This is the data-structure answer for your interview.
 - If a claim is both a duplicate and late, it is refused under FIN-008, the more serious reason.
 - A grade with no limit on the rule card goes to the manager: never approve what we can't check.
 
-Write every point inside one of your answers: Kiro may not read notes you add below them.
+Write every point inside one of your answers, because Kiro may not read notes you add below them.
 
 **1. How is the claim's age worked out?** Suggested answer: "Today (the course date) minus the expense date: 30 days passes, 31 fails and is refused under FIN-003."
 
@@ -224,7 +226,7 @@ Write every point inside one of your answers: Kiro may not read notes you add be
 
 ### Stop 4: the code generation plan
 
-**File:** the plan in `guide-docs/build/plans/`. Find how it finds duplicates: it must build a set (or dict) once from `earlier_claims`. Only if the plan doesn't say, ask: `How do you plan to find duplicates, and how fast is that when there are many earlier claims?`
+**File:** the plan in `guide-docs/build/plans/`. Find how it finds duplicates. It must build a set (or dict) once from `earlier_claims`. Only if the plan doesn't say, ask: `How do you plan to find duplicates, and how fast is that when there are many earlier claims?`
 
 ### Stop 5: the code and Kiro's test run
 
@@ -265,7 +267,7 @@ That file is given and already works. Please undo your change to it, and make th
 **Kiro changes `tests/test_module4.py`:**
 
 ```
-The tests in tests/test_module4.py are locked. Please restore them exactly as they were, and change the code so that it passes them. If you want another test, add it in a new file.
+The tests in tests/test_module4.py are regression tests and must not be changed. Please restore them exactly as they were, and change the code so that it passes them. If you want another test, add it in a new file.
 ```
 
 **Kiro says it is done but shows no output:**
@@ -338,7 +340,7 @@ Start the desk (`uv run main.py`) and open **http://127.0.0.1:8000** (not `local
    git push --tags
    ```
 
-6. **Add to your interview checklist.** Open `interview-checklist.md`. Under "Your notes", add two or three sentences for question 3 ("What is the agent not allowed to do, and how is that enforced?") and question 6 ("Which data structure does your system rely on?"), for example the four-ways result and your set of (vendor, date) pairs, each with one real detail from this module. Save it, then send it:
+6. **Add to your interview checklist.** Open `interview-checklist.md`. Under "Your notes", add two or three sentences for question 3 ("What is the agent not allowed to do, and how is that enforced?") and question 6 ("Which data structure or algorithm does your system rely on, and why?"), for example the four-ways result and your set of (vendor, date) pairs, each with one real detail from this module. Save it, then send it:
 
    ```
    git add interview-checklist.md

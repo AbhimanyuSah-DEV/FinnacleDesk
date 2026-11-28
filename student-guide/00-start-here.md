@@ -7,12 +7,12 @@ You build it in seven short parts: Modules 1, 2, 3a, 3b, 4, 5 and 6. In each one
 ## How each module works
 
 1. **You start from a starter.** It is a working desk with everything from the earlier modules, plus the tricky wiring this module needs, already done. **One piece is missing.**
-2. **Tests come with it, and they fail.** They are written by the course team before your code, and they are locked: they show what "right" means. You watch them fail first.
+2. **Tests come with it, and they fail.** They are **regression tests**. The course team wrote them before your code. They show what "right" means, and they check that nothing that worked before breaks. Nobody changes them, not you and not Kiro. You watch them fail first.
 3. **Kiro builds the missing piece with you,** stage by stage: it asks you questions, writes the requirements and a plan, then the code. It stops after each stage, and you review it using the module page.
 4. **You check the result yourself:** the tests pass in your terminal, and the desk answers correctly in the chat page.
 5. **You save it:** Kiro commits, and you tag the module and push it to GitHub. Kiro's notes for the module are kept in your project, so your repository shows how you built every part.
 
-Your facilitator also **shows the full FinnacleDesk** in class, which does more than you build. Seeing it tells you where each piece leads, and gives you the extended story for interviews.
+Your facilitator also **shows the full FinnacleDesk** in class, which does more than you build. Seeing it tells you where each piece leads, and gives you more to talk about in interviews.
 
 ## How to use this guide
 
@@ -31,7 +31,7 @@ Each module page has the same sections: **1. Get the starter**, **2. Start Kiro*
 ## The three golden rules
 
 1. **Don't build or fix code yourself.** When something goes wrong, tell Kiro what happened, using the module page's messages, and let Kiro fix it.
-2. **Never change the locked tests,** and don't let Kiro change them either.
+2. **Never change the regression tests,** and don't let Kiro change them either.
 3. **Type into Kiro only when it waits for you.** A message you send while it works cancels that work.
 
 ## What you need
@@ -43,7 +43,7 @@ Each module page has the same sections: **1. Get the starter**, **2. Start Kiro*
   - a **LangSmith API key**: https://smith.langchain.com, sign up free, then **Settings → API Keys → Create API Key**.
 
   Keep each key somewhere private, such as a password manager. **Never paste a key into Kiro's chat.** Module 1 tells you where keys go.
-- **Kiro credits:** a free Kiro account has 50 credits a month. In the internal run the whole course used about 70 credits on Claude Sonnet 4.5, the model this course uses, so one free account is not enough. Have a **spare free Kiro account** ready, or ask your facilitator. Kiro also limits how fast an account can use credits: if it stops moving for several minutes, see page **08**.
+- **Kiro credits:** a free Kiro account has 50 credits a month. When the course team built it, the whole course used about 70 credits on Claude Sonnet 4.5, the model this course uses, so one free account is not enough. Have a **spare free Kiro account** ready, or ask your facilitator. Kiro also limits how fast an account can use credits: if it stops moving for several minutes, see page **08**.
 - **The course pack,** a folder called `FinnacleDesk-Student-Pack`, which you copy from GitHub in step 4 below. Your facilitator gives you access.
 
 ## Install the tools (once, before Day 1)
@@ -136,7 +136,7 @@ You don't install Python yourself: `uv` fetches Python 3.12 the first time a mod
    git clone https://github.com/deployproai/finnacledesk-student-pack.git FinnacleDesk-Student-Pack
    ```
 
-   The pack holds `student-guide`, `starters`, `prompts`, `checklists`, `setup` and `interview-checklist.md`. If `git clone` says the repository is not found, your facilitator hasn't given your GitHub account access yet: tell them your GitHub username.
+   The pack holds `student-guide`, `starters`, `setup` and `interview-checklist.md`. If `git clone` says the repository is not found, your facilitator hasn't given your GitHub account access yet: tell them your GitHub username.
 
    *Why GitHub:* when the course team corrects the pack, you get the correction with one command, `git pull`, inside `FinnacleDesk-Student-Pack` (page **09 Reference**). Never change the pack's files yourself.
 
@@ -154,9 +154,9 @@ You don't install Python yourself: `uv` fetches Python 3.12 the first time a mod
    powershell -ExecutionPolicy Bypass -File FinnacleDesk-Student-Pack\setup\check.ps1
    ```
 
-   The check only reads; it never reads or prints a key.
+   The check only looks at your setup. It never reads or prints a key.
 
-You do this once. Page **01 Module 1** makes your `FinnacleDesk` project from the first starter. Next, go to page **01 Module 1**.
+You do this once. Next, go to page **01 Module 1**. There, you'll build your `FinnacleDesk` project using the first starter.
 
 ---
 

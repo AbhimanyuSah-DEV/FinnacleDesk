@@ -4,20 +4,20 @@
 
 > **What you'll learn**
 > - **An LLM API call:** your program sends text to a model over the internet and gets text back, with a count of the tokens it used.
-> - **Tokens and cost:** every call is paid for by the token; the real counts come back with the answer.
+> - **Tokens and cost:** Each call costs money based on the tokens it uses. Gemini returns the actual usage with every answer.
 > - **Retries with backoff:** a busy service is tried again after a short wait that grows each time.
 > - **Secrets:** keys live in one private file, `.env`, and nowhere else.
 > - **Tests you are given:** the tests are written before your code, and they fail until your code is right.
 
 **What you'll see working at the end:** in the chat page, a question gets Gemini's answer, with the tokens and seconds it took shown under it.
 
-**What the full build adds** (your facilitator shows it): the same call seen in LangSmith as a trace with its cost, and the steps panel under every answer.
+**What the full build adds** (your facilitator shows it): the same call seen in LangSmith as a trace with its cost.
 
 ## 1. Get the starter
 
 **Before you start:** page **00 Start here** is done: the tools are installed, the course pack is in your `Workspaces` folder, and you have your Gemini and LangSmith keys.
 
-**Kiro credits:** about 12 on Claude Sonnet 4.5 (11.7 in the internal run, 25 Nov 2026).
+**Kiro credits:** about 12 on Claude Sonnet 4.5 (11.7 when the course team built it).
 
 1. **Open a terminal in your `Workspaces` folder:**
 
@@ -39,7 +39,7 @@
    git -C FinnacleDesk-Student-Pack pull
    ```
 
-3. **Copy the starter into a new project folder.** If a folder named `FinnacleDesk` already exists in `Workspaces`, don't copy into it: use another name, such as `FinnacleDesk-1`, everywhere this page says `FinnacleDesk`.
+3. **Copy the starter into a new project folder.** If a folder named `FinnacleDesk` already exists in `Workspaces`, don't copy into it. Use another name, such as `FinnacleDesk-1`, everywhere this page says `FinnacleDesk`.
 
    **Mac:**
 
@@ -98,9 +98,9 @@
    uv run pytest tests/test_module1.py
    ```
 
-   ("6 failed, 1 skipped"). Each failure is one short line, "fill in call_gemini()": that is the piece you are about to build. The skipped test calls the real Gemini; it runs only when you ask for it.
+   You should see "6 failed, 1 skipped". Each failure is one short line, "fill in call_gemini()", which is the piece you are about to build. The skipped test calls the real Gemini; it runs only when you ask for it.
 
-9. **Open `FinnacleDesk` in Kiro** (File > Open Folder), and start a new chat (at the bottom of the chat box: mode **Default**, model **Claude Sonnet 4.5**, and **Accept file changes**).
+9. **Open `FinnacleDesk` in Kiro** (File > Open Folder), and start a new chat (at the bottom of the chat box: mode **Default**, model **Claude Sonnet 4.5**, and allow file changes).
 
 **Check before you paste the prompt:**
 
@@ -131,7 +131,7 @@ Everything works except the one piece that talks to Gemini: `call_gemini()` is e
 These files are given and already work. Read them before you plan, and use them as they are:
 - `gemini_client.py`: the imports, `MODEL_NAME`, `GeminiAPIError`, and the `@traceable` line above `call_gemini()`, which sends each call to LangSmith with its tokens and cost. Only the body of `call_gemini()` is yours.
 - `handler.py`, `main.py`, `ask.py`, `check.py` and `ui/`: the desk, the chat page's server, the terminal command and the setup check. `handler.py` turns a `GeminiAPIError` into a friendly reply.
-- `tests/test_module1.py`: the tests your work must pass. They use a fake Gemini, so they need no key. They are locked: don't change them. If you want an extra test, add it in a new file.
+- `tests/test_module1.py`: the tests your work must pass. They use a fake Gemini, so they need no key. They are regression tests: don't change them. If you want an extra test, add it in a new file.
 </given>
 
 <task>
@@ -167,11 +167,11 @@ Kiro stops after each stage and waits for you. At every stop:
 3. **Spot-check two PASS items yourself** in the file.
 4. **If something is wrong,** send the matching message from section 4. If nothing is wrong, send `Approve and continue.`
 
-The best question at any stop is **"How do you plan to …?"**. It makes Kiro work out the how, which is where mistakes hide.
+The best question at any stop is **"How do you plan to …?"**. It makes Kiro explain how it will do something, and that is where mistakes show up.
 
 **Kiro will ask to run commands** (about four in this module, such as `uv run pytest tests/test_module1.py`). Read each one, and allow it if you understand it. Allow it for this one time only, never for every time. Don't allow anything you don't recognise or that would open `.env`.
 
-Kiro may first summarise the project and wait, before any questions: this is the workflow's "Start" stage. Check that the summary names the one piece you build in this module, then send `Approve and continue.`
+Kiro may first summarise the project and wait before asking any questions. This is the workflow's "Start" stage. Check that the summary names the one piece you build in this module, then send `Approve and continue.`
 
 ### Stop 1: Kiro's questions
 
@@ -179,7 +179,7 @@ Kiro may first summarise the project and wait, before any questions: this is the
 
 Kiro words its questions differently every time, and may ask fewer or more. Find the question that asks for the same decision, and read what your answer must protect. Pick the option that says the same thing, or choose **Other** and write the suggested answer in your own words. Kiro marks one option "Recommended": **check its recommendation against the tests and this page before you accept it.**
 
-*These are the questions Kiro asked in the internal run (25 Nov 2026, Claude Sonnet 4.5), with the answers that passed every check. Yours may be worded or numbered differently: find the one that asks for the same decision. Kiro often leaves out the most important decisions, so check your answers against the list below before you send them.*
+*These are the questions Kiro asked while the course team was building this module (25 Nov 2026, Claude Sonnet 4.5), with the answers that passed every check. Yours may be worded or numbered differently, so find the one that asks for the same decision. Kiro often leaves out the most important decisions, so check your answers against the list below before you send them.*
 
 **Whatever Kiro asks, make sure your answers say:**
 - The token counts come from Gemini's response (`usage_metadata`), never estimated. *Why:* counting by hand gives different numbers from the ones Gemini charges for, and LangSmith should show the real cost.
@@ -187,7 +187,7 @@ Kiro words its questions differently every time, and may ask fewer or more. Find
 - After the last failed attempt, raise `GeminiAPIError` with a short message; the given `handler.py` turns it into a friendly reply.
 - Nothing logs the key or the settings.
 
-Write every point inside one of your answers: Kiro may not read notes you add below them.
+Write every point inside one of your answers, because Kiro may not read notes you add below them.
 
 **1. Which errors should be retried?** Suggested answer: "Any error from the call, at most 3 attempts in all, waiting 1, then 2 seconds between them, as the prompt says; the tests raise a general error."
 
@@ -213,7 +213,7 @@ Write every point inside one of your answers: Kiro may not read notes you add be
 
 ### Stop 5: the code and Kiro's test run
 
-Kiro writes `call_gemini()`, runs the tests and the commands from the prompt (allow each one), and shows you what they print. It then points you to the done checks in section 5. Check that every line it quotes really is the output: if a result looks too neat, run the command yourself. **Trust your terminal, not Kiro's report.**
+Kiro writes `call_gemini()`, runs the tests and the commands from the prompt (allow each one), and shows you what they print. It then points you to the done checks in section 5. Check that every line it quotes really is the output. If a result looks too neat, run the command yourself. **Trust your terminal, not Kiro's report.**
 
 ## 4. If something goes wrong: messages to send
 
@@ -252,7 +252,7 @@ That file is given and already works. Please undo your change to it, and make th
 **Kiro changes `tests/test_module1.py`:**
 
 ```
-The tests in tests/test_module1.py are locked. Please restore them exactly as they were, and change the code so that it passes them. If you want another test, add it in a new file.
+The tests in tests/test_module1.py are regression tests and must not be changed. Please restore them exactly as they were, and change the code so that it passes them. If you want another test, add it in a new file.
 ```
 
 **Kiro says it is done but shows no output:**
