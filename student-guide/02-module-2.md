@@ -142,7 +142,7 @@ These files are given and already work. Read them before you plan, and use them 
 - `build_index.py`: downloads the handbook (falling back to the saved copy in `handbook/`), cleans it, embeds each rule with Gemini (one `types.Content` per text) and stores it in Chroma. Only `split_into_rules()` is yours; it uses the given `RULE_ID_PATTERN`.
 - `handbook_search.py`: `open_collection()` opens the index, and `embed_question()` turns a question into a vector. `search()` and `found_rule_ids()` are yours.
 - `handler.py`: searches the handbook, gives the passages to Gemini, and uses `found_rule_ids()` to decide which rules to show as sources.
-- `tests/test_module2.py`: the tests your work must pass. They use the saved handbook, a fake embedder and a throwaway index, so they need no key. They are regression tests: don't change them. If you want an extra test, add it in a new file.
+- `tests/test_module2.py`: the tests your work must pass. They use the saved handbook, a fake embedder and a throwaway index, so they need no key. They are locked: don't change them. If you want an extra test, add it in a new file.
 </given>
 
 <task>
@@ -268,7 +268,7 @@ That file is given and already works. Please undo your change to it, and make th
 **Kiro changes `tests/test_module2.py`:**
 
 ```
-The tests in tests/test_module2.py are regression tests and must not be changed. Please restore them exactly as they were, and change the code so that it passes them. If you want another test, add it in a new file.
+The tests in tests/test_module2.py are locked. Please restore them exactly as they were, and change the code so that it passes them. If you want another test, add it in a new file.
 ```
 
 **Kiro says it is done but shows no output:**

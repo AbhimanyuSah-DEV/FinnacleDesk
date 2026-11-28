@@ -199,7 +199,7 @@ This is part 3a. Part 3b, later, builds the agent that decides when to call this
 These files are given and already work. Read them before you plan, and use them as they are:
 - `finnacle_mcp_server/server.py`: an MCP server built with FastMCP. Its `search_handbook` tool is the pattern to follow: how a tool is declared, how its description is written, and how it reads who is asking.
 - `mcp_runtime.py`: opens a fresh connection to the MCP server for each message and passes who is asking in the request's `_meta`. You don't need to change it.
-- `tests/test_module3a.py`: the tests your work must pass. They are regression tests: don't change them. If you want an extra test, add it in a new file.
+- `tests/test_module3a.py`: the tests your work must pass. They are locked: don't change them. If you want an extra test, add it in a new file.
 - `data/expense_claims.csv` and `data/employees.csv`: synthetic claims and staff.
 </given>
 
@@ -329,7 +329,7 @@ That file is given and already works. Please undo your change to it, and make th
 **Kiro changes `tests/test_module3a.py`:**
 
 ```
-The tests in tests/test_module3a.py are regression tests and must not be changed. Please restore them exactly as they were, and change the code so that it passes them. If you want another test, add it in a new file.
+The tests in tests/test_module3a.py are locked. Please restore them exactly as they were, and change the code so that it passes them. If you want another test, add it in a new file.
 ```
 
 **Kiro says it is done but shows no output:**

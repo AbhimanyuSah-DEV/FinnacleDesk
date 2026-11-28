@@ -135,7 +135,7 @@ These files are given and already work. Read them before you plan, and use them 
 - `mcp_runtime.py`: runs one message's work with a fresh MCP connection, in its own event loop. Call it as `handler.py` already does; don't open connections yourself.
 - `model_tools.py`: `list_tools(session)` lists the MCP server's tools; `call_model(contents, tools)` makes one traced Gemini call that can request tools, and returns Gemini's own reply to keep in the conversation; `call_tool(session, name, arguments, asker_id)` calls an MCP tool with the asker in `_meta`; `tool_reply()` turns tool results into Gemini's next message; `ai_step()` and `tool_step()` make the "What I did" lines.
 - `handler.py`: already calls `guard.refusal_for(text, asker_id)` first, then `agent.answer(session, text, asker_id)`. You fill those two functions.
-- `tests/test_module3b.py`: the tests your work must pass. They are regression tests: don't change them. If you want an extra test, add it in a new file.
+- `tests/test_module3b.py`: the tests your work must pass. They are locked: don't change them. If you want an extra test, add it in a new file.
 </given>
 
 <task>
@@ -275,7 +275,7 @@ That file is given and already works. Please undo your change to it, and make th
 **Kiro changes `tests/test_module3b.py`:**
 
 ```
-The tests in tests/test_module3b.py are regression tests and must not be changed. Please restore them exactly as they were, and change the code so that it passes them. If you want another test, add it in a new file.
+The tests in tests/test_module3b.py are locked. Please restore them exactly as they were, and change the code so that it passes them. If you want another test, add it in a new file.
 ```
 
 **Kiro says it is done but shows no output:**

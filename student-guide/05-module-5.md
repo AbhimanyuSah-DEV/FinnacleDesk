@@ -135,7 +135,7 @@ These files are given and already work. Read them before you plan, and use them 
 - `links.py`: the four empty functions, `sign()`, `make_token()`, `check_token()` and `record_decision()`. Their docstrings are the contract, including the token's exact form.
 - `approvals.py`: holds the secret key in `data/approval.key`, stores each link's expiry, and calls your functions. Its commands `uv run approvals.py list` and `uv run approvals.py decide "<link>"` test the links from the terminal.
 - `approval_pages.py`: the manager's pages, `/manager` and `/approve`.
-- `tests/test_module5.py`: the tests your work must pass. They are regression tests: don't change them. If you want an extra test, add it in a new file.
+- `tests/test_module5.py`: the tests your work must pass. They are locked: don't change them. If you want an extra test, add it in a new file.
 </given>
 
 <task>
@@ -154,8 +154,8 @@ Fill in the four functions in `links.py`.
 The module is done when all of these are true, each shown with real output you have just printed:
 1. `uv run pytest tests/test_module5.py` passes.
 2. `uv run pytest` passes every test, including the earlier modules'.
-3. Run this check and the next one on a copy of the database, so that no real claim is changed: copy `data/claims.db` into a new folder outside the project (for example in the system's temporary folder), and set the environment variable `FINNACLE_DB_PATH` to the copy's path for these commands only. With it set, `uv run approvals.py list` shows a waiting claim with an Approve and a Reject link (Sneha's RC-10, filed in Module 4's done checks). Only if no claim is waiting, file it first, with the same setting: `uv run ask.py --receipt receipts/RC-10.png --as E013`, then `uv run ask.py "Yes, file it" --as E013`.
-4. With the same setting, `uv run approvals.py decide "<the Approve link>"` prints "Decision recorded: approved", and running it again prints "Decision already recorded". Then unset `FINNACLE_DB_PATH` and delete the copy's folder: `data/claims.db` is unchanged.
+3. `uv run approvals.py list` shows a waiting claim with an Approve and a Reject link (Sneha's RC-10, filed in Module 4's done checks). If the list is empty because you already decided that claim earlier in this module, don't file anything: quote the output you printed then. Only if no claim has been waiting at any point, file it first: `uv run ask.py --receipt receipts/RC-10.png --as E013`, then `uv run ask.py "Yes, file it" --as E013`.
+4. `uv run approvals.py decide "<the Approve link>"` prints "Decision recorded: approved", and running it again prints "Decision already recorded".
 5. `uv run check.py` passes every line.
 </success_criteria>
 
@@ -205,7 +205,7 @@ Write every point inside one of your answers, because Kiro may not read notes yo
 
 **5. What happens to the transaction when the claim isn't waiting?** Suggested answer: "record_decision() is one UPDATE with WHERE claim_id = ? AND status = 'manager_review', and the row count says whether it changed a row. No separate read first. approvals.py commits; record_decision() doesn't."
 
-**6. Should we add our own extra tests?** Suggested answer: "No, the regression tests are enough. The secret key stays in data/approval.key; it is never printed, logged or committed."
+**6. Should we add our own extra tests?** Suggested answer: "No, the locked tests are enough. The secret key stays in data/approval.key; it is never printed, logged or committed."
 
 ### Stop 2: the requirements
 
@@ -258,7 +258,7 @@ That file is given and already works. Please undo your change to it, and make th
 **Kiro changes `tests/test_module5.py`:**
 
 ```
-The tests in tests/test_module5.py are regression tests and must not be changed. Please restore them exactly as they were, and change the code so that it passes them. If you want another test, add it in a new file.
+The tests in tests/test_module5.py are locked. Please restore them exactly as they were, and change the code so that it passes them. If you want another test, add it in a new file.
 ```
 
 **Kiro says it is done but shows no output:**

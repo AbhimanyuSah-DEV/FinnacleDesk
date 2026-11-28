@@ -142,7 +142,7 @@ These files are given and already work. Read them before you plan, and use them 
 - `evals/test_evals.py` and `evals/conftest.py`: the runner and its report. `model_mode.py`: live, record and replay.
 - `evals/recordings/`: Gemini's recorded answers, including the ones your two cases need.
 - `.github/workflows/evals.yml`: runs the tests and the evals on GitHub on every push, in replay.
-- `tests/test_module6.py`: the tests your work must pass. They are regression tests: don't change them.
+- `tests/test_module6.py`: the tests your work must pass. They are locked: don't change them.
 </given>
 
 <task>
@@ -247,7 +247,7 @@ That file is given and already works. Please undo your change to it, and make th
 **Kiro changes `tests/test_module6.py`:**
 
 ```
-The tests in tests/test_module6.py are regression tests and must not be changed. Please restore them exactly as they were, and change the code so that it passes them. If you want another test, add it in a new file.
+The tests in tests/test_module6.py are locked. Please restore them exactly as they were, and change the code so that it passes them. If you want another test, add it in a new file.
 ```
 
 **Kiro says it is done but shows no output:**

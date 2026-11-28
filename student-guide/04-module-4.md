@@ -146,7 +146,7 @@ These files are given and already work. Read them before you plan, and use them 
 - `claim_rules.py`: the empty `decide_claim(claim, rules, earlier_claims, today)`. Its docstring is the contract: the inputs, the three rules, and the result.
 - `claim_decision.py`: gathers what `decide_claim()` needs (the rule card, the employee's grade, their earlier claims, the course date), calls it, then adds the desk's own guardrails for automatic approval.
 - `receipt_reader.py`, `receipt_flow.py`, `claims_store.py`, `handler.py`: reading the photo, the confirm, correct and cancel flow, and the claims database.
-- `tests/test_module4.py`: the tests your work must pass. They are regression tests: don't change them. If you want an extra test, add it in a new file.
+- `tests/test_module4.py`: the tests your work must pass. They are locked: don't change them. If you want an extra test, add it in a new file.
 </given>
 
 <task>
@@ -197,7 +197,7 @@ Kiro may first summarise the project and wait before asking any questions. This 
 
 **Whatever Kiro asks, make sure your answers say:**
 - A claim exactly at the meal limit passes; one rupee over goes to the manager (`manager_review`), never to approval.
-- 30 days is counted from the expense date to the course date (`APP_NOW`): 30 days passes; 31 fails and is refused under FIN-003. A receipt dated after the course date is also refused under FIN-003, because a bill can't come from the future.
+- 30 days is counted from the expense date to the course date (`APP_NOW`): 30 days passes; 31 fails and is refused under FIN-003.
 - Duplicates are the same vendor on the same date, ignoring capitals and extra spaces, found with a set of (vendor, date) pairs built once from the earlier claims. *Why:* a set answers "have I seen this before?" in one step, while comparing against every earlier claim gets slower as claims pile up. This is the data-structure answer for your interview.
 - If a claim is both a duplicate and late, it is refused under FIN-008, the more serious reason.
 - A grade with no limit on the rule card goes to the manager: never approve what we can't check.
@@ -267,7 +267,7 @@ That file is given and already works. Please undo your change to it, and make th
 **Kiro changes `tests/test_module4.py`:**
 
 ```
-The tests in tests/test_module4.py are regression tests and must not be changed. Please restore them exactly as they were, and change the code so that it passes them. If you want another test, add it in a new file.
+The tests in tests/test_module4.py are locked. Please restore them exactly as they were, and change the code so that it passes them. If you want another test, add it in a new file.
 ```
 
 **Kiro says it is done but shows no output:**

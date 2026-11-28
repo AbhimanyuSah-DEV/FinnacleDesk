@@ -131,7 +131,7 @@ Everything works except the one piece that talks to Gemini: `call_gemini()` is e
 These files are given and already work. Read them before you plan, and use them as they are:
 - `gemini_client.py`: the imports, `MODEL_NAME`, `GeminiAPIError`, and the `@traceable` line above `call_gemini()`, which sends each call to LangSmith with its tokens and cost. Only the body of `call_gemini()` is yours.
 - `handler.py`, `main.py`, `ask.py`, `check.py` and `ui/`: the desk, the chat page's server, the terminal command and the setup check. `handler.py` turns a `GeminiAPIError` into a friendly reply.
-- `tests/test_module1.py`: the tests your work must pass. They use a fake Gemini, so they need no key. They are regression tests: don't change them. If you want an extra test, add it in a new file.
+- `tests/test_module1.py`: the tests your work must pass. They use a fake Gemini, so they need no key. They are locked: don't change them. If you want an extra test, add it in a new file.
 </given>
 
 <task>
@@ -252,7 +252,7 @@ That file is given and already works. Please undo your change to it, and make th
 **Kiro changes `tests/test_module1.py`:**
 
 ```
-The tests in tests/test_module1.py are regression tests and must not be changed. Please restore them exactly as they were, and change the code so that it passes them. If you want another test, add it in a new file.
+The tests in tests/test_module1.py are locked. Please restore them exactly as they were, and change the code so that it passes them. If you want another test, add it in a new file.
 ```
 
 **Kiro says it is done but shows no output:**
