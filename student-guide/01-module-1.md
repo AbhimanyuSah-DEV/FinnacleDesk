@@ -61,11 +61,17 @@
    Copy-Item FinnacleDesk-Student-Pack\interview-checklist.md FinnacleDesk\
    ```
 
-4. **Open a terminal in `FinnacleDesk`,** and make it a Git project with your name on the commits:
+4. **Go into `FinnacleDesk`,** and make it a Git project with your name on the commits:
 
    ```
-   git init
+   cd FinnacleDesk
    ```
+
+   ```
+   git init -b main
+   ```
+
+   `-b main` names your branch `main`, which is the name the push at the end of this module uses. Without it, Git on some laptops (Windows, in our test) names the branch `master`, and that push fails.
 
    ```
    git config --local user.name "Your Name"
@@ -75,7 +81,29 @@
    git config --local user.email "you@example.com"
    ```
 
-5. **Make your `.env` file.** Copy `.env.example` to `.env` (Mac: `cp .env.example .env`; Windows: `Copy-Item .env.example .env`), open `.env` in the editor, and paste your own Gemini and LangSmith keys after the `=` signs (no spaces or quotes). **Save the file.** Never paste a key into Kiro's chat.
+5. **Make your `.env` file.** Copy `.env.example` to `.env`, and open it in a text editor:
+
+   **Mac:**
+
+   ```
+   cp .env.example .env
+   ```
+
+   ```
+   open -e .env
+   ```
+
+   **Windows:**
+
+   ```
+   Copy-Item .env.example .env
+   ```
+
+   ```
+   notepad .env
+   ```
+
+   Paste your own Gemini and LangSmith keys after the `=` signs (no spaces or quotes). **Save the file** and close the editor. Never paste a key into Kiro's chat.
 6. **Save the starting point:**
 
    ```
@@ -100,7 +128,15 @@
 
    You should see "6 failed, 1 skipped". Each failure is one short line, "fill in call_gemini()", which is the piece you are about to build. The skipped test calls the real Gemini; it runs only when you ask for it.
 
-9. **Open `FinnacleDesk` in Kiro** (File > Open Folder), and start a new chat (at the bottom of the chat box: mode **Default**, model **Claude Sonnet 4.5**, and allow file changes).
+9. **See the starter break.** Start the desk:
+
+   ```
+   uv run main.py
+   ```
+
+   Open **http://127.0.0.1:8000** in your browser (not `localhost`), and ask `What is FinnacleDesk?`. The desk replies "I encountered an unexpected issue. Please try again." That is expected: the desk can't ask Gemini anything until you build `call_gemini()`. Go back to the terminal and press **Ctrl+C** to stop the desk.
+
+10. **Open `FinnacleDesk` in Kiro** (File > Open Folder). If Kiro asks whether you trust the folder, or shows **Restricted Mode**, choose to trust the folder: Kiro can't work on your project until you do. Then start a new chat (at the bottom of the chat box: mode **Default**, model **Claude Sonnet 4.5**, and allow file changes).
 
 **Check before you paste the prompt:**
 
@@ -199,6 +235,12 @@ Write every point inside one of your answers, because Kiro may not read notes yo
 
 **5. Which names do the token counts use?** Suggested answer: "Map them: prompt_token_count to input_tokens, candidates_token_count to output_tokens, total_token_count to total_tokens, read from usage_metadata."
 
+*In a test run on Windows (30 Nov 2026), Kiro also asked these two questions:*
+
+**6. What if `usage_metadata` is missing from the response?** Suggested answer: "Don't handle it specially. Read the token counts from usage_metadata, mapped as in the answer about token names."
+
+**7. Should each retry be logged?** Suggested answer: "No extra logging. The @traceable line already traces each call, and nothing logs the key or the settings."
+
 ### Stop 2: the requirements
 
 **File:** `guide-docs/discover/requirements/requirements.md`. Check that it says, in its own words, that the token counts come from Gemini's response, that there are at most 3 attempts with a growing wait, and that the key stays in `.env`.
@@ -209,11 +251,19 @@ Write every point inside one of your answers, because Kiro may not read notes yo
 
 ### Stop 4: the code generation plan
 
-**File:** the plan in `guide-docs/build/plans/`. Find where it reads the token counts: from the response's `usage_metadata`. Only if the plan doesn't say, ask: `How do you plan to get the token counts, and how many attempts will you make?`
+**File:** the plan in `guide-docs/build/plans/`. Check three things in the file itself, not only in Kiro's PASS list:
+
+- It reads the token counts from the response's `usage_metadata`. Only if the plan doesn't say, ask: `How do you plan to get the token counts, and how many attempts will you make?`
+- The timer starts **before** the first attempt, so `duration` includes the retries and the waits. If the timer starts inside the function that is retried, it starts again at every attempt, which goes against your answer about `duration`.
+- After the third failed attempt, the error raised is `GeminiAPIError`. On its own, tenacity raises its own `RetryError` after the last attempt, so the plan must turn that into `GeminiAPIError`.
+
+If the plan is unclear on either of the last two, ask: `How do you plan to time the call across retries, and what is raised after the third failure?`
 
 ### Stop 5: the code and Kiro's test run
 
 Kiro writes `call_gemini()`, runs the tests and the commands from the prompt (allow each one), and shows you what they print. It then points you to the done checks in section 5. Check that every line it quotes really is the output. If a result looks too neat, run the command yourself. **Trust your terminal, not Kiro's report.**
+
+Kiro may also test the chat route itself, with a short Python command that sends "Hello" to `/api/chat`. That is expected, and you can allow it.
 
 ## 4. If something goes wrong: messages to send
 
@@ -293,7 +343,7 @@ If a check fails, see page **08**, "A done check fails".
 2. Send this to Kiro:
 
    ```
-   Please make sure guide-docs/guide-state.md and audit.md are up to date. Then run git add -A and check the staged files for keys with this one command, which prints file names only: git diff --cached --name-only | xargs grep -lsE "AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_". Never open or search .env. If the command lists no files, show me the staged files, then commit with the message "Module 1: the Gemini call".
+   Please make sure guide-docs/guide-state.md and audit.md are up to date. Then run git add -A and check the staged files for keys with this one command, which prints file names only: git grep --cached -lE "AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_". Never open or search .env. If the command lists no files, show me the staged files, then commit with the message "Module 1: the Gemini call".
    ```
 
    If Kiro asks you for a commit message instead, send: `Please commit with the message "Module 1: the Gemini call".`

@@ -48,29 +48,44 @@ Each module page has the same sections: **1. Get the starter**, **2. Start Kiro*
 
 ## Install the tools (once, before Day 1)
 
-Open a terminal (see page **09 Reference**, "The terminal").
+> **Already done?** If you ran the setup script from your setup email and its last line said **READY**, skip this section and go to **Set up your workspace (once)** below. If you haven't run it, or it ended with **NOT READY YET**, follow the steps in this section.
 
-The quickest way is the course's **setup script**. It installs `uv`, Git, the GitHub command-line tool (`gh`) and Kiro, and skips any you already have. It also sets Python 3.12 for the course, installs the course's Python packages once, so you know they work on your laptop, and then runs the laptop check. You can run it before Day 1 or on Day 1, and as often as you like.
+You install the tools before you have the course pack, because copying the pack needs Git and a GitHub sign-in.
 
-The script is inside the course pack, so you can run it only once you have copied the pack (steps 1 to 4 of "Set up your workspace", below). If you don't have the pack yet, first install Git and the GitHub command-line tool with the commands under "If the script doesn't work", do steps 1 to 4, then come back here.
+**Use the setup script from your setup email.** It needs nothing else first. It installs `uv`, Git, the GitHub command-line tool (`gh`) and Kiro, and keeps any you already have (it only updates `uv`). It also sets Python 3.12 for the course and installs the course's Python packages once, so you know they work on your laptop. You can run it before Day 1 or on Day 1, and as often as you like.
 
-From your `Workspaces` folder, run the command for your system:
+The steps are below. Once you have the course pack, you can also read them, with more detail, in `setup/install/README.md`.
 
-**Mac or Linux:**
+1. Open the link in your setup email and download the script for your system.
+   - Google Drive says it can't scan the file for viruses. That is expected for a script: click **Download anyway**.
+   - On Windows, Edge may say the file could harm your device. Choose **Keep**.
+2. Open a terminal (see page **09 Reference**, "The terminal") and run the script from your Downloads folder.
 
-```
-sh FinnacleDesk-Student-Pack/setup/setup.sh
-```
+   **Mac or Linux:**
 
-**Windows:**
+   ```
+   sh ~/Downloads/finnacledesk-setup-mac-linux.sh
+   ```
 
-```
-powershell -ExecutionPolicy Bypass -File FinnacleDesk-Student-Pack\setup\setup.ps1
-```
+   **Windows:** first go to your Downloads folder,
 
-Each line says OK, DONE or TODO, and each TODO says what to do. Installing the packages can take a few minutes. If a line asks you to, fix it and run the script again.
+   ```
+   cd $HOME\Downloads
+   ```
+
+   then run the script:
+
+   ```
+   powershell -ExecutionPolicy Bypass -File .\finnacledesk-setup-windows.ps1
+   ```
+
+On Linux, the script doesn't install Git, `gh` or Kiro for you: it prints the command or the link to use, as a TODO line.
+
+Each line says OK, DONE or TODO, and each TODO says what to do. Installing the packages can take a few minutes. On Windows, installing Kiro takes 3 to 5 minutes with nothing moving on the screen. It hasn't frozen. If a line asks you to, fix it and run the script again. The last line says READY when everything is in place.
 
 When it finishes, **quit Kiro completely and open it again**, and open a new terminal. Kiro keeps the settings it had when it started, so until you restart it, it can't find `uv` or the Python setting. Closing one window is not enough. On a Mac, press **Cmd+Q** while Kiro is in front. On Windows, close every Kiro window.
+
+**On a laptop with 4 GB of memory,** close other apps and browser tabs while Kiro runs. In a test on a 4 GB Windows machine, with Kiro, the desk and the Edge browser running together, less than half a gigabyte was left free.
 
 **If the script doesn't work, run these one at a time.**
 
@@ -94,18 +109,22 @@ uv python install 3.12
 echo 'export UV_PYTHON=3.12' >> ~/.zshrc
 ```
 
-**Windows.** Run each line, then close the terminal and open a new one, so the new commands are found:
+**Windows.** Run each line, then close the terminal and open a new one, so the new commands are found. Keep the `--source winget` part: without it, winget can fail on some laptops with "The server certificate did not match".
 
 ```
-winget install --id astral-sh.uv -e
-```
-
-```
-winget install --id Git.Git -e
+winget install --id astral-sh.uv -e --source winget
 ```
 
 ```
-winget install --id GitHub.cli -e
+winget install --id Git.Git -e --source winget
+```
+
+```
+winget install --id GitHub.cli -e --source winget
+```
+
+```
+winget install --id Amazon.Kiro -e --source winget
 ```
 
 Then set Python 3.12 for the course. The first command installs it. The second tells `uv` to use it in every new terminal and in Kiro.
@@ -118,9 +137,11 @@ uv python install 3.12
 [Environment]::SetEnvironmentVariable('UV_PYTHON','3.12','User')
 ```
 
-Then download and install **Kiro** from https://kiro.dev. Kiro updates itself, often when you restart it, and its screens change between versions. This guide was checked with Kiro 1.5.49 (26 Nov 2026); if a button is named differently, ask your facilitator.
+If winget can't install Kiro, download and install it from https://kiro.dev instead. Kiro updates itself, often when you restart it, and its screens change between versions. This guide was checked with Kiro 1.5.49 (26 Nov 2026); if a button is named differently, ask your facilitator.
 
-On both systems, when you have finished, **quit Kiro completely and open it again**, and open a new terminal, as above.
+**Linux.** Install Git and `gh` with your system's package manager, for example `sudo apt-get install -y git gh`. Install `uv` with `curl -LsSf https://astral.sh/uv/install.sh | sh`, and install Kiro from https://kiro.dev. Then open a new terminal and run the same two Python commands as on the Mac, but write the setting to `~/.bashrc` instead of `~/.zshrc`.
+
+On every system, when you have finished, **quit Kiro completely and open it again**, and open a new terminal, as above.
 
 You don't install Python yourself: `uv` does it for you. The course was tested with Python 3.12 only, and some of its packages can fail to install on newer versions of Python, so the setup script (or the two Python commands above) tells `uv` to use Python 3.12 for every module.
 

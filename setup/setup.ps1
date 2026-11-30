@@ -29,16 +29,16 @@ function Has-Kiro {
 }
 
 function Winget-Install($id, $name, $cmd) {
-  if ($dry) { Info "Test run: would run: winget install --id $id -e"; return }
+  if ($dry) { Info "Test run: would run: winget install --id $id -e --source winget"; return }
   if (-not (Has winget)) {
     Todo "$name is missing, and winget isn't available to install it" "Install App Installer from the Microsoft Store, then run this script again."
     return
   }
   Write-Host "        Installing $name with winget..."
-  winget install --id $id -e --accept-package-agreements --accept-source-agreements
+  winget install --id $id -e --source winget --accept-package-agreements --accept-source-agreements
   Refresh-Path
   if ($cmd -and (Has $cmd)) { Done "$name installed" }
-  elseif ($cmd) { Todo "$name didn't install" "Run: winget install --id $id -e   then run this script again." }
+  elseif ($cmd) { Todo "$name didn't install" "Run: winget install --id $id -e --source winget   then run this script again." }
 }
 
 Write-Host "FinnacleDesk: setting up your laptop"
@@ -63,11 +63,11 @@ if (Has git) { Okay "Git is already installed" } else { Winget-Install "Git.Git"
 if (Has gh)  { Okay "GitHub CLI (gh) is already installed" } else { Winget-Install "GitHub.cli" "GitHub CLI (gh)" "gh" }
 
 if (Has-Kiro) { Okay "Kiro is already installed" }
-elseif ($dry) { Info "Test run: would run: winget install --id Amazon.Kiro -e" }
+elseif ($dry) { Info "Test run: would run: winget install --id Amazon.Kiro -e --source winget" }
 else {
   if (Has winget) {
     Write-Host "        Installing Kiro with winget..."
-    winget install --id Amazon.Kiro -e --accept-package-agreements --accept-source-agreements
+    winget install --id Amazon.Kiro -e --source winget --accept-package-agreements --accept-source-agreements
     Refresh-Path
   }
   if (Has-Kiro) { Done "Kiro installed" }

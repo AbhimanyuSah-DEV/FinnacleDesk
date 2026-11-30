@@ -48,7 +48,7 @@ Kiro shows "uv: command not found" or "'uv' is not recognized". `uv` is installe
 
 1. Quit Kiro completely and open it again. On a Mac, press **Cmd+Q** while Kiro is in front. On Windows, close every Kiro window. Then open the **same folder**.
 2. In Kiro's terminal, run `uv --version`. If it prints a version number, send the resume message (the first entry on this page).
-3. If `uv` is still not found, run the setup script again from your `Workspaces` folder (page **00 Start here**, "Install the tools"). Then quit Kiro completely and open it again, as in step 1.
+3. If `uv` is still not found, run the setup script from your setup email again (page **00 Start here**, "Install the tools"). Then quit Kiro completely and open it again, as in step 1.
 
 **On Windows:** when a tool is installed, Windows adds its folder to the list of places it looks for commands (the PATH), but only programs started afterwards see the new list. A terminal or a Kiro window that was already open keeps the old list until you close it and open it again. If `uv` is still not found after that, tell your facilitator.
 
@@ -62,7 +62,11 @@ Please don't display any value from .env. Check only whether each setting is pre
 
 ## A command stops with "GEMINI_API_KEY not found in environment"
 
-Your `.env` file has no Gemini key yet, or the key was pasted but the file isn't saved. Open `.env` in the editor, paste your key after `GEMINI_API_KEY=` (no spaces or quotes), check the LangSmith lines too, **save the file**, and run the command again. Never paste a key into Kiro's chat.
+Your `.env` file has no Gemini key yet, or the key was pasted but the file isn't saved. In a terminal in your project folder, open `.env` in a text editor with `open -e .env` (Mac) or `notepad .env` (Windows). Paste your key after `GEMINI_API_KEY=` (no spaces or quotes), check the LangSmith lines too, **save the file**, and run the command again. Never paste a key into Kiro's chat.
+
+## Kiro shows "Restricted Mode", or asks whether you trust the folder
+
+Kiro opens a new folder in Restricted Mode until you say you trust it, and its agent can't work on your project until then. Choose to trust the folder. If Kiro shows a Restricted Mode bar instead of asking, open the bar's link (in our test it was **Manage**) and choose to trust the folder.
 
 ## Kiro says it wrote a file, but the file is empty
 
@@ -82,6 +86,10 @@ Check, in this order:
 1. **The address:** it must be `http://127.0.0.1:8000`, not `localhost`. Another program can hold `localhost:8000` (in a rehearsal, an old Chroma server did).
 2. **The desk is running:** its terminal shows `Uvicorn running on http://127.0.0.1:8000`. If it says the address is already in use, another program holds port 8000, so tell your facilitator.
 3. **The desk serves the page:** run `uv run check.py`. Its line "GET / returns the chat page" must say PASS.
+
+## The chat page says "Good morning, Employee." with no name
+
+Reload the page. In a test on a slow 4 GB Windows machine, the first load of the page after the build showed this, and a reload fixed it. If it still shows no name, work through "The chat page shows 'Not Found', a blank page or someone else's page", above.
 
 ## A done check fails
 
@@ -156,6 +164,20 @@ Don't move `guide-docs` into `guide-history` yet. Go back to that module's "Fini
 ## `git push` is refused, or asks for a password
 
 Run `gh auth login` again (page **00 Start here**, "Set up your workspace", step 3). In Module 6, if the refusal mentions a workflow file (`.github/workflows/evals.yml`), run `gh auth refresh -s workflow` from the same step, because `gh auth login` alone doesn't give Git permission to push that file. If it still fails, check the address with `git remote -v`: it must be your own repository's address. Then ask your facilitator.
+
+## `git push` says "src refspec main does not match any"
+
+Your branch is called `master`, not `main`. Git on some laptops (Windows, in our test) names the first branch `master`. In a terminal in your project folder, rename the branch:
+
+```
+git branch -M main
+```
+
+Then run the push command again.
+
+## The key check says "xargs" or "grep" is not recognised
+
+This comes from an older version of the Finish message, which used commands that Windows PowerShell doesn't have. Update the course pack with `git -C ../FinnacleDesk-Student-Pack pull` in your project folder, then send the Finish message from the module page again. It now uses `git grep`, which works on Windows, Mac and Linux.
 
 ## Your module isn't working, and time is running out
 

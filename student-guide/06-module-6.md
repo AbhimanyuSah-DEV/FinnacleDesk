@@ -17,7 +17,20 @@
 **Kiro credits:** about 6.5 on Claude Sonnet 4.5 (6.5 when the course team built it).
 
 1. **Stop the desk** if it is running.
-2. **Open a terminal in `FinnacleDesk`.**
+2. **Open a terminal in `FinnacleDesk`** (or the name you gave your project folder):
+
+   **Mac:**
+
+   ```
+   cd ~/Workspaces/FinnacleDesk
+   ```
+
+   **Windows:**
+
+   ```
+   cd $HOME\Workspaces\FinnacleDesk
+   ```
+
 3. **Check that your Module 5 work is saved:**
 
    ```
@@ -83,8 +96,14 @@
    ```
 
    ```
+   git branch -M main
+   ```
+
+   ```
    git push -u origin main --tags
    ```
+
+   `git branch -M main` makes sure your branch is called `main`. Git on some laptops (Windows, in our test) calls it `master`, and then the push fails.
 
 8. **Install the libraries:**
 
@@ -280,7 +299,7 @@ Please read guide-docs/guide-state.md and guide-docs/audit.md, tell me in two li
 2. Send this to Kiro:
 
    ```
-   Please make sure guide-docs/guide-state.md and audit.md are up to date. Then run git add -A and check the staged files for keys with this one command, which prints file names only: git diff --cached --name-only | xargs grep -lsE "AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_". Never open or search .env. If the command lists no files, show me the staged files, then commit with the message "Module 6: evals in CI".
+   Please make sure guide-docs/guide-state.md and audit.md are up to date. Then run git add -A and check the staged files for keys with this one command, which prints file names only: git grep --cached -lE "AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_". Never open or search .env. If the command lists no files, show me the staged files, then commit with the message "Module 6: evals in CI".
    ```
 
    If Kiro asks you for a commit message instead, send: `Please commit with the message "Module 6: evals in CI".`

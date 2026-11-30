@@ -19,7 +19,20 @@
 ### If you have a FinnacleDesk project from Module 1
 
 1. **Stop the desk** if it is running.
-2. **Open a terminal in `FinnacleDesk`.**
+2. **Open a terminal in `FinnacleDesk`** (or the name you gave your project folder):
+
+   **Mac:**
+
+   ```
+   cd ~/Workspaces/FinnacleDesk
+   ```
+
+   **Windows:**
+
+   ```
+   cd $HOME\Workspaces\FinnacleDesk
+   ```
+
 3. **Check that your Module 1 work is saved:**
 
    ```
@@ -92,7 +105,7 @@
 
 ### If you are starting here, with no project yet
 
-Follow page **01**, section 1, steps 1 to 6, but copy `starters/module-2` instead of `starters/module-1`, and use the commit message "Start Module 2 (given starter)".
+Follow page **01**, section 1, steps 1 to 6, but copy `starters/module-2` instead of `starters/module-1`, and use the commit message "Start Module 2 (given starter)". When you reach "Start a new chat in Kiro" below, first open `FinnacleDesk` in Kiro (File > Open Folder) and trust the folder, as in page **01**, section 1, step 10.
 
 ### Then, in both cases
 
@@ -304,7 +317,7 @@ If a check fails, see page **08**, "A done check fails".
 2. Send this to Kiro:
 
    ```
-   Please make sure guide-docs/guide-state.md and audit.md are up to date. Then run git add -A and check the staged files for keys with this one command, which prints file names only: git diff --cached --name-only | xargs grep -lsE "AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_". Never open or search .env. If the command lists no files, show me the staged files, then commit with the message "Module 2: answers from the handbook".
+   Please make sure guide-docs/guide-state.md and audit.md are up to date. Then run git add -A and check the staged files for keys with this one command, which prints file names only: git grep --cached -lE "AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_". Never open or search .env. If the command lists no files, show me the staged files, then commit with the message "Module 2: answers from the handbook".
    ```
 
    If Kiro asks you for a commit message instead, send: `Please commit with the message "Module 2: answers from the handbook".`
@@ -340,6 +353,8 @@ If a check fails, see page **08**, "A done check fails".
    ```
    git push --tags
    ```
+
+   If you started this module with no project, `git push` stops with "No configured push destination", because your project isn't on GitHub yet. Make your GitHub repository and connect it as in page **01**, section 6, steps 6 and 7, which also send your work and the tag.
 
 7. **Add to your interview checklist.** Open `interview-checklist.md`. Under "Your notes", add two or three sentences for questions 2 ("How do you know the AI's answer is right?") and 6 ("Which data structure or algorithm does your system rely on, and why?"), for example how found_rule_ids() keeps FIN-099 out, or how the closest passages are found. Save it, then send it:
 

@@ -19,7 +19,20 @@
 **Kiro credits:** about 8.5 on Claude Sonnet 4.5 (8.4 when the course team built it).
 
 1. **Stop the desk** if it is running.
-2. **Open a terminal in `FinnacleDesk`.**
+2. **Open a terminal in `FinnacleDesk`** (or the name you gave your project folder):
+
+   **Mac:**
+
+   ```
+   cd ~/Workspaces/FinnacleDesk
+   ```
+
+   **Windows:**
+
+   ```
+   cd $HOME\Workspaces\FinnacleDesk
+   ```
+
 3. **Check that your Module 4 work is saved:**
 
    ```
@@ -296,7 +309,7 @@ Start the desk (`uv run main.py`) and open **http://127.0.0.1:8000**. Then:
 2. Send this to Kiro:
 
    ```
-   Please make sure guide-docs/guide-state.md and audit.md are up to date. Then run git add -A and check the staged files for keys with this one command, which prints file names only: git diff --cached --name-only | xargs grep -lsE "AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_". Never open or search .env. If the command lists no files, show me the staged files, then commit with the message "Module 5: the manager decides".
+   Please make sure guide-docs/guide-state.md and audit.md are up to date. Then run git add -A and check the staged files for keys with this one command, which prints file names only: git grep --cached -lE "AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_". Never open or search .env. If the command lists no files, show me the staged files, then commit with the message "Module 5: the manager decides".
    ```
 
    If Kiro asks you for a commit message instead, send: `Please commit with the message "Module 5: the manager decides".`

@@ -11,9 +11,9 @@ function Has($c) { [bool](Get-Command $c -ErrorAction SilentlyContinue) }
 Write-Host "FinnacleDesk: checking your laptop"
 Write-Host ""
 
-if (Has git) { Pass ("Git " + ((git --version) -split ' ')[2]) } else { Fail "Git is missing" "Run: winget install --id Git.Git -e   then open a new terminal" }
-if (Has gh)  { Pass ("GitHub CLI " + (((gh --version) | Select-Object -First 1) -split ' ')[2]) } else { Fail "GitHub CLI (gh) is missing" "Run: winget install --id GitHub.cli -e   then open a new terminal" }
-if (Has uv)  { Pass ("uv " + ((uv --version) -split ' ')[1]) } else { Fail "uv is missing" "Run: winget install --id astral-sh.uv -e   then open a new terminal" }
+if (Has git) { Pass ("Git " + ((git --version) -split ' ')[2]) } else { Fail "Git is missing" "Run: winget install --id Git.Git -e --source winget   then open a new terminal" }
+if (Has gh)  { Pass ("GitHub CLI " + (((gh --version) | Select-Object -First 1) -split ' ')[2]) } else { Fail "GitHub CLI (gh) is missing" "Run: winget install --id GitHub.cli -e --source winget   then open a new terminal" }
+if (Has uv)  { Pass ("uv " + ((uv --version) -split ' ')[1]) } else { Fail "uv is missing" "Run: winget install --id astral-sh.uv -e --source winget   then open a new terminal" }
 
 if (Has uv) {
   uv python find 3.12 *> $null

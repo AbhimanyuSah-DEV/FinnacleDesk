@@ -19,7 +19,20 @@
 ### If you have a FinnacleDesk project from Module 2
 
 1. **Stop the desk** if it is running.
-2. **Open a terminal in `FinnacleDesk`.**
+2. **Open a terminal in `FinnacleDesk`** (or the name you gave your project folder):
+
+   **Mac:**
+
+   ```
+   cd ~/Workspaces/FinnacleDesk
+   ```
+
+   **Windows:**
+
+   ```
+   cd $HOME\Workspaces\FinnacleDesk
+   ```
+
 3. **Check that your Module 2 work is saved:**
 
    ```
@@ -92,7 +105,20 @@
 
 ### If you are starting here, with no project yet
 
-1. **Open a terminal in your `Workspaces` folder.**
+1. **Open a terminal in your `Workspaces` folder:**
+
+   **Mac:**
+
+   ```
+   cd ~/Workspaces
+   ```
+
+   **Windows:**
+
+   ```
+   cd $HOME\Workspaces
+   ```
+
 2. **Update the course pack:**
 
    ```
@@ -115,11 +141,17 @@
 
    Then copy your interview checklist into it. **Mac:** `cp FinnacleDesk-Student-Pack/interview-checklist.md FinnacleDesk/` **Windows:** `Copy-Item FinnacleDesk-Student-Pack\interview-checklist.md FinnacleDesk\`
 
-4. **Open a terminal in `FinnacleDesk`,** and make it a Git project with your name on the commits:
+4. **Go into `FinnacleDesk`,** and make it a Git project with your name on the commits:
 
    ```
-   git init
+   cd FinnacleDesk
    ```
+
+   ```
+   git init -b main
+   ```
+
+   `-b main` names your branch `main`, the name GitHub uses. Without it, Git on some laptops (Windows, in our test) names the branch `master`, and a later `git push -u origin main` fails.
 
    ```
    git config --local user.name "Your Name"
@@ -129,7 +161,29 @@
    git config --local user.email "you@example.com"
    ```
 
-5. **Make your `.env` file.** Copy `.env.example` to `.env` (Mac: `cp .env.example .env`; Windows: `Copy-Item .env.example .env`), open `.env` in the editor, and paste your own Gemini and LangSmith keys after the `=` signs. Never paste a key into Kiro's chat.
+5. **Make your `.env` file.** Copy `.env.example` to `.env`, and open it in a text editor:
+
+   **Mac:**
+
+   ```
+   cp .env.example .env
+   ```
+
+   ```
+   open -e .env
+   ```
+
+   **Windows:**
+
+   ```
+   Copy-Item .env.example .env
+   ```
+
+   ```
+   notepad .env
+   ```
+
+   Paste your own Gemini and LangSmith keys after the `=` signs (no spaces or quotes). **Save the file** and close the editor. Never paste a key into Kiro's chat.
 6. **Save the starting point:**
 
    ```
@@ -139,6 +193,8 @@
    ```
    git commit -m "Start Module 3a (given starter)"
    ```
+
+7. **Open `FinnacleDesk` in Kiro** (File > Open Folder). If Kiro asks whether you trust the folder, or shows **Restricted Mode**, choose to trust the folder: Kiro can't work on your project until you do.
 
 ### Then, in both cases
 
@@ -363,7 +419,7 @@ Run each of these yourself, in a terminal in `FinnacleDesk`:
 2. Send this to Kiro:
 
    ```
-   Please make sure guide-docs/guide-state.md and audit.md are up to date. Then run git add -A and check the staged files for keys with this one command, which prints file names only: git diff --cached --name-only | xargs grep -lsE "AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_". Never open or search .env. If the command lists no files, show me the staged files, then commit with the message "Module 3a: the claims tool".
+   Please make sure guide-docs/guide-state.md and audit.md are up to date. Then run git add -A and check the staged files for keys with this one command, which prints file names only: git grep --cached -lE "AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_". Never open or search .env. If the command lists no files, show me the staged files, then commit with the message "Module 3a: the claims tool".
    ```
 
    If Kiro asks you for a commit message instead, send: `Please commit with the message "Module 3a: the claims tool".`
@@ -397,6 +453,8 @@ Run each of these yourself, in a terminal in `FinnacleDesk`:
    ```
    git push --tags
    ```
+
+   If you started this module with no project, `git push` stops with "No configured push destination", because your project isn't on GitHub yet. Make your GitHub repository and connect it as in page **01**, section 6, steps 6 and 7, which also send your work and the tag.
 
 6. **Add to your interview checklist.** Open `interview-checklist.md`. Under "Your notes", add two or three sentences for question 3 ("What is the agent not allowed to do, and how is that enforced?"), naming your tool and how it learns who is asking. Save it, then send it:
 

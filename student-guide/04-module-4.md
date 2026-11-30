@@ -21,7 +21,20 @@
 **Time:** allow about 55 minutes for the build, including your reading and answering at each stop.
 
 1. **Stop the desk** if it is running.
-2. **Open a terminal in `FinnacleDesk`.**
+2. **Open a terminal in `FinnacleDesk`** (or the name you gave your project folder):
+
+   **Mac:**
+
+   ```
+   cd ~/Workspaces/FinnacleDesk
+   ```
+
+   **Windows:**
+
+   ```
+   cd $HOME\Workspaces\FinnacleDesk
+   ```
+
 3. **Check that your Module 3b work is saved:**
 
    ```
@@ -80,7 +93,7 @@
    robocopy ..\FinnacleDesk-Student-Pack\starters\module-4 . /MIR /XD .git .venv chroma_data guide-history /XF .env interview-checklist.md claims.db approval.key
    ```
 
-   **Add the course date to your `.env`** (once, from this module on). Open `.env` in the editor, add this line at the end, and save. If your `.env` already has an `APP_NOW` line, leave it as it is and don't add a second one.
+   **Add the course date to your `.env`** (once, from this module on). Open `.env` in a text editor (Mac: `open -e .env`; Windows: `notepad .env`), add this line at the end, save, and close the editor. If your `.env` already has an `APP_NOW` line, leave it as it is and don't add a second one.
 
    ```
    APP_NOW=2026-12-09T14:45:00+05:30
@@ -305,7 +318,7 @@ Start the desk (`uv run main.py`) and open **http://127.0.0.1:8000** (not `local
 2. Send this to Kiro:
 
    ```
-   Please make sure guide-docs/guide-state.md and audit.md are up to date. Then run git add -A and check the staged files for keys with this one command, which prints file names only: git diff --cached --name-only | xargs grep -lsE "AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_". Never open or search .env. If the command lists no files, show me the staged files, then commit with the message "Module 4: deciding a claim in code".
+   Please make sure guide-docs/guide-state.md and audit.md are up to date. Then run git add -A and check the staged files for keys with this one command, which prints file names only: git grep --cached -lE "AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_". Never open or search .env. If the command lists no files, show me the staged files, then commit with the message "Module 4: deciding a claim in code".
    ```
 
    If Kiro asks you for a commit message instead, send: `Please commit with the message "Module 4: deciding a claim in code".`
