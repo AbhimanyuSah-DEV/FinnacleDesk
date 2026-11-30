@@ -15,6 +15,15 @@ if (Has git) { Pass ("Git " + ((git --version) -split ' ')[2]) } else { Fail "Gi
 if (Has gh)  { Pass ("GitHub CLI " + (((gh --version) | Select-Object -First 1) -split ' ')[2]) } else { Fail "GitHub CLI (gh) is missing" "Run: winget install --id GitHub.cli -e   then open a new terminal" }
 if (Has uv)  { Pass ("uv " + ((uv --version) -split ' ')[1]) } else { Fail "uv is missing" "Run: winget install --id astral-sh.uv -e   then open a new terminal" }
 
+if (Has uv) {
+  uv python find 3.12 *> $null
+  if ($LASTEXITCODE -eq 0) { Pass "Python 3.12 is available through uv" }
+  else { Note "Python 3.12 is not installed yet" "Run: uv python install 3.12   (or run the setup script: powershell -ExecutionPolicy Bypass -File FinnacleDesk-Student-Pack\setup\setup.ps1)" }
+}
+if ($env:UV_PYTHON -eq "3.12") { Pass "UV_PYTHON is set to 3.12" }
+elseif ([Environment]::GetEnvironmentVariable("UV_PYTHON", "User") -eq "3.12") { Note "UV_PYTHON is set, but this terminal started before it was" "Open a new terminal, and quit Kiro completely and open it again." }
+else { Note "UV_PYTHON is not set to 3.12, so uv may pick a newer Python the course wasn't tested with" "Run the setup script, or run: [Environment]::SetEnvironmentVariable('UV_PYTHON','3.12','User')   then open a new terminal." }
+
 $kiro = (Has kiro) -or (Test-Path "$env:LOCALAPPDATA\Programs\Kiro\Kiro.exe") -or (Test-Path "$env:ProgramFiles\Kiro\Kiro.exe")
 if ($kiro) { Pass "Kiro is installed" } else { Fail "Kiro was not found" "Download and install it from https://kiro.dev (if it is installed, ignore this line)" }
 

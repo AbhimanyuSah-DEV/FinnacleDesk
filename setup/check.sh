@@ -15,6 +15,15 @@ if command -v git >/dev/null 2>&1; then ok "Git $(git --version | awk '{print $3
 if command -v gh  >/dev/null 2>&1; then ok "GitHub CLI $(gh --version | head -1 | awk '{print $3}')"; else bad "GitHub CLI (gh) is missing" "Run: brew install gh"; fi
 if command -v uv  >/dev/null 2>&1; then ok "uv $(uv --version | awk '{print $2}')"; else bad "uv is missing" "Run: brew install uv"; fi
 
+if command -v uv >/dev/null 2>&1; then
+  if uv python find 3.12 >/dev/null 2>&1; then ok "Python 3.12 is available through uv"
+  else warn "Python 3.12 is not installed yet" "Run: uv python install 3.12   (or run the setup script: sh FinnacleDesk-Student-Pack/setup/setup.sh)"; fi
+fi
+if [ "${UV_PYTHON:-}" = "3.12" ]; then ok "UV_PYTHON is set to 3.12"
+elif grep -qsx 'export UV_PYTHON=3.12' "$HOME/.zshrc" "$HOME/.bashrc" "$HOME/.bash_profile" "$HOME/.profile"; then
+  warn "UV_PYTHON is set, but this terminal started before it was" "Open a new terminal, and quit Kiro completely and open it again."
+else warn "UV_PYTHON is not set to 3.12, so uv may pick a newer Python the course wasn't tested with" "Run the setup script (sh FinnacleDesk-Student-Pack/setup/setup.sh), or add the line export UV_PYTHON=3.12 to ~/.zshrc; then open a new terminal."; fi
+
 if [ -d /Applications/Kiro.app ] || [ -d "$HOME/Applications/Kiro.app" ]; then ok "Kiro is installed"
 else bad "Kiro is missing" "Run: brew install --cask kiro   (or download it from https://kiro.dev)"; fi
 

@@ -48,7 +48,31 @@ Each module page has the same sections: **1. Get the starter**, **2. Start Kiro*
 
 ## Install the tools (once, before Day 1)
 
-Open a terminal (see page **09 Reference**, "The terminal") and run the commands for your system.
+Open a terminal (see page **09 Reference**, "The terminal").
+
+The quickest way is the course's **setup script**. It installs `uv`, Git, the GitHub command-line tool (`gh`) and Kiro, and skips any you already have. It also sets Python 3.12 for the course, installs the course's Python packages once, so you know they work on your laptop, and then runs the laptop check. You can run it before Day 1 or on Day 1, and as often as you like.
+
+The script is inside the course pack, so you can run it only once you have copied the pack (steps 1 to 4 of "Set up your workspace", below). If you don't have the pack yet, first install Git and the GitHub command-line tool with the commands under "If the script doesn't work", do steps 1 to 4, then come back here.
+
+From your `Workspaces` folder, run the command for your system:
+
+**Mac or Linux:**
+
+```
+sh FinnacleDesk-Student-Pack/setup/setup.sh
+```
+
+**Windows:**
+
+```
+powershell -ExecutionPolicy Bypass -File FinnacleDesk-Student-Pack\setup\setup.ps1
+```
+
+Each line says OK, DONE or TODO, and each TODO says what to do. Installing the packages can take a few minutes. If a line asks you to, fix it and run the script again.
+
+When it finishes, **quit Kiro completely and open it again**, and open a new terminal. Kiro keeps the settings it had when it started, so until you restart it, it can't find `uv` or the Python setting. Closing one window is not enough. On a Mac, press **Cmd+Q** while Kiro is in front. On Windows, close every Kiro window.
+
+**If the script doesn't work, run these one at a time.**
 
 **Mac.** If `brew --version` says "command not found", install Homebrew first, from https://brew.sh. Then:
 
@@ -58,6 +82,16 @@ brew install uv git gh
 
 ```
 brew install --cask kiro
+```
+
+Then set Python 3.12 for the course. The first command installs it. The second tells `uv` to use it in every new terminal and in Kiro.
+
+```
+uv python install 3.12
+```
+
+```
+echo 'export UV_PYTHON=3.12' >> ~/.zshrc
 ```
 
 **Windows.** Run each line, then close the terminal and open a new one, so the new commands are found:
@@ -74,9 +108,21 @@ winget install --id Git.Git -e
 winget install --id GitHub.cli -e
 ```
 
+Then set Python 3.12 for the course. The first command installs it. The second tells `uv` to use it in every new terminal and in Kiro.
+
+```
+uv python install 3.12
+```
+
+```
+[Environment]::SetEnvironmentVariable('UV_PYTHON','3.12','User')
+```
+
 Then download and install **Kiro** from https://kiro.dev. Kiro updates itself, often when you restart it, and its screens change between versions. This guide was checked with Kiro 1.5.49 (26 Nov 2026); if a button is named differently, ask your facilitator.
 
-You don't install Python yourself: `uv` fetches Python 3.12 the first time a module needs it.
+On both systems, when you have finished, **quit Kiro completely and open it again**, and open a new terminal, as above.
+
+You don't install Python yourself: `uv` does it for you. The course was tested with Python 3.12 only, and some of its packages can fail to install on newer versions of Python, so the setup script (or the two Python commands above) tells `uv` to use Python 3.12 for every module.
 
 ## Set up your workspace (once)
 

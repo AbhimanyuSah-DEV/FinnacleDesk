@@ -42,6 +42,16 @@ The last step failed. Please read the error, fix it, and continue.
 
 **Why:** Kiro can read the error message. You only need to show it where the error appears. **Check:** the terminal output shown in Kiro's chat.
 
+## Kiro says `uv` isn't found
+
+Kiro shows "uv: command not found" or "'uv' is not recognized". `uv` is installed, but Kiro still has the settings it had when it started, from before you installed it. Don't ask Kiro to install `uv`. Instead:
+
+1. Quit Kiro completely and open it again. On a Mac, press **Cmd+Q** while Kiro is in front. On Windows, close every Kiro window. Then open the **same folder**.
+2. In Kiro's terminal, run `uv --version`. If it prints a version number, send the resume message (the first entry on this page).
+3. If `uv` is still not found, run the setup script again from your `Workspaces` folder (page **00 Start here**, "Install the tools"). Then quit Kiro completely and open it again, as in step 1.
+
+**On Windows:** when a tool is installed, Windows adds its folder to the list of places it looks for commands (the PATH), but only programs started afterwards see the new list. A terminal or a Kiro window that was already open keeps the old list until you close it and open it again. If `uv` is still not found after that, tell your facilitator.
+
 ## Kiro wants to run a command that shows your keys
 
 Don't allow it. Then send:
