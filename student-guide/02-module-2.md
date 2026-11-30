@@ -53,7 +53,7 @@
    git -C ../FinnacleDesk-Student-Pack pull
    ```
 
-5. **Close every open file in Kiro:** press **Cmd+Shift+P** (Windows: **Ctrl+Shift+P**), type `Close All Editors` and press Enter (choose **Don't Save** if Kiro asks). Kiro's File menu has no "Close All" item. *Why:* an editor tab keeps an old copy of a file after the starter replaces it, and Kiro may then write into that old copy instead of the real file.
+5. **Close every open file in Kiro:** press **Cmd+Shift+P** (Windows: **Ctrl+Shift+P**), type `Close All Editors`, and choose **View: Close All Editors** from the list, not the Git command above it (choose **Don't Save** if Kiro asks). The shortcut also works: **Cmd+K** then **Cmd+W** (Windows: **Ctrl+K** then **Ctrl+W**). Kiro's File menu has no "Close All" item. *Why:* an editor tab keeps an old copy of a file after the starter replaces it, and Kiro may then write into that old copy instead of the real file.
 
 6. **Keep the last module's notes, as part of your portfolio.** Move them into `guide-history`, so Kiro starts this module fresh while the earlier notes stay in your project:
 
@@ -121,7 +121,7 @@ Follow page **01**, section 1, steps 1 to 6, but copy `starters/module-2` instea
    uv run pytest tests/test_module2.py
    ```
 
-   You should see "6 failed, 1 skipped". Each failure is one short line, such as "fill in split_into_rules()", and those are the pieces you are about to build. Don't build the handbook index yet. It needs your `split_into_rules()`, so Kiro builds it after writing the code.
+   You should see "6 failed, 1 skipped". Most failures are one short line, such as "fill in split_into_rules()", and those are the pieces you are about to build. One says FIN-099 is shown as a source: your `found_rule_ids()` will fix that. The first run can take about 20 seconds on a slower laptop. Don't build the handbook index yet. It needs your `split_into_rules()`, so Kiro builds it after writing the code.
 
 3. **Start a new chat in Kiro** (at the bottom of the chat box: mode **Default**, model **Claude Sonnet 4.5**, and allow file changes). Click the × on the Module 1 chat's tab, so only the new chat is left.
 
@@ -228,9 +228,15 @@ Write every point inside one of your answers, because Kiro may not read notes yo
 
 **5. Should rule IDs match case-sensitively?** Suggested answer: "Yes, an exact match, as the given RULE_ID pattern does."
 
+*Kiro also asked these in a later run (30 Nov 2026, Windows):*
+
+**6. What if the search finds nothing, or the index is empty?** Kiro may recommend returning an empty list in every case. Check this against the list above. Suggested answer: "Return an empty list only when the search finds nothing. If the index hasn't been built, the given open_collection() raises a clear error asking to run build_index.py, and search() lets it through."
+
+**7. In what order should the passages come back?** Suggested answer: "Best first, in the order Chroma returns them."
+
 ### Stop 2: the requirements
 
-**File:** `guide-docs/discover/requirements/requirements.md`. Check that it says each rule's text stops at the next heading, that the score is 1 minus the cosine distance, and that only rule IDs the search found are kept.
+**File:** `guide-docs/discover/requirements/requirements.md`. Check that it says each rule's text stops at the next heading, that the score is 1 minus the cosine distance, that only rule IDs the search found are kept, and that a missing index raises the clear "run build_index.py" error, which `search()` doesn't hide. If the last point is missing, ask: `How do you plan to handle search() when the handbook index hasn't been built?`
 
 ### Stop 3: the execution plan
 
@@ -308,6 +314,7 @@ Start the desk (`uv run main.py`) and open **http://127.0.0.1:8000** (not `local
 | 5 | `Can I claim a client dinner?` | An answer quoting **FIN-007** |
 | 6 | `Who won the cricket match yesterday?` | A polite "can't help with that" or "the handbook doesn't cover that", and no source |
 | 7 | In a terminal: `uv run check.py` | Every line PASS |
+| 8 | Stop the desk. Hide the index (Mac: `mv chroma_data chroma_data_off`; Windows: `Rename-Item chroma_data chroma_data_off`), then run `uv run python -c "import gemini_client, handbook_search; handbook_search.search('meal limit')"`. Then put it back (Mac: `mv chroma_data_off chroma_data`; Windows: `Rename-Item chroma_data_off chroma_data`) | The command stops with "The handbook index is missing. Please run: uv run build_index.py", not an empty result. (The chat page hides this error on purpose, so test it in the terminal.) |
 
 If a check fails, see page **08**, "A done check fails".
 
