@@ -159,8 +159,4 @@ You don't install Python yourself: `uv` does it. The course was tested with Pyth
 
 ## For the course team
 
-The two scripts are built from `template-windows.ps1` and `template-mac-linux.sh`, with the package list taken from `starters/module-6/uv.lock`. After changing a template or that lock file, run this from this folder, and upload both scripts to the Drive folder again:
-
-```
-python3 build.py
-```
+The two scripts are built from templates that are kept in the facilitator kit, in `course-team/setup-scripts/`. Its `build.py` takes the package list from `starters/module-6/uv.lock` and writes both scripts into this folder. After changing a template or that lock file, build the scripts again, commit them, and upload both to the Drive folder again.
