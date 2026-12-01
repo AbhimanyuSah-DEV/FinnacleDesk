@@ -53,7 +53,7 @@
    git -C ../FinnacleDesk-Student-Pack pull
    ```
 
-5. **Close every open file in Kiro:** press **Cmd+Shift+P** (Windows: **Ctrl+Shift+P**), type `Close All Editors` and press Enter (choose **Don't Save** if Kiro asks). Kiro's File menu has no "Close All" item. *Why:* an editor tab keeps an old copy of a file after the starter replaces it, and Kiro may then write into that old copy instead of the real file.
+5. **Close every open file in Kiro:** press **Cmd+Shift+P** (Windows: **Ctrl+Shift+P**), type `Close All Editors`, and choose **View: Close All Editors** from the list, not the Git command above it (choose **Don't Save** if Kiro asks). The shortcut also works: **Cmd+K** then **Cmd+W** (Windows: **Ctrl+K** then **Ctrl+W**). Kiro's File menu has no "Close All" item. *Why:* an editor tab keeps an old copy of a file after the starter replaces it, and Kiro may then write into that old copy instead of the real file.
 
 6. **Keep the last module's notes, as part of your portfolio.** Move them into `guide-history`, so Kiro starts this module fresh while the earlier notes stay in your project:
 
@@ -331,6 +331,12 @@ These are the questions Kiro asked in our test run, with its letters. Kiro marks
 **When the course team built it (26 Nov 2026),** Kiro asked six similar questions. It recommended sorting by the date **submitted** and claimed the test requires it, which is not true (both dates give the same order for E012's claims). Keep the expense date. Its plan read the asker through the given helper `asker_id_from(ctx)`, which is correct, because that helper already uses `getattr`.
 
 **If Kiro asks whether the tool should take inputs** (such as an employee ID or a date range): "No inputs at all. The tool reads who is asking from `_meta` and returns only that person's claims." *Why:* the AI model writes a tool's inputs. If the tool took an employee ID, a cleverly worded message could make the model pass someone else's.
+
+**If Kiro asks what to return for an employee who has no claims, or who isn't in the file:** "An empty list, as the test expects."
+
+**If Kiro asks how to write the amounts:** "As whole numbers, as they are in the file, with no ₹ sign."
+
+**Whatever Kiro asks, make sure your answers say:** every column of `data/expense_claims.csv` is returned; dates stay as YYYY-MM-DD; an empty "decided by" stays as an empty text; the tool takes no inputs. Write every point inside one of your answers, because Kiro may not read notes you add below them. In our Windows test (30 Nov 2026), Kiro asked only four questions, and left out the date format, the empty "decided by" and the inputs.
 
 ### Stop 2: the requirements
 

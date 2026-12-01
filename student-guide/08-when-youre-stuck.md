@@ -115,6 +115,16 @@ A change to a prompt or to the handbook changes what is sent to the AI, so the o
 The evals fail with a missing recording after my last change. Please record the answers again with MODEL_MODE=record, check that all cases pass, and commit the new recordings.
 ```
 
+## On Windows, `uv run check.py` fails right after the evals
+
+The check stops at "POST /api/chat response missing 'usage'", or your desk says a recording is missing. The replay setting from `$env:MODEL_MODE="replay"` is still on in that terminal, so the desk looks for a recorded answer instead of calling Gemini. Clear it, or open a new terminal:
+
+```
+Remove-Item Env:MODEL_MODE
+```
+
+Then run the check again. If this happens in Kiro's own terminal, send: `MODEL_MODE is still set to replay in your terminal. Please clear it, then run the command again.`
+
 ## Kiro says "You've reached your monthly usage limit"
 
 Your Kiro credits are used up. Tell your facilitator. Then:

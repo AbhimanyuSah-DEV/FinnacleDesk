@@ -14,7 +14,7 @@
 
 **Before you start:** Module 5 is finished, tagged `module-5` and on GitHub.
 
-**Kiro credits:** about 6.5 on Claude Sonnet 4.5 (6.5 when the course team built it).
+**Kiro credits:** about 6.5 on Claude Sonnet 4.5 (6.5 when the course team built it). Check your credits before you start, as on page 05. If you have fewer than 8 left, switch to your spare account first.
 
 1. **Stop the desk** if it is running.
 2. **Open a terminal in `FinnacleDesk`** (or the name you gave your project folder):
@@ -51,7 +51,7 @@
    git -C ../FinnacleDesk-Student-Pack pull
    ```
 
-5. **Close every open file in Kiro:** press **Cmd+Shift+P** (Windows: **Ctrl+Shift+P**), type `Close All Editors` and press Enter (choose **Don't Save** if Kiro asks). Kiro's File menu has no "Close All" item. *Why:* an editor tab keeps an old copy of a file after the starter replaces it, and Kiro may then write into that old copy instead of the real file.
+5. **Close every open file in Kiro:** press **Cmd+Shift+P** (Windows: **Ctrl+Shift+P**), type `Close All Editors`, and choose **View: Close All Editors** from the list, not the Git command above it (choose **Don't Save** if Kiro asks). The shortcut also works: **Cmd+K** then **Cmd+W** (Windows: **Ctrl+K** then **Ctrl+W**). Kiro's File menu has no "Close All" item. *Why:* an editor tab keeps an old copy of a file after the starter replaces it, and Kiro may then write into that old copy instead of the real file.
 
 6. **Keep the last module's notes, as part of your portfolio.** Move them into `guide-history`, so Kiro starts this module fresh while the earlier notes stay in your project:
 
@@ -199,7 +199,7 @@ Kiro stops after each stage and waits for you. At every stop:
 
 The best question at any stop is **"How do you plan to …?"**. It makes Kiro explain how it will do something, and that is where mistakes show up.
 
-**Kiro will ask to run commands** (such as `uv run pytest tests/test_module6.py`). Read each one, and allow it if you understand it. Allow it for this one time only, never for every time. Don't allow anything you don't recognise or that would open `.env`.
+**Kiro will ask to run commands** (such as `uv run pytest tests/test_module6.py`). Read each one, and allow it if you understand it. Allow it for this one time only, never for every time. Don't allow anything you don't recognise or that would open `.env`. Before its questions, Kiro may ask to run several small commands that only look things up, such as listing a folder or checking that a receipt file exists. In our Windows test there were eight of them. Allow each one once.
 
 Kiro may first summarise the project and wait before asking any questions. This is the workflow's "Start" stage. Check that the summary names the one piece you build in this module, then send `Approve and continue.`
 
@@ -286,9 +286,9 @@ Please read guide-docs/guide-state.md and guide-docs/audit.md, tell me in two li
 | # | Do this | You should see |
 |---|---|---|
 | 1 | In a terminal: `uv run pytest` | Every test passes |
-| 2 | `MODEL_MODE=replay uv run pytest evals -s` (Windows: `$env:MODEL_MODE="replay"; uv run pytest evals -s`). The report lines print without `-s`; the `-s` also shows the desk's own log lines | "14 of 14 passed", then the hallucination rate, cost and latency lines, and "data/claims.db unchanged" |
-| 3 | Push (section 6), then open your repository on GitHub, **Actions** tab | The **Evals** run turns **green** |
-| 4 | Break a rule on purpose: in `data/rule_card.csv`, change the grade 3 meal limit `2500` to `100`, then `git commit -am "Eval check: lower the meal limit"` and `git push` | The **Evals** run turns **red**, and its log names `receipt-normal` |
+| 2 | `MODEL_MODE=replay uv run pytest evals -s` (Windows: `$env:MODEL_MODE="replay"; uv run pytest evals -s`). The report lines print without `-s`; the `-s` also shows the desk's own log lines | "14 of 14 cases passed", then the hallucination rate, cost and latency lines, and "data/claims.db unchanged". **On Windows,** the setting stays for the rest of that terminal. When the run ends, clear it with `Remove-Item Env:MODEL_MODE`, or open a new terminal. Otherwise `uv run check.py` and your desk fail, because they look for a recorded answer |
+| 3 | Push (section 6), then open your repository on GitHub, **Actions** tab | The **Evals** run turns **green**. You see two runs, one for `main` and one for the `module-6` tag |
+| 4 | Break a rule on purpose: open `data/rule_card.csv` in Kiro, change the grade 3 meal limit `2500` to `100` and save the file, then `git commit -am "Eval check: lower the meal limit"` and `git push` | The **Evals** run turns **red**, and its log names `receipt-normal`: "expected approved, got manager_review" |
 | 5 | Put it back: change `100` to `2500`, then `git commit -am "Undo the eval check"` and `git push` | The run turns **green** again |
 
 **This red-then-green pair of commits is the evidence for your 90-second demo.** It shows that CI caught a broken rule before it could reach anyone.

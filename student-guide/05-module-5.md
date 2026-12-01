@@ -16,7 +16,7 @@
 
 **Before you start:** Module 4 is finished, tagged `module-4` and on GitHub.
 
-**Kiro credits:** about 8.5 on Claude Sonnet 4.5 (8.4 when the course team built it).
+**Kiro credits:** about 8.5 on Claude Sonnet 4.5 (8.4 when the course team built it). **Check your credits before you start.** The count is at the bottom right of Kiro's window. It can be half an hour old, so click it to see the current figure. If you have fewer than 10 credits left, switch to your spare account now (page **08**, "You've reached your monthly usage limit"), so that Kiro doesn't stop halfway. In our Windows test, Modules 1 to 4 used 43 of the 50 credits.
 
 1. **Stop the desk** if it is running.
 2. **Open a terminal in `FinnacleDesk`** (or the name you gave your project folder):
@@ -53,7 +53,7 @@
    git -C ../FinnacleDesk-Student-Pack pull
    ```
 
-5. **Close every open file in Kiro:** press **Cmd+Shift+P** (Windows: **Ctrl+Shift+P**), type `Close All Editors` and press Enter (choose **Don't Save** if Kiro asks). Kiro's File menu has no "Close All" item. *Why:* an editor tab keeps an old copy of a file after the starter replaces it, and Kiro may then write into that old copy instead of the real file.
+5. **Close every open file in Kiro:** press **Cmd+Shift+P** (Windows: **Ctrl+Shift+P**), type `Close All Editors`, and choose **View: Close All Editors** from the list, not the Git command above it (choose **Don't Save** if Kiro asks). The shortcut also works: **Cmd+K** then **Cmd+W** (Windows: **Ctrl+K** then **Ctrl+W**). Kiro's File menu has no "Close All" item. *Why:* an editor tab keeps an old copy of a file after the starter replaces it, and Kiro may then write into that old copy instead of the real file.
 
 6. **Keep the last module's notes, as part of your portfolio.** Move them into `guide-history`, so Kiro starts this module fresh while the earlier notes stay in your project:
 
@@ -220,6 +220,8 @@ Write every point inside one of your answers, because Kiro may not read notes yo
 
 **6. Should we add our own extra tests?** Suggested answer: "No, the locked tests are enough. The secret key stays in data/approval.key; it is never printed, logged or committed."
 
+**If Kiro asks what `check_token()` returns for an expired link:** "For an expired link, return the claim ID and the decision it read. For an invalid link, return '' for both."
+
 ### Stop 2: the requirements
 
 **File:** `guide-docs/discover/requirements/requirements.md`. Check that it says a changed link is refused, an expired link is refused, and a second click changes nothing.
@@ -294,12 +296,12 @@ Start the desk (`uv run main.py`) and open **http://127.0.0.1:8000**. Then:
 |---|---|---|
 | 1 | In a terminal: `uv run pytest` | Every test passes |
 | 2 | As **Ishaan (E015)**: attach `receipts/RC-14.png` and click **Yes, file it** | "Marked for your manager's review … waiting for your manager, who has an Approve link and a Reject link" |
-| 3 | Open **http://127.0.0.1:8000/manager** | Ishaan's claim (EXP-…, UDUPI CORNER, ₹1,800) with its failed check, and **Approve** and **Reject** links |
+| 3 | Open **http://127.0.0.1:8000/manager** | Ishaan's claim (EXP-…, UDUPI CORNER, ₹1,800) with its failed check, and **Approve** and **Reject** links. Right-click the **Reject** link and copy its address now: you need it in check 8, and the claim leaves this page once it is decided |
 | 4 | Open its **Approve** link | A confirm page that says nothing is recorded yet |
 | 5 | As Ishaan, before confirming: `What is the status of my last claim?` | "waiting for your manager's review" |
 | 6 | Press **Confirm** | "Decision recorded: approved" |
 | 7 | As Ishaan, ask again | "approved by your manager" |
-| 8 | Open the same Approve link again, and the Reject link | "Decision already recorded … Nothing was changed" |
+| 8 | Open the same Approve link again (paste it into the address bar, or reload its page: the browser's Back button shows the old page), and then the Reject link you copied | "Decision already recorded … Nothing was changed" |
 | 9 | Change one letter at the end of the link in the address bar, and open it | "Link refused" |
 | 10 | In a terminal: `uv run approvals.py list`, then `uv run check.py` | The list (or "No claims are waiting"), and every line PASS |
 

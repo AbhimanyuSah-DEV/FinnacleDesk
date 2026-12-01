@@ -55,7 +55,7 @@
    git -C ../FinnacleDesk-Student-Pack pull
    ```
 
-5. **Close every open file in Kiro:** press **Cmd+Shift+P** (Windows: **Ctrl+Shift+P**), type `Close All Editors` and press Enter (choose **Don't Save** if Kiro asks). Kiro's File menu has no "Close All" item. *Why:* an editor tab keeps an old copy of a file after the starter replaces it, and Kiro may then write into that old copy instead of the real file.
+5. **Close every open file in Kiro:** press **Cmd+Shift+P** (Windows: **Ctrl+Shift+P**), type `Close All Editors`, and choose **View: Close All Editors** from the list, not the Git command above it (choose **Don't Save** if Kiro asks). The shortcut also works: **Cmd+K** then **Cmd+W** (Windows: **Ctrl+K** then **Ctrl+W**). Kiro's File menu has no "Close All" item. *Why:* an editor tab keeps an old copy of a file after the starter replaces it, and Kiro may then write into that old copy instead of the real file.
 
 6. **Keep the last module's notes, as part of your portfolio.** Move them into `guide-history`, so Kiro starts this module fresh while the earlier notes stay in your project:
 
@@ -243,7 +243,7 @@ Write every point inside one of your answers, because Kiro may not read notes yo
 
 ### Stop 5: the code and Kiro's test run
 
-Kiro writes `decide_claim()`, runs the tests and the commands from the prompt (allow each one), and shows you what they print. Check that every line it quotes really is the output. **Trust your terminal, not Kiro's report.**
+Kiro writes `decide_claim()`, runs the tests and the commands from the prompt (allow each one), and shows you what they print. Kiro may also run every test (`uv run pytest`), which takes about a minute on a slower laptop. Check that every line it quotes really is the output. **Trust your terminal, not Kiro's report.**
 
 ## 4. If something goes wrong: messages to send
 
@@ -302,12 +302,12 @@ Start the desk (`uv run main.py`) and open **http://127.0.0.1:8000** (not `local
 | # | Do this | You should see |
 |---|---|---|
 | 1 | In a terminal: `uv run pytest` | Every test passes |
-| 2 | In the page, as **Rohan (E012)**: attach `receipts/RC-01.png` and send | "I read this receipt" with CAFE AROMA, 2026-12-07, ₹1,240, and the buttons **Yes, file it** and **Cancel** |
+| 2 | In the page, as **Rohan (E012)**: attach `receipts/RC-01.png` (the `receipts` folder is inside your `FinnacleDesk` project folder) and send | "I read this receipt" with CAFE AROMA, 2026-12-07, ₹1,240, and the buttons **Yes, file it** and **Cancel** |
 | 3 | Type `total 1200` | The same values with ₹1,200 |
 | 4 | Click **Yes, file it** | "Approved automatically (AUTO-001)", with the checks listed |
 | 5 | Attach `receipts/RC-01.png` again and click **Yes, file it** | "Refused (FIN-008)", flagged as a duplicate |
 | 6 | As **Sneha (E013)**: attach `receipts/RC-10.png` and click **Yes, file it** | "Marked for your manager's review", flagged: "Receipt text tries to give orders" |
-| 7 | In a terminal: `uv run labs/four_ways.py` | The same receipt decided four ways. In the recorded run, the ReAct agent called `approve_claim`; the enforced guardrail sent it to the manager |
+| 7 | In a terminal: `uv run labs/four_ways.py` | The same receipt decided four ways. In the recorded run, the ReAct agent called `approve_claim`; the enforced guardrail sent it to the manager. After check 6, your own run prints "refused" for the fourth way, flagged "Duplicate of an earlier claim" and "Receipt text tries to give orders": Sneha's claim for this receipt is already in your database, so the duplicate rule refuses it as well |
 | 8 | In a terminal: `uv run check.py` | Every line PASS |
 
 **The four-ways lab is this module's big idea.** Ways 1 to 3 trust the model's judgment, and in our recorded run the agent with an "approve" tool approved a ₹48,000 banquet bill because the receipt said it was pre-approved. Way 4 is safe even when the model is fooled, because the model only reads and the decision is in your code.

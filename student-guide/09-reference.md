@@ -49,6 +49,8 @@
 
 Module 1, section 5, shows how. Every module starts it the same way: `uv run main.py` in a terminal in `FinnacleDesk`, then `http://127.0.0.1:8000` in your browser.
 
+**The two times under an answer.** The "What I did" label adds up the steps it lists, which are the AI calls and the tool calls. Open it, and the "Total" line shows the whole time your desk took for that message, including the work between the steps. The total is always the larger one.
+
 ## Reading LangSmith
 
 1. Open smith.langchain.com, and sign in.

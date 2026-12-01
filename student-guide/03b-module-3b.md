@@ -53,7 +53,7 @@
    git -C ../FinnacleDesk-Student-Pack pull
    ```
 
-5. **Close every open file in Kiro:** press **Cmd+Shift+P** (Windows: **Ctrl+Shift+P**), type `Close All Editors` and press Enter (choose **Don't Save** if Kiro asks). Kiro's File menu has no "Close All" item. *Why:* in our test run, Module 3a's questions file was still open in a tab. The starter replaced the folder, but the tab kept the old file, so Kiro wrote its new questions into that tab and the real file stayed empty.
+5. **Close every open file in Kiro:** press **Cmd+Shift+P** (Windows: **Ctrl+Shift+P**), type `Close All Editors`, and choose **View: Close All Editors** from the list, not the Git command above it (choose **Don't Save** if Kiro asks). The shortcut also works: **Cmd+K** then **Cmd+W** (Windows: **Ctrl+K** then **Ctrl+W**). Kiro's File menu has no "Close All" item. *Why:* in our test run, Module 3a's questions file was still open in a tab. The starter replaced the folder, but the tab kept the old file, so Kiro wrote its new questions into that tab and the real file stayed empty.
 
 6. **Keep the last module's notes, as part of your portfolio.** Move them into `guide-history`, so Kiro starts this module fresh while the earlier notes stay in your project:
 
@@ -227,6 +227,8 @@ These are the questions Kiro asked in our test run. Kiro marks its own recommend
 
 **When the course team built it (26 Nov 2026),** Kiro didn't ask about the refusal's wording, chose "Access denied" itself, and done checks 4 and 5 then failed on the title. **Put the title in your answer to the staff-ID question:** title "Only your own claims", reason "You can only see your own expense claims." Kiro again recommended checking the limit after the tool step (question 6 above). Its questions file also showed a visible "Actually, let me revise", with a second list of options. Answer the last version.
 
+**If Kiro asks about a message with several staff IDs in it:** "Refuse it if any staff ID in the message is not the asker's own."
+
 **If Kiro asks whether the agent should remember earlier messages:** "No, not in this module. Memory is in the full build only."
 
 ### Stop 2: the requirements
@@ -240,6 +242,8 @@ These are the questions Kiro asked in our test run. Kiro marks its own recommend
 ### Stop 4: the code generation plan
 
 **File:** the plan in `guide-docs/build/plans/`. Find where it counts the AI calls (the model step) and where it decides to stop (the edge right after the model step). Only if the plan doesn't say, ask: `How do you plan to stop after 4 AI calls, and where does each piece of state change?`
+
+Also read the names of the functions Kiro plans to write in `agent.py`. None of them may have the same name as a helper it imports from `model_tools.py` (`ai_step`, `tool_step`, `tool_reply`). In both of our test runs, Kiro planned its own `tool_step`, and the tests failed until it renamed it. If you see this, send: `Your plan gives a function in agent.py the same name as a helper it imports from model_tools.py. Please give yours a different name.`
 
 ### Stop 5: the code and Kiro's test run
 
