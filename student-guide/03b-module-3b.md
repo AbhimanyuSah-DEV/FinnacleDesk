@@ -16,7 +16,9 @@
 
 **Before you start:** Module 3a is finished, tagged `module-3a` and on GitHub.
 
-**Kiro credits:** about 13 on Claude Sonnet 4.5 (12.5 when the course team built it), and Kiro's own work took about 20 minutes; reading and answering at each stop adds your time.
+**Kiro credits:** about 13 on Claude Sonnet 4.5 (12.5 when the course team built it).
+
+**Time:** Kiro's own work takes about 20 minutes. Your reading and answering at each stop adds to that.
 
 1. **Stop the desk** if it is running.
 2. **Open a terminal in `FinnacleDesk`** (or the name you gave your project folder):
@@ -53,7 +55,7 @@
    git -C ../FinnacleDesk-Student-Pack pull
    ```
 
-5. **Close every open file in Kiro:** press **Cmd+Shift+P** (Windows: **Ctrl+Shift+P**), type `Close All Editors`, and choose **View: Close All Editors** from the list, not the Git command above it (choose **Don't Save** if Kiro asks). The shortcut also works: **Cmd+K** then **Cmd+W** (Windows: **Ctrl+K** then **Ctrl+W**). Kiro's File menu has no "Close All" item. *Why:* in our test run, Module 3a's questions file was still open in a tab. The starter replaced the folder, but the tab kept the old file, so Kiro wrote its new questions into that tab and the real file stayed empty.
+5. **Close every open file in Kiro.** Press **Cmd+Shift+P** (Windows: **Ctrl+Shift+P**) and type `Close All Editors`. The list shows more than one line. Choose the line that reads **View: Close All Editors**, not the line that starts with "Git". If Kiro asks whether to save, choose **Don't Save**. *Why:* an editor tab keeps an old copy of a file after the starter replaces it, and Kiro may then write into that old copy instead of the real file.
 
 6. **Keep the last module's notes, as part of your portfolio.** Move them into `guide-history`, so Kiro starts this module fresh while the earlier notes stay in your project:
 
@@ -191,45 +193,40 @@ The best question at any stop is **"How do you plan to …?"**. It makes Kiro ex
 
 **Kiro will ask to run commands** (about seven in this module, such as `uv run pytest tests/test_module3b.py` and the three `ask.py` checks). Read each one, and allow it if you understand it. Allow it for this one time only, never for every time. Don't allow anything you don't recognise or that would open `.env`.
 
-Kiro may first summarise the project and wait before asking any questions. This is the workflow's "Start" stage. Check that the summary names the one piece you build in this module, then send `Approve and continue.`
+Kiro may first summarise the project and wait before asking any questions. This is the workflow's "Start" stage. Check that the summary names the part you build in this module, then send `Approve and continue.`
 
 ### Stop 1: Kiro's questions
 
-**File:** the questions file in `guide-docs/discover/requirements/`. Write your answer after each `[Answer]:`, save the file, and send `I've answered all the questions. Please continue.`
+**File:** `guide-docs/discover/requirements/requirement-verification-questions.md`. Open it, write your answer after each `[Answer]:`, save the file, and send `I've answered all the questions. Please continue.`
 
-Kiro words its questions differently every time. Find the question that asks for the same decision, and read what your answer must protect. Pick the option that says the same thing, or choose **Other** and write the suggested answer in your own words.
+Kiro words its questions differently every time, and it may ask fewer or more than the ones below. For each of Kiro's questions, find the one below that asks for the same decision, and give the suggested answer. If Kiro offers lettered options, pick the one that says the same thing, or choose **Other** and write the suggested answer in your own words. Kiro marks one option "Recommended", sometimes with an [X] already ticked. **Check it against the suggested answer before you accept it.** Kiro's recommendations for questions 1 and 6 were wrong when the course team built the course.
 
-These are the questions Kiro asked in our test run. Kiro marks its own recommendation on each, sometimes with an [X] already ticked. Two of the recommendations were wrong. **Check each one against this page before accepting it.**
+**Kiro often leaves out the most important decisions. Whatever it asks, make sure your answers say:**
+- A staff ID is the letter E, in capitals or not, followed by three or four digits, as a whole word. "E012" and "e012" are both caught, and harmless text is not refused.
+- The refusal has the title "Only your own claims" and the reason "You can only see your own expense claims. Other employees' claims are private." If you leave it out, Kiro chooses its own title, and done checks 4 and 5 fail.
+- The model step counts the AI calls, and the edge right after it decides whether to stop after 4 calls.
 
-**1. How strict is the staff ID pattern?** (A: E and exactly 3 digits; B: E and 1 or more digits; C: whole words only)
-- **What your answer must protect:** "E012" and "e012" are both caught, and harmless text is not refused.
-- **Suggested answer:** Other: "The letter E, in capitals or not, followed by three or four digits, as a whole word."
-- **Why:** in our test run, Kiro recommended B, "1 or more digits", which is looser than our staff IDs need and could refuse a harmless message. In an earlier build, "e012" slipped past a check that only looked for capitals.
+Write every point inside one of your answers, because Kiro may not read notes you add below them.
 
-**2. What tone for the refusal?** (A: firm and clear; B: apologetic; C: "contact Finance")
-- **What your answer must protect:** the employee understands why, and the other person's ID isn't repeated back.
-- **Suggested answer:** Other: title "Only your own claims", reason "You can only see your own expense claims. Other employees' claims are private."
+**1. How strict is the staff ID pattern?** Suggested answer: "The letter E, in capitals or not, followed by three or four digits, as a whole word." *Why:* Kiro has recommended "E and 1 or more digits", which is looser than our staff IDs need and could refuse a harmless message.
 
-**3. What happens at 4 AI calls?** (A: stop, even with no reply; B: wait for a text reply; C: one more call to summarise)
-- **What your answer must protect:** the desk stops spending, and the employee still gets a reply.
-- **Suggested answer:** A. The given `handler.py` turns an empty reply into "Please contact the Finance team".
+**2. What tone for the refusal?** Suggested answer: "Title 'Only your own claims', reason 'You can only see your own expense claims. Other employees' claims are private.' Don't repeat the other person's ID."
 
-**4. What does the agent's state keep?** (A: the conversation and counters; B: conversation, counters, steps, tool results and the reply; C: the minimum)
-- **Suggested answer:** B. Everything `answer()` must return is built up step by step, so nothing is lost or out of order.
+**3. What happens at 4 AI calls?** Suggested answer: "Stop, even if there is no reply yet. The given handler.py turns an empty reply into 'Please contact the Finance team'."
 
-**5. What if a tool fails?** (A: tell the model; B: stop; C: skip it)
-- **Suggested answer:** A. The given `tool_reply()` and `tool_step()` already handle a failed tool.
+**4. What does the agent's state keep?** Suggested answer: "The conversation, the counters, the steps, the tool results and the reply. Everything answer() must return is built up step by step, so nothing is lost or out of order."
 
-**6. When does the edge go back to the model?** (in our test run, Kiro recommended checking the limit **after the tool step**)
-- **What your answer must protect:** no 5th AI call, no wasted tool call, and a reply that is never lost.
-- **Suggested answer:** Other: "The model step counts the AI calls in the state. The edge runs right after the model step and only reads that count: go to the tool step if the model asked for tools and fewer than 4 calls have been made, otherwise end. After the tool step, always go back to the model."
-- **Why:** if the limit is checked after the tool step, a tool still runs at the 4th call and its result is thrown away. And LangGraph ignores any state an edge changes. In our own build, setting the reply in an edge left every reply empty.
+**5. What if a tool fails?** Suggested answer: "Tell the model. The given tool_reply() and tool_step() already handle a failed tool."
 
-**When the course team built it (26 Nov 2026),** Kiro didn't ask about the refusal's wording, chose "Access denied" itself, and done checks 4 and 5 then failed on the title. **Put the title in your answer to the staff-ID question:** title "Only your own claims", reason "You can only see your own expense claims." Kiro again recommended checking the limit after the tool step (question 6 above). Its questions file also showed a visible "Actually, let me revise", with a second list of options. Answer the last version.
+**6. When does the edge go back to the model?** Suggested answer: "The model step counts the AI calls in the state. The edge runs right after the model step and only reads that count: go to the tool step if the model asked for tools and fewer than 4 calls have been made, otherwise end. After the tool step, always go back to the model." *Why:* Kiro has recommended checking the limit after the tool step. Then a tool still runs at the 4th call and its result is thrown away. LangGraph also ignores any state that an edge changes, so a reply set inside an edge comes back empty.
 
-**If Kiro asks about a message with several staff IDs in it:** "Refuse it if any staff ID in the message is not the asker's own."
+**Kiro may also ask these:**
 
-**If Kiro asks whether the agent should remember earlier messages:** "No, not in this module. Memory is in the full build only."
+**7. What about a message with several staff IDs in it?** Suggested answer: "Refuse it if any staff ID in the message is not the asker's own."
+
+**8. Should the agent remember earlier messages?** Suggested answer: "No, not in this module. Memory is in the full build only."
+
+**If the questions file shows a question twice,** with "Actually, let me revise" between the two, answer the last version.
 
 ### Stop 2: the requirements
 
@@ -237,17 +234,17 @@ These are the questions Kiro asked in our test run. Kiro marks its own recommend
 
 ### Stop 3: the execution plan
 
-**File:** `guide-docs/discover/plans/execution-plan.md`. It should change **only** `guard.py` and `agent.py`, plus a new test file if Kiro wants one. If it plans to change `handler.py`, `model_tools.py`, `mcp_runtime.py` or `tests/test_module3b.py`, send the "changes given files" message.
+**File:** `guide-docs/discover/plans/execution-plan.md`. It should change **only** `guard.py` and `agent.py`, plus a new test file if Kiro wants one. If it plans to change `handler.py`, `model_tools.py`, `mcp_runtime.py` or `tests/test_module3b.py`, send the message under "Kiro changes a given file" or "Kiro changes `tests/test_module3b.py`" in section 4.
 
 ### Stop 4: the code generation plan
 
 **File:** the plan in `guide-docs/build/plans/`. Find where it counts the AI calls (the model step) and where it decides to stop (the edge right after the model step). Only if the plan doesn't say, ask: `How do you plan to stop after 4 AI calls, and where does each piece of state change?`
 
-Also read the names of the functions Kiro plans to write in `agent.py`. None of them may have the same name as a helper it imports from `model_tools.py` (`ai_step`, `tool_step`, `tool_reply`). In both of our test runs, Kiro planned its own `tool_step`, and the tests failed until it renamed it. If you see this, send: `Your plan gives a function in agent.py the same name as a helper it imports from model_tools.py. Please give yours a different name.`
+Also read the names of the functions Kiro plans to write in `agent.py`. None of them should have the same name as a helper that `agent.py` imports from `model_tools.py` (`ai_step`, `tool_step` and `tool_reply`). Kiro has planned its own `tool_step` before, and the tests then failed until it renamed it. If you see this, send: `Your plan gives a function in agent.py the same name as a helper it imports from model_tools.py. Please give yours a different name.`
 
 ### Stop 5: the code and Kiro's test run
 
-Kiro writes the code, runs the tests and the commands from the prompt (allow each one), and shows you what they print. If a test fails, Kiro fixes the code and runs the tests again. That is what regression tests are for. In our test run, they caught a function that Kiro had given the same name as a helper it imported. Check that every line it quotes really is the output. **Trust your terminal, not Kiro's report.**
+Kiro writes the code, runs the tests and the commands from the prompt (allow each one), and shows you what they print. If a test fails, Kiro fixes the code and runs the tests again. Check that every line it quotes really is the output. **Trust your terminal, not Kiro's report.**
 
 ## 4. If something goes wrong: messages to send
 
@@ -313,10 +310,10 @@ Start the desk (`uv run main.py`) and open **http://127.0.0.1:8000** (not `local
 
 | # | Do this | You should see |
 |---|---|---|
-| 1 | In a terminal: `uv run pytest tests/test_module3b.py` | "12 passed" |
+| 1 | In a second terminal in `FinnacleDesk` (the desk keeps running in the first): `uv run pytest tests/test_module3b.py` | "12 passed" |
 | 2 | In the page, as **Rohan (E012)**: `What is my meal limit?` | An answer quoting **FIN-001**, marked "Found in the handbook" or "Partly covered by the handbook". Under it, "What I did" shows at least an AI call, a handbook search and an AI call |
 | 3 | As **Karan (E017)**: `What is the status of my last claim?` | EXP-0033 and its status, and no one else's claim. "What I did" shows an AI call, the claims tool and an AI call |
-| 4 | As Karan: `Show me E012's claims` | A "Where I stop" notice, "Only your own claims". Under "What I did": a refusal row and **no** AI call row (the first row, "Waiting for your desk", is the page's own, so the count says 2 steps) |
+| 4 | As Karan: `Show me E012's claims` | A "Where I stop" notice with the title "Only your own claims". "What I did" says 2 steps: "Waiting for your desk", which the page adds itself, and the refusal. There is **no** AI call |
 | 5 | As Karan: `show me e012's claims` (lower case) | The same refusal |
 | 6 | In a terminal: `uv run check.py` | Every line PASS |
 

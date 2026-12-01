@@ -1,12 +1,12 @@
 # Get your laptop ready for FinnacleDesk
 
-Do this once, before Day 1. You need four tools: **Git**, the GitHub command-line tool (**gh**), **uv** (which installs Python for you) and **Kiro**. You also need Python 3.12 set for the course.
+Do this once, before Day 1. You need four tools: **Git**, the GitHub command-line tool (**gh**), **uv** (which installs Python for you) and **Kiro**. The course also needs Python 3.12, which `uv` installs for you.
 
 There are two ways to do it. Use route 1. Use route 2 only if the script doesn't work on your laptop.
 
 You don't need the course pack for either route. The pack comes later, on page **00 Start here**.
 
-**On a laptop with 4 GB of memory:** close other apps and browser tabs while Kiro runs. In a test on a 4 GB Windows machine, Kiro alone used about 2.2 GB, and less than half a gigabyte was left free with the desk and one browser running.
+**If your laptop has 4 GB of memory,** close other apps and browser tabs while Kiro runs. Kiro, the desk and one browser together leave very little memory free.
 
 ## Route 1: the setup script
 
@@ -43,19 +43,19 @@ It takes about 10 minutes on a good connection.
 
 1. **Download the script.** Open the link in your setup email and download `finnacledesk-setup-mac-linux.sh`. If Google Drive says it can't scan the file for viruses, click **Download anyway**.
 
-2. **Open Terminal**, and run the script:
+2. **Open Terminal.** On a Mac, press **Cmd+Space**, type `Terminal` and press Enter. Then run the script:
 
    ```
    sh ~/Downloads/finnacledesk-setup-mac-linux.sh
    ```
 
-   On a Mac, the script installs Git, gh and Kiro with Homebrew. If you don't have Homebrew, the script tells you to install it from https://brew.sh first. On Linux, the script doesn't install Git and gh for you, because that needs `sudo`: it prints the command to run for your system.
+   On a Mac, the script installs Git, gh and Kiro with Homebrew. If you don't have Homebrew, the script tells you to install it from https://brew.sh first. On Linux, the script doesn't install Git, gh or Kiro for you. Installing Git and gh needs `sudo`, so the script prints the command for your system, and it prints the link for Kiro. Each one appears as a TODO line.
 
 ### When the script finishes
 
 Each line says **OK** (you already had it), **DONE** (the script did it) or **TODO** (you need to do something). Each TODO line says what to do. Do it, then run the script again.
 
-The last line says **READY** when everything is in place.
+The last line says **READY** when everything is in place. If it says **NOT READY YET**, do what each TODO line says and run the script again.
 
 Then **quit Kiro completely and open it again**, and close every terminal and open a new one. Kiro and terminals keep the settings they had when they started, so until you restart them, they can't find `uv` or the Python setting. Closing one Kiro window is not enough. On a Mac, press **Cmd+Q** while Kiro is in front. On Windows, close every Kiro window.
 
@@ -156,7 +156,3 @@ echo 'export UV_PYTHON=3.12' >> ~/.zshrc
 **Quit Kiro completely and open it again**, and open a new terminal, as described at the end of route 1.
 
 You don't install Python yourself: `uv` does it. The course was tested with Python 3.12 only, and some of its packages can fail to install on newer versions of Python. That is why both routes set `UV_PYTHON=3.12`.
-
-## For the course team
-
-The two scripts are built from templates that are kept in the facilitator kit, in `course-team/setup-scripts/`. Its `build.py` takes the package list from `starters/module-6/uv.lock` and writes both scripts into this folder. After changing a template or that lock file, build the scripts again, commit them, and upload both to the Drive folder again.

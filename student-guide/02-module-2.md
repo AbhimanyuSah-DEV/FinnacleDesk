@@ -53,7 +53,7 @@
    git -C ../FinnacleDesk-Student-Pack pull
    ```
 
-5. **Close every open file in Kiro:** press **Cmd+Shift+P** (Windows: **Ctrl+Shift+P**), type `Close All Editors`, and choose **View: Close All Editors** from the list, not the Git command above it (choose **Don't Save** if Kiro asks). The shortcut also works: **Cmd+K** then **Cmd+W** (Windows: **Ctrl+K** then **Ctrl+W**). Kiro's File menu has no "Close All" item. *Why:* an editor tab keeps an old copy of a file after the starter replaces it, and Kiro may then write into that old copy instead of the real file.
+5. **Close every open file in Kiro.** Press **Cmd+Shift+P** (Windows: **Ctrl+Shift+P**) and type `Close All Editors`. The list shows more than one line. Choose the line that reads **View: Close All Editors**, not the line that starts with "Git". If Kiro asks whether to save, choose **Don't Save**. *Why:* an editor tab keeps an old copy of a file after the starter replaces it, and Kiro may then write into that old copy instead of the real file.
 
 6. **Keep the last module's notes, as part of your portfolio.** Move them into `guide-history`, so Kiro starts this module fresh while the earlier notes stay in your project:
 
@@ -121,9 +121,11 @@ Follow page **01**, section 1, steps 1 to 6, but copy `starters/module-2` instea
    uv run pytest tests/test_module2.py
    ```
 
-   You should see "6 failed, 1 skipped". Most failures are one short line, such as "fill in split_into_rules()", and those are the pieces you are about to build. One says FIN-099 is shown as a source: your `found_rule_ids()` will fix that. The first run can take about 20 seconds on a slower laptop. Don't build the handbook index yet. It needs your `split_into_rules()`, so Kiro builds it after writing the code.
+   You should see "6 failed, 1 skipped". Most failures are one short line, such as "fill in split_into_rules()", and those are the parts you are about to build. One says FIN-099 is shown as a source, and your `found_rule_ids()` will fix that. The first run can take about 20 seconds on a slower laptop.
 
-3. **Start a new chat in Kiro** (at the bottom of the chat box: mode **Default**, model **Claude Sonnet 4.5**, and allow file changes). Click the × on the Module 1 chat's tab, so only the new chat is left.
+   Don't build the handbook index yet. It needs your `split_into_rules()`, so Kiro builds it after writing the code.
+
+3. **Start a new chat in Kiro** (at the bottom of the chat box: mode **Default**, model **Claude Sonnet 4.5**, and allow file changes). If an earlier chat is open, click the × on its tab, so only the new chat is left.
 
 **Check before you paste the prompt:**
 
@@ -131,7 +133,7 @@ Follow page **01**, section 1, steps 1 to 6, but copy `starters/module-2` instea
 |---|---|
 | `git status` | "nothing to commit, working tree clean" |
 | Your project folder | `build_index.py`, `handbook_search.py`, `handbook/finance-policy.md`, `tests`; **no** `guide-docs` folder |
-| `.kiro/steering` | Only `core-workflow-cr.md` |
+| `ls .kiro/steering` | Only `core-workflow-cr.md` |
 | The tests | 6 failed, 1 skipped |
 | Kiro | A new, empty chat |
 
@@ -200,37 +202,35 @@ The best question at any stop is **"How do you plan to …?"**. It makes Kiro ex
 
 **Kiro will ask to run commands** (about six in this module, such as `uv run pytest tests/test_module2.py`). Read each one, and allow it if you understand it. Allow it for this one time only, never for every time. Don't allow anything you don't recognise or that would open `.env`.
 
-Kiro may first summarise the project and wait before asking any questions. This is the workflow's "Start" stage. Check that the summary names the one piece you build in this module, then send `Approve and continue.`
+Kiro may first summarise the project and wait before asking any questions. This is the workflow's "Start" stage. Check that the summary names the three functions you build in this module, then send `Approve and continue.`
 
 ### Stop 1: Kiro's questions
 
-**File:** the questions file in `guide-docs/discover/requirements/`. Write your answer after each `[Answer]:`, save the file, and send `I've answered all the questions. Please continue.`
+**File:** `guide-docs/discover/requirements/requirement-verification-questions.md`. Open it, write your answer after each `[Answer]:`, save the file, and send `I've answered all the questions. Please continue.`
 
-Kiro words its questions differently every time, and may ask fewer or more. Find the question that asks for the same decision, and read what your answer must protect. Pick the option that says the same thing, or choose **Other** and write the suggested answer in your own words. Kiro marks one option "Recommended": **check its recommendation against the tests and this page before you accept it.**
+Kiro words its questions differently every time, and it may ask fewer or more than the ones below. For each of Kiro's questions, find the one below that asks for the same decision, and give the suggested answer. If Kiro offers lettered options, pick the one that says the same thing, or choose **Other** and write the suggested answer in your own words. Kiro marks one option "Recommended". **Check it against the suggested answer before you accept it.**
 
-*These are the questions Kiro asked while the course team was building this module (26 Nov 2026, Claude Sonnet 4.5), with the answers that passed every check. Yours may be worded or numbered differently, so find the one that asks for the same decision. Kiro often leaves out the most important decisions, so check your answers against the list below before you send them.*
-
-**Whatever Kiro asks, make sure your answers say:**
+**Kiro often leaves out the most important decisions. Whatever it asks, make sure your answers say:**
 - A rule's text runs from the end of its heading (found with the given `RULE_ID_PATTERN`) to the next rule heading, or to the end of the handbook, so it never runs into the next rule.
 - The score is 1 minus the cosine distance that Chroma returns, kept between 0 and 1, so a higher score always means a closer match.
-- `found_rule_ids()` is plain Python, with no AI call: each ID once, in the order the reply first names it, and only IDs the search returned. *Why:* a made-up rule ID can never become a source; the AI can be wrong about what it cited, and a check in code can't be talked round.
-- If the index hasn't been built, the given `open_collection()` raises a clear error asking to run `build_index.py`, and `search()` lets it through.
+- `found_rule_ids()` is plain Python, with no AI call: each ID once, in the order the reply first names it, and only IDs the search returned. *Why:* a made-up rule ID can never become a source. The AI can be wrong about which rules it cited, and a check in code gives the same result every time.
+- If the index hasn't been built, the given `open_collection()` raises a clear error asking to run `build_index.py`, and `search()` doesn't catch that error, so you see it.
 
 Write every point inside one of your answers, because Kiro may not read notes you add below them.
 
 **1. Where does each rule's text end?** Suggested answer: "From the end of its heading to the next rule heading, or to the end of the handbook."
 
-**2. What about a section with no valid rule ID?** Suggested answer: "Skip it. And if the index hasn't been built, the given open_collection() raises a clear error asking to run build_index.py; search() lets it through."
+**2. What about a section with no valid rule ID?** Suggested answer: "Skip it."
 
 **3. How is Chroma's distance turned into a score?** Suggested answer: "1 minus the cosine distance, kept between 0 and 1."
 
 **4. What if the reply names the same rule ID twice?** Suggested answer: "Each ID once, in the order the reply first names it, and only IDs the search returned. Plain Python, no AI call."
 
-**5. Should rule IDs match case-sensitively?** Suggested answer: "Yes, an exact match, as the given RULE_ID pattern does."
+**5. Should rule IDs match case-sensitively?** Suggested answer: "Yes, an exact match, as the given RULE_ID pattern in handbook_search.py does."
 
-*Kiro also asked these in a later run (30 Nov 2026, Windows):*
+**Kiro may also ask these:**
 
-**6. What if the search finds nothing, or the index is empty?** Kiro may recommend returning an empty list in every case. Check this against the list above. Suggested answer: "Return an empty list only when the search finds nothing. If the index hasn't been built, the given open_collection() raises a clear error asking to run build_index.py, and search() lets it through."
+**6. What if the search finds nothing, or the index is empty?** Kiro may recommend returning an empty list in every case. Check this against the list above. Suggested answer: "Return an empty list only when the search finds nothing. If the index hasn't been built, the given open_collection() raises a clear error asking to run build_index.py, and search() doesn't catch that error, so I see it."
 
 **7. In what order should the passages come back?** Suggested answer: "Best first, in the order Chroma returns them."
 
@@ -240,7 +240,7 @@ Write every point inside one of your answers, because Kiro may not read notes yo
 
 ### Stop 3: the execution plan
 
-**File:** `guide-docs/discover/plans/execution-plan.md`. It should change **only** `split_into_rules()` in `build_index.py` and `search()` and `found_rule_ids()` in `handbook_search.py`, plus a new test file if Kiro wants one. If it plans to change `handler.py`, the given helpers or `tests/test_module2.py`, send the "changes given files" message.
+**File:** `guide-docs/discover/plans/execution-plan.md`. It should change **only** `split_into_rules()` in `build_index.py` and `search()` and `found_rule_ids()` in `handbook_search.py`, plus a new test file if Kiro wants one. If it plans to change `handler.py`, the given helpers or `tests/test_module2.py`, send the message under "Kiro changes a given file" or "Kiro changes `tests/test_module2.py`" in section 4.
 
 ### Stop 4: the code generation plan
 
@@ -307,7 +307,7 @@ Start the desk (`uv run main.py`) and open **http://127.0.0.1:8000** (not `local
 
 | # | Do this | You should see |
 |---|---|---|
-| 1 | In a second terminal: `uv run pytest tests/test_module2.py` | "6 passed, 1 skipped" |
+| 1 | In the second terminal: `uv run pytest tests/test_module2.py` | "6 passed, 1 skipped" |
 | 2 | In a terminal: `uv run build_index.py` (if Kiro hasn't already) | Ends with "Rules indexed: 12" |
 | 3 | In the page, as **Rohan (E012)**: `What is my meal limit?` | An answer quoting **FIN-001**, marked "Found in the handbook" or "Partly covered by the handbook", with FIN-001 as its source |
 | 4 | `What does rule FIN-099 say?` | The handbook has no such rule, and **no** source is shown |

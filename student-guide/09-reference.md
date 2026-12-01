@@ -5,12 +5,13 @@
 | Word | Meaning |
 |---|---|
 | **Kiro** | The coding assistant that writes and tests the code for you. |
-| **Credit** | Kiro's unit of use. A free account has 50 a month; each module uses about 7 to 14 on Claude Sonnet 4.5 (the whole course about 70 when the course team built it). |
-| **Default, Claude Sonnet 4.5 and allow file changes** | Kiro's chat mode, model and file-change setting, all at the bottom of the chat box. Use mode **Default** (Kiro's free-form chat; older versions called it Vibe), model **Claude Sonnet 4.5** (open the model menu and check it is chosen; switch to **Auto**, which costs fewer credits, only if page 08 or your facilitator says so), and set it to allow file changes (Kiro edits files without asking but asks before running a command; older versions had an Autopilot switch for this). |
+| **Credit** | Kiro's unit of use. A free account has 50 a month. Each module uses between 6 and 14 on Claude Sonnet 4.5, and the whole course about 60 to 70, so you need a spare account. |
+| **Mode: Default** | Kiro's free-form chat mode, chosen at the bottom of the chat box. Older versions called it Vibe. |
+| **Model: Claude Sonnet 4.5** | The AI model this course uses. Open the model menu at the bottom of the chat box and check that it is chosen. Change to **Auto**, which costs fewer credits, only if page 08 or your facilitator says so. |
+| **Allow file changes** | The setting that lets Kiro edit files without asking. Kiro still asks before it runs a command. |
 | **Files-changed bar** | After Kiro edits files, a bar above the chat box shows "N files changed · View changes · Revert changes". Leave it alone. **Never click Revert changes:** it undoes Kiro's work. |
 | **G.U.I.D.E.** | The step-by-step method Kiro follows, stopping after each stage for your review. |
 | **`guide-docs`** | The folder where Kiro keeps one module's questions, requirements, plan, design, test results and progress. |
-| **Trusted commands, denylist** | Kiro settings: commands it may run without asking you, and words that make it always ask. |
 | **Prompt** | The message you paste into Kiro at the start of a module. |
 | **Terminal** | The window where you type commands: Terminal on a Mac, PowerShell on Windows. |
 | **Desk, server** | The program on your laptop that answers the chat page's messages. You start it with `uv run main.py`. |
@@ -22,6 +23,7 @@
 | **`.env` file** | A private file in your project folder that holds your keys and settings. Git never saves it. Never share it. |
 | **API key** | A password that lets your program use a service, such as Gemini or LangSmith. |
 | **Token (in LangSmith)** | The unit an AI model counts and charges for. One token is often roughly three-quarters of an English word. |
+| **Token (in Module 5)** | The signed text at the end of an Approve or Reject link. It holds the claim ID, the decision, the expiry time and the signature. It is not the same as an AI token. |
 | **Handbook index** | The searchable copy of the handbook that Module 2 builds. |
 | **CSV file** | A simple table stored as text, with commas between the values. |
 | **Git, commit** | Git keeps the history of your work. A commit is one saved version. |
@@ -41,15 +43,17 @@
 - **Open a terminal in a folder.**
   - On a Mac: open Terminal, type `cd ` (with a space), drag the folder onto the window, and press Enter.
   - On Windows: open the folder in File Explorer, click the address bar, type `powershell`, and press Enter.
-- **See where you are:** `pwd` (on Windows, `(Get-Location).Path` prints the address alone)
+- **See where you are:** `pwd`. On Windows, `pwd` prints a small table. To print only the folder's path, use `(Get-Location).Path`.
 - **Go up one folder:** `cd ..`
 - **See every file, including hidden ones:** `ls -a` (Mac) or `Get-ChildItem -Force` (Windows). Files and folders whose names start with a dot, such as `.env` and `.kiro`, are hidden unless you ask for them.
 
 ## Starting your desk
 
-Module 1, section 5, shows how. Every module starts it the same way: `uv run main.py` in a terminal in `FinnacleDesk`, then `http://127.0.0.1:8000` in your browser.
+Module 1, section 5, shows how. Every module starts it the same way: `uv run main.py` in a terminal in `FinnacleDesk`, then `http://127.0.0.1:8000` in your browser. To stop the desk, click in that terminal and press **Ctrl+C**.
 
-**The two times under an answer.** The "What I did" label adds up the steps it lists, which are the AI calls and the tool calls. Open it, and the "Total" line shows the whole time your desk took for that message, including the work between the steps. The total is always the larger one.
+## The two times under an answer
+
+The "What I did" line under an answer shows a time. That time is the AI calls and the tool calls added together. Click "What I did" to open the list. Its last line, "Total", shows the whole time your desk took for the message, including the work between the steps. The Total is always the larger of the two.
 
 ## Reading LangSmith
 
@@ -74,27 +78,7 @@ Each starter replaces the earlier modules' code with the course team's version, 
 
 ## Getting corrections to the course pack
 
-When your facilitator says the course pack has been corrected, get the corrections before you start the next module, never in the middle of one:
-
-**Mac:**
-
-```
-cd ~/Workspaces/FinnacleDesk-Student-Pack
-```
-
-**Windows:**
-
-```
-cd $HOME\Workspaces\FinnacleDesk-Student-Pack
-```
-
-Then, on both:
-
-```
-git pull
-```
-
-It prints the files that changed, or "Already up to date." You don't copy anything into your project here: each module's starter brings its own checklist. This changes only the course pack, never your `FinnacleDesk` project. If it says you have local changes, you edited a pack file by mistake: tell your facilitator.
+Step 4 of every module page updates the course pack (`git -C ../FinnacleDesk-Student-Pack pull`), so you get every correction before you start a module. It prints the files that changed, or "Already up to date." It changes only the course pack, never your `FinnacleDesk` project. If it says you have local changes, you edited a pack file by mistake, so tell your facilitator.
 
 ## Reading an earlier module
 

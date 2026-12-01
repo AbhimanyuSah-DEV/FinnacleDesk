@@ -15,7 +15,7 @@
 
 ## 1. Get the starter
 
-**Before you start:** page **00 Start here** is done: the tools are installed, the course pack is in your `Workspaces` folder, and you have your Gemini and LangSmith keys.
+**Before you start,** finish page **00 Start here**. The tools are installed, the course pack is in your `Workspaces` folder, and you have your Gemini and LangSmith keys.
 
 **Kiro credits:** about 12 on Claude Sonnet 4.5 (11.7 when the course team built it).
 
@@ -71,7 +71,7 @@
    git init -b main
    ```
 
-   `-b main` names your branch `main`, which is the name the push at the end of this module uses. Without it, Git on some laptops (Windows, in our test) names the branch `master`, and that push fails.
+   `-b main` names your branch `main`. Without it, Git on some laptops names the branch `master`, and the push at the end of this module fails. The two `git config` lines below put your name on this project's commits, even if the name you set on page 00 is missing.
 
    ```
    git config --local user.name "Your Name"
@@ -103,7 +103,8 @@
    notepad .env
    ```
 
-   Paste your own Gemini and LangSmith keys after the `=` signs (no spaces or quotes). **Save the file** and close the editor. Never paste a key into Kiro's chat.
+   Paste your Gemini key straight after `GEMINI_API_KEY=`, and your LangSmith key straight after `LANGSMITH_API_KEY=`. Don't add spaces or quotes, and leave the other lines as they are. **Save the file** and close the editor. Never paste a key into Kiro's chat.
+
 6. **Save the starting point:**
 
    ```
@@ -136,7 +137,9 @@
 
    Open **http://127.0.0.1:8000** in your browser (not `localhost`), and ask `What is FinnacleDesk?`. The desk replies "I encountered an unexpected issue. Please try again." That is expected: the desk can't ask Gemini anything until you build `call_gemini()`. Go back to the terminal and press **Ctrl+C** to stop the desk.
 
-10. **Open `FinnacleDesk` in Kiro** (File > Open Folder). If Kiro asks whether you trust the folder, or shows **Restricted Mode**, choose to trust the folder: Kiro can't work on your project until you do. Then start a new chat (at the bottom of the chat box: mode **Default**, model **Claude Sonnet 4.5**, and allow file changes).
+10. **Open `FinnacleDesk` in Kiro** (File > Open Folder). If Kiro asks whether you trust the folder, or shows **Restricted Mode**, choose to trust the folder. Kiro can't work on your project until you do.
+
+11. **Start a new chat in Kiro.** At the bottom of the chat box, set the mode to **Default** and the model to **Claude Sonnet 4.5**, and allow file changes.
 
 **Check before you paste the prompt:**
 
@@ -144,7 +147,7 @@
 |---|---|
 | `git status` | "nothing to commit, working tree clean" |
 | Your project folder | `main.py`, `handler.py`, `gemini_client.py`, `tests`, `ui`; **no** `guide-docs` folder |
-| `.kiro/steering` | Only `core-workflow-cr.md` |
+| `ls .kiro/steering` | Only `core-workflow-cr.md` |
 | The tests | 6 failed, 1 skipped |
 | Kiro | A new, empty chat |
 
@@ -211,21 +214,19 @@ Kiro may first summarise the project and wait before asking any questions. This 
 
 ### Stop 1: Kiro's questions
 
-**File:** the questions file in `guide-docs/discover/requirements/`. Write your answer after each `[Answer]:`, save the file, and send `I've answered all the questions. Please continue.`
+**File:** `guide-docs/discover/requirements/requirement-verification-questions.md`. Open it, write your answer after each `[Answer]:`, save the file, and send `I've answered all the questions. Please continue.`
 
-Kiro words its questions differently every time, and may ask fewer or more. Find the question that asks for the same decision, and read what your answer must protect. Pick the option that says the same thing, or choose **Other** and write the suggested answer in your own words. Kiro marks one option "Recommended": **check its recommendation against the tests and this page before you accept it.**
+Kiro words its questions differently every time, and it may ask fewer or more than the ones below. For each of Kiro's questions, find the one below that asks for the same decision, and give the suggested answer. If Kiro offers lettered options, pick the one that says the same thing, or choose **Other** and write the suggested answer in your own words. Kiro marks one option "Recommended". **Check it against the suggested answer before you accept it.**
 
-*These are the questions Kiro asked while the course team was building this module (25 Nov 2026, Claude Sonnet 4.5), with the answers that passed every check. Yours may be worded or numbered differently, so find the one that asks for the same decision. Kiro often leaves out the most important decisions, so check your answers against the list below before you send them.*
-
-**Whatever Kiro asks, make sure your answers say:**
+**Kiro often leaves out the most important decisions. Whatever it asks, make sure your answers say:**
 - The token counts come from Gemini's response (`usage_metadata`), never estimated. *Why:* counting by hand gives different numbers from the ones Gemini charges for, and LangSmith should show the real cost.
-- At most 3 attempts in all, waiting 1, then 2 seconds (exponential backoff). *Why:* each wait doubles, so a busy Gemini gets time to recover while the employee still hears back within seconds. It is a good interview example of an algorithm in your own build.
+- At most 3 attempts in all, waiting 1, then 2 seconds (exponential backoff). *Why:* each wait doubles, so a busy Gemini gets time to recover while the employee still hears back within seconds.
 - After the last failed attempt, raise `GeminiAPIError` with a short message; the given `handler.py` turns it into a friendly reply.
 - Nothing logs the key or the settings.
 
 Write every point inside one of your answers, because Kiro may not read notes you add below them.
 
-**1. Which errors should be retried?** Suggested answer: "Any error from the call, at most 3 attempts in all, waiting 1, then 2 seconds between them, as the prompt says; the tests raise a general error."
+**1. Which errors should be retried?** Suggested answer: "Any error from the call. Make at most 3 attempts in all, waiting 1 second and then 2 seconds between them."
 
 **2. What if Gemini returns no text?** Suggested answer: "Return the empty string as it is."
 
@@ -235,7 +236,7 @@ Write every point inside one of your answers, because Kiro may not read notes yo
 
 **5. Which names do the token counts use?** Suggested answer: "Map them: prompt_token_count to input_tokens, candidates_token_count to output_tokens, total_token_count to total_tokens, read from usage_metadata."
 
-*In a test run on Windows (30 Nov 2026), Kiro also asked these two questions:*
+**Kiro may also ask these:**
 
 **6. What if `usage_metadata` is missing from the response?** Suggested answer: "Don't handle it specially. Read the token counts from usage_metadata, mapped as in the answer about token names."
 
@@ -247,7 +248,7 @@ Write every point inside one of your answers, because Kiro may not read notes yo
 
 ### Stop 3: the execution plan
 
-**File:** `guide-docs/discover/plans/execution-plan.md`. It should change **only** `gemini_client.py`, plus a new test file if Kiro wants one. If it plans to change `handler.py`, `main.py`, `ask.py` or `tests/test_module1.py`, send the "changes given files" message.
+**File:** `guide-docs/discover/plans/execution-plan.md`. It should change **only** `gemini_client.py`, plus a new test file if Kiro wants one. If it plans to change `handler.py`, `main.py`, `ask.py` or `tests/test_module1.py`, send the message under "Kiro changes a given file" or "Kiro changes `tests/test_module1.py`" in section 4.
 
 ### Stop 4: the code generation plan
 
@@ -261,7 +262,7 @@ If the plan is unclear on either of the last two, ask: `How do you plan to time 
 
 ### Stop 5: the code and Kiro's test run
 
-Kiro writes `call_gemini()`, runs the tests and the commands from the prompt (allow each one), and shows you what they print. It then points you to the done checks in section 5. Check that every line it quotes really is the output. If a result looks too neat, run the command yourself. **Trust your terminal, not Kiro's report.**
+Kiro writes `call_gemini()`, runs the tests and the commands from the prompt (allow each one), and shows you what they print. It then points you to the done checks in section 5. Check that every line it quotes really is the output. If you are not sure a result is real, run the command yourself. **Trust your terminal, not Kiro's report.**
 
 Kiro may also test the chat route itself, with a short Python command that sends "Hello" to `/api/chat`. That is expected, and you can allow it.
 
@@ -324,15 +325,15 @@ Start the desk and open the chat page:
 uv run main.py
 ```
 
-Then open **http://127.0.0.1:8000** in your browser (not `localhost`).
+Then open **http://127.0.0.1:8000** in your browser (not `localhost`). Leave the desk running in this terminal. For the terminal checks, open a second terminal in your `FinnacleDesk` folder (Mac: `cd ~/Workspaces/FinnacleDesk`; Windows: `cd $HOME\Workspaces\FinnacleDesk`).
 
 | # | Do this | You should see |
 |---|---|---|
-| 1 | In a second terminal: `uv run pytest tests/test_module1.py` | "6 passed, 1 skipped" |
+| 1 | In the second terminal: `uv run pytest tests/test_module1.py` | "6 passed, 1 skipped" |
 | 2 | In the page: `What is FinnacleDesk?` | A short answer. Under it, "What I did" shows one AI call with its tokens and seconds |
 | 3 | In the page: `Say hello in three languages.` | An answer, with a different token count from check 2 |
-| 4 | In a terminal: `uv run ask.py "What is FinnacleDesk?" --as E012` | A reply, and usage with tokens above zero |
-| 5 | In a terminal: `uv run check.py` | Every line PASS |
+| 4 | In the second terminal: `uv run ask.py "What is FinnacleDesk?" --as E012` | A reply, and usage with tokens above zero |
+| 5 | In the second terminal: `uv run check.py` | Every line PASS |
 | 6 | Turn off Wi-Fi, ask one more question in the page, then turn Wi-Fi back on | After a few seconds, a friendly "having trouble connecting" reply, not an error page |
 
 If a check fails, see page **08**, "A done check fails".

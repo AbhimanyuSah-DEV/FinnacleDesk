@@ -8,13 +8,15 @@
 > - **Who is asking:** the system tells the tool who is asking. The AI model never gets a say, because it could be talked into naming someone else.
 > - **Tests you are given:** the tests are written before your code, and they fail until your code is right.
 
-**What you'll see working at the end:** `uv run tools_check.py --as E017` lists only Karan's claim. In Module 3b you add the agent, and then the chat page answers "What is the status of my last claim?".
+**What you'll see working at the end:** `uv run tools_check.py --as E017` lists only the claim of Karan Bose (E017). In Module 3b you add the agent, and then the chat page answers "What is the status of my last claim?".
 
 **What the full build adds** (your facilitator shows it): a second tool used side by side, conversation memory, questions back to the employee, an allow-list of tools kept in a settings file, and one LangSmith trace per message.
 
 ## 1. Get the starter
 
-**Kiro credits:** about 10 on Claude Sonnet 4.5 (9.9 when the course team built it), and Kiro's own work took about 25 minutes; reading and answering at each stop adds your time.
+**Kiro credits:** about 10 on Claude Sonnet 4.5 (9.9 when the course team built it).
+
+**Time:** Kiro's own work takes about 25 minutes. Your reading and answering at each stop adds to that.
 
 ### If you have a FinnacleDesk project from Module 2
 
@@ -53,7 +55,7 @@
    git -C ../FinnacleDesk-Student-Pack pull
    ```
 
-5. **Close every open file in Kiro:** press **Cmd+Shift+P** (Windows: **Ctrl+Shift+P**), type `Close All Editors`, and choose **View: Close All Editors** from the list, not the Git command above it (choose **Don't Save** if Kiro asks). The shortcut also works: **Cmd+K** then **Cmd+W** (Windows: **Ctrl+K** then **Ctrl+W**). Kiro's File menu has no "Close All" item. *Why:* an editor tab keeps an old copy of a file after the starter replaces it, and Kiro may then write into that old copy instead of the real file.
+5. **Close every open file in Kiro.** Press **Cmd+Shift+P** (Windows: **Ctrl+Shift+P**) and type `Close All Editors`. The list shows more than one line. Choose the line that reads **View: Close All Editors**, not the line that starts with "Git". If Kiro asks whether to save, choose **Don't Save**. *Why:* an editor tab keeps an old copy of a file after the starter replaces it, and Kiro may then write into that old copy instead of the real file.
 
 6. **Keep the last module's notes, as part of your portfolio.** Move them into `guide-history`, so Kiro starts this module fresh while the earlier notes stay in your project:
 
@@ -105,96 +107,7 @@
 
 ### If you are starting here, with no project yet
 
-1. **Open a terminal in your `Workspaces` folder:**
-
-   **Mac:**
-
-   ```
-   cd ~/Workspaces
-   ```
-
-   **Windows:**
-
-   ```
-   cd $HOME\Workspaces
-   ```
-
-2. **Update the course pack:**
-
-   ```
-   git -C FinnacleDesk-Student-Pack pull
-   ```
-
-3. **Copy the starter into a new project folder.** If a folder named `FinnacleDesk` already exists in `Workspaces`, don't copy into it. Use another name, such as `FinnacleDesk-3`, everywhere this page says `FinnacleDesk`.
-
-   **Mac:**
-
-   ```
-   cp -R FinnacleDesk-Student-Pack/starters/module-3a FinnacleDesk
-   ```
-
-   **Windows:**
-
-   ```
-   Copy-Item -Recurse FinnacleDesk-Student-Pack\starters\module-3a FinnacleDesk
-   ```
-
-   Then copy your interview checklist into it. **Mac:** `cp FinnacleDesk-Student-Pack/interview-checklist.md FinnacleDesk/` **Windows:** `Copy-Item FinnacleDesk-Student-Pack\interview-checklist.md FinnacleDesk\`
-
-4. **Go into `FinnacleDesk`,** and make it a Git project with your name on the commits:
-
-   ```
-   cd FinnacleDesk
-   ```
-
-   ```
-   git init -b main
-   ```
-
-   `-b main` names your branch `main`, the name GitHub uses. Without it, Git on some laptops (Windows, in our test) names the branch `master`, and a later `git push -u origin main` fails.
-
-   ```
-   git config --local user.name "Your Name"
-   ```
-
-   ```
-   git config --local user.email "you@example.com"
-   ```
-
-5. **Make your `.env` file.** Copy `.env.example` to `.env`, and open it in a text editor:
-
-   **Mac:**
-
-   ```
-   cp .env.example .env
-   ```
-
-   ```
-   open -e .env
-   ```
-
-   **Windows:**
-
-   ```
-   Copy-Item .env.example .env
-   ```
-
-   ```
-   notepad .env
-   ```
-
-   Paste your own Gemini and LangSmith keys after the `=` signs (no spaces or quotes). **Save the file** and close the editor. Never paste a key into Kiro's chat.
-6. **Save the starting point:**
-
-   ```
-   git add -A
-   ```
-
-   ```
-   git commit -m "Start Module 3a (given starter)"
-   ```
-
-7. **Open `FinnacleDesk` in Kiro** (File > Open Folder). If Kiro asks whether you trust the folder, or shows **Restricted Mode**, choose to trust the folder: Kiro can't work on your project until you do.
+Follow page **01**, section 1, steps 1 to 6, but copy `starters/module-3a` instead of `starters/module-1`, and use the commit message "Start Module 3a (given starter)". When you reach "Start a new chat in Kiro" below, first open `FinnacleDesk` in Kiro (File > Open Folder) and trust the folder, as in page **01**, section 1, step 10.
 
 ### Then, in both cases
 
@@ -220,7 +133,7 @@
    uv run pytest tests/test_module3a.py
    ```
 
-   You should see "7 failed". Each failure is one short line, such as "Unknown tool: get_my_expense_claims", which is the piece you are about to build.
+   You should see "7 failed". Each failure is one short line, such as "Unknown tool: get_my_expense_claims", which is the part you are about to build.
 
 4. **Start a new chat in Kiro** (at the bottom of the chat box: mode **Default**, model **Claude Sonnet 4.5**, and allow file changes). If an earlier chat is open, click the × on its tab, so only the new chat is left.
 
@@ -230,7 +143,7 @@
 |---|---|
 | `git status` | "nothing to commit, working tree clean" |
 | Your project folder | `finnacle_mcp_server`, `mcp_runtime.py`, `tools_check.py`, `tests`; **no** `guide-docs` folder |
-| `.kiro/steering` | Only `core-workflow-cr.md` |
+| `ls .kiro/steering` | Only `core-workflow-cr.md` |
 | The tests | 7 failed |
 | Kiro | A new, empty chat |
 
@@ -289,7 +202,7 @@ Follow the classroom G.U.I.D.E. workflow in `.kiro/steering/`. Before you write 
 Kiro stops after each stage and waits for you. At every stop:
 
 1. **Open the file** Kiro names, and read it.
-2. **Read Kiro's PASS and FAIL list** against `checklists/module-3a.md`. If Kiro didn't show one, send: `Please check this stage against its section of checklists/module-3a.md and list each item with PASS or FAIL, quoting the line that proves it.`
+2. **Read Kiro's PASS and FAIL list** against `checklists/module-3a.md`. Kiro should put it in its message, with a quote for each item. If it didn't, send: `Please check this stage against its section of checklists/module-3a.md and list each item with PASS or FAIL, quoting the line that proves it.`
 3. **Spot-check two PASS items yourself** in the file.
 4. **If something is wrong,** send the matching message from section 4. If nothing is wrong, send `Approve and continue.`
 
@@ -301,42 +214,39 @@ Kiro may first summarise the project and wait before asking any questions. This 
 
 ### Stop 1: Kiro's questions
 
-**File:** the questions file in `guide-docs/discover/requirements/`. Write your answer after each `[Answer]:`, save the file, and send `I've answered all the questions. Please continue.`
+**File:** `guide-docs/discover/requirements/requirement-verification-questions.md`. Open it, write your answer after each `[Answer]:`, save the file, and send `I've answered all the questions. Please continue.`
 
-Kiro words its questions differently every time, and may ask fewer or more. Find the question that asks for the same decision, and read what your answer must protect. Kiro's letters change from run to run, so pick the option that says the same thing, or choose **Other** and write the suggested answer in your own words.
+Kiro words its questions differently every time, and it may ask fewer or more than the ones below. For each of Kiro's questions, find the one below that asks for the same decision, and give the suggested answer. If Kiro offers lettered options, pick the one that says the same thing, or choose **Other** and write the suggested answer in your own words. Kiro marks one option "Recommended". **Check it against the suggested answer before you accept it.** One of Kiro's recommendations fails a regression test (question 5).
 
-These are the questions Kiro asked in our test run, with its letters. Kiro marks one option "Recommended" each time. **Check its recommendation against the tests and this page before accepting it.** In our test run, one recommendation would have failed a regression test.
+**Kiro often leaves out the most important decisions. Whatever it asks, make sure your answers say:**
+- The tool takes no inputs at all. It reads who is asking from `_meta`. *Why:* the AI model writes a tool's inputs. If the tool took an employee ID, a cleverly worded message could make the model pass someone else's.
+- The error for a missing asker uses the word "asker".
+- Claims come newest first, by expense date.
+- Every column of `data/expense_claims.csv` is returned.
+- Dates stay as YYYY-MM-DD.
+- An empty "decided by" stays as an empty value.
 
-**1. What should each claim contain?** (A: all the columns; B: only the essential ones; C: nested groups)
-- **What your answer must protect:** the model can answer common questions without guessing.
-- **Suggested answer:** A, every column in `data/expense_claims.csv`.
+Write every point inside one of your answers, because Kiro may not read notes you add below them.
 
-**2. How are dates written?** (A: YYYY-MM-DD as in the file; B: with a time; C: a number)
-- **Suggested answer:** A. The prompt asks for YYYY-MM-DD.
+**1. What should each claim contain?** Suggested answer: "Every column in data/expense_claims.csv."
 
-**3. "Newest first" by which date?** (A: the expense date; B: the date submitted; C: the claim ID)
-- **Suggested answer:** A, the expense date, so "my last claim" is the first one.
+**2. How are dates written?** Suggested answer: "YYYY-MM-DD, as in the file."
 
-**4. What about an empty "decided by" for a pending claim?** (A: keep it as an empty text; B: null; C: leave the field out)
-- **Suggested answer:** A. The tests check that every field is there.
+**3. "Newest first" by which date?** Suggested answer: "The expense date, so 'my last claim' is the first one." Kiro may recommend the date submitted and say the test requires it. The test doesn't require it. Keep the expense date.
 
-**5. What does the error say when there is no asker?**
-- **What your answer must protect:** the tool never returns claims without knowing who is asking, and the error says so.
-- **Suggested answer:** the option that says the **asker** is missing (in our test run, A: "No asker_id in request metadata").
-- **Why:** in our test run, Kiro recommended "Authentication required: unable to determine who is asking", which never says "asker", so the regression test would fail. Kiro had even noted that the test looks for that word.
+**4. What about an empty "decided by" for a pending claim?** Suggested answer: "Keep it as an empty value. The tests check that every field is there."
 
-**6. Read the file on every call, or keep it in memory?** (A: every call; B: once at start; C: a database)
-- **Suggested answer:** A. The file is small, and the answer is always current.
+**5. What does the error say when there is no asker?** Suggested answer: the option that says the **asker** is missing, such as "No asker_id in request metadata". *Why:* the regression test looks for the word "asker" in the error. Kiro has recommended "Authentication required: unable to determine who is asking", which fails that test.
 
-**When the course team built it (26 Nov 2026),** Kiro asked six similar questions. It recommended sorting by the date **submitted** and claimed the test requires it, which is not true (both dates give the same order for E012's claims). Keep the expense date. Its plan read the asker through the given helper `asker_id_from(ctx)`, which is correct, because that helper already uses `getattr`.
+**6. Read the file on every call, or keep it in memory?** Suggested answer: "Read it on every call. The file is small, and the answer is always current."
 
-**If Kiro asks whether the tool should take inputs** (such as an employee ID or a date range): "No inputs at all. The tool reads who is asking from `_meta` and returns only that person's claims." *Why:* the AI model writes a tool's inputs. If the tool took an employee ID, a cleverly worded message could make the model pass someone else's.
+**Kiro may also ask these:**
 
-**If Kiro asks what to return for an employee who has no claims, or who isn't in the file:** "An empty list, as the test expects."
+**7. Should the tool take inputs, such as an employee ID or a date range?** Suggested answer: "No inputs at all. The tool reads who is asking from _meta and returns only that person's claims."
 
-**If Kiro asks how to write the amounts:** "As whole numbers, as they are in the file, with no ₹ sign."
+**8. What should the tool return for an employee who has no claims, or who isn't in the file?** Suggested answer: "An empty list, as the test expects."
 
-**Whatever Kiro asks, make sure your answers say:** every column of `data/expense_claims.csv` is returned; dates stay as YYYY-MM-DD; an empty "decided by" stays as an empty text; the tool takes no inputs. Write every point inside one of your answers, because Kiro may not read notes you add below them. In our Windows test (30 Nov 2026), Kiro asked only four questions, and left out the date format, the empty "decided by" and the inputs.
+**9. How should the amounts be written?** Suggested answer: "As whole numbers, as they are in the file, with no ₹ sign."
 
 ### Stop 2: the requirements
 
@@ -344,7 +254,7 @@ These are the questions Kiro asked in our test run, with its letters. Kiro marks
 
 ### Stop 3: the execution plan
 
-**File:** `guide-docs/discover/plans/execution-plan.md`. It should change **only** `finnacle_mcp_server/server.py`, plus a new test file if Kiro wants one. If it plans to change `mcp_runtime.py`, `handler.py` or `tests/test_module3a.py`, send the "changes given files" message.
+**File:** `guide-docs/discover/plans/execution-plan.md`. It should change **only** `finnacle_mcp_server/server.py`, plus a new test file if Kiro wants one. If it plans to change `mcp_runtime.py`, `handler.py` or `tests/test_module3a.py`, send the message under "Kiro changes a given file" or "Kiro changes `tests/test_module3a.py`" in section 4.
 
 ### Stop 4: the code generation plan
 
@@ -352,7 +262,7 @@ These are the questions Kiro asked in our test run, with its letters. Kiro marks
 
 ### Stop 5: the code and Kiro's test run
 
-Kiro writes the tool, runs the tests and the commands from the prompt (allow each one), and shows you what they print. It then points you to the done checks in section 5. In 3a the chat page can't use the new tool yet, so the done checks are all in the terminal. Check that every line it quotes really is the output. If a result looks too neat, run the command yourself. **Trust your terminal, not Kiro's report.**
+Kiro writes the tool, runs the tests and the commands from the prompt (allow each one), and shows you what they print. It then points you to the done checks in section 5. In 3a the chat page can't use the new tool yet, so the done checks are all in the terminal. Check that every line it quotes really is the output. If you are not sure a result is real, run the command yourself. **Trust your terminal, not Kiro's report.**
 
 ## 4. If something goes wrong: messages to send
 
@@ -417,12 +327,11 @@ Run each of these yourself, in a terminal in `FinnacleDesk`:
 | 3 | `uv run tools_check.py --as E012` | "Claims for E012: 2": EXP-0031 first, then EXP-0027 |
 | 4 | `uv run tools_check.py --as E999` | "Claims for E999: 0" |
 | 5 | `uv run check.py` | Every line PASS |
-| 6 | Open `finnacle_mcp_server/server.py` and find your tool | It has no inputs except `ctx`, and its description names every field |
+| 6 | Open `finnacle_mcp_server/server.py` and find your tool | Its only parameter is `ctx`, which the system fills in. It takes no inputs from the AI model, and its description names every field |
 
 ## 6. Finish Module 3a
 
-1. Stop the desk if it is running.
-2. Send this to Kiro:
+1. Send this to Kiro:
 
    ```
    Please make sure guide-docs/guide-state.md and audit.md are up to date. Then run git add -A and check the staged files for keys with this one command, which prints file names only: git grep --cached -lE "AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_". Never open or search .env. If the command lists no files, show me the staged files, then commit with the message "Module 3a: the claims tool".
@@ -432,21 +341,22 @@ Run each of these yourself, in a terminal in `FinnacleDesk`:
 
    In Kiro's terminal, the key-check command may show a **red ✗**. That means it found no keys, which is what you want.
 
-3. When Kiro has finished, in a terminal in `FinnacleDesk`:
+2. When Kiro has finished, in a terminal in `FinnacleDesk`:
 
    ```
    git status
    ```
 
    You should see "nothing to commit, working tree clean". If not, send Kiro: `Please commit the files that git status still shows.`
-4. Check that your keys and the index will never be sent:
+3. Check that your keys and the index will never be sent:
 
    ```
    git check-ignore .env chroma_data
    ```
 
-   It should print both names.
-5. Label and send:
+   It should print both names. If not, send Kiro: `Please add .env and chroma_data/ to .gitignore and commit.`
+
+4. Label this point as the end of Module 3a, then send your work to GitHub:
 
    ```
    git tag -a module-3a -m "Module 3a: the claims tool"
@@ -462,7 +372,7 @@ Run each of these yourself, in a terminal in `FinnacleDesk`:
 
    If you started this module with no project, `git push` stops with "No configured push destination", because your project isn't on GitHub yet. Make your GitHub repository and connect it as in page **01**, section 6, steps 6 and 7, which also send your work and the tag.
 
-6. **Add to your interview checklist.** Open `interview-checklist.md`. Under "Your notes", add two or three sentences for question 3 ("What is the agent not allowed to do, and how is that enforced?"), naming your tool and how it learns who is asking. Save it, then send it:
+5. **Add to your interview checklist.** Open `interview-checklist.md`. Under "Your notes", add two or three sentences for question 3 ("What is the agent not allowed to do, and how is that enforced?"), naming your tool and how it learns who is asking. Save it, then send it:
 
    ```
    git add interview-checklist.md

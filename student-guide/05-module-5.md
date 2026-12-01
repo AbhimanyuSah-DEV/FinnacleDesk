@@ -8,15 +8,15 @@
 > - **Constant-time comparison:** `hmac.compare_digest` compares values in a way that reduces timing leaks, making it harder to guess a secret from how long the comparison takes.
 > - **"First click wins":** one guarded database UPDATE, whose row count tells you whether your click was first. Even if two clicks arrive together, only one decision is recorded.
 
-**What you'll see working at the end:** Ishaan files a lunch receipt that's over his grade's meal limit, and it waits in the manager's inbox. The manager opens its Approve link and confirms. When Ishaan asks "What is the status of my last claim?", he hears "approved by your manager". A second click changes nothing, and a link with one changed letter is refused.
+**What you'll see working at the end:** Ishaan files a lunch receipt that's over his grade's meal limit, and it waits in the manager's inbox. The manager opens its Approve link and confirms. When Ishaan asks "What is the status of my last claim?", the desk replies "approved by your manager". A second click changes nothing, and a link with one changed letter is refused.
 
-**What a real company would add:** a sign-in for managers, and a link expiry time it can change.
+**What a real company would add:** a sign-in for managers, and an expiry time for links that the company can set.
 
 ## 1. Get the starter
 
 **Before you start:** Module 4 is finished, tagged `module-4` and on GitHub.
 
-**Kiro credits:** about 8.5 on Claude Sonnet 4.5 (8.4 when the course team built it). **Check your credits before you start.** The count is at the bottom right of Kiro's window. It can be half an hour old, so click it to see the current figure. If you have fewer than 10 credits left, switch to your spare account now (page **08**, "You've reached your monthly usage limit"), so that Kiro doesn't stop halfway. In our Windows test, Modules 1 to 4 used 43 of the 50 credits.
+**Kiro credits:** about 8.5 on Claude Sonnet 4.5 (8.4 when the course team built it). **Check your credits before you start** (page **07**, "Every message costs credits"). If you have fewer than 10 left, switch to your spare account now, so that Kiro doesn't stop halfway. Page **08**, "You've reached your monthly usage limit", shows how.
 
 1. **Stop the desk** if it is running.
 2. **Open a terminal in `FinnacleDesk`** (or the name you gave your project folder):
@@ -53,7 +53,7 @@
    git -C ../FinnacleDesk-Student-Pack pull
    ```
 
-5. **Close every open file in Kiro:** press **Cmd+Shift+P** (Windows: **Ctrl+Shift+P**), type `Close All Editors`, and choose **View: Close All Editors** from the list, not the Git command above it (choose **Don't Save** if Kiro asks). The shortcut also works: **Cmd+K** then **Cmd+W** (Windows: **Ctrl+K** then **Ctrl+W**). Kiro's File menu has no "Close All" item. *Why:* an editor tab keeps an old copy of a file after the starter replaces it, and Kiro may then write into that old copy instead of the real file.
+5. **Close every open file in Kiro.** Press **Cmd+Shift+P** (Windows: **Ctrl+Shift+P**) and type `Close All Editors`. The list shows more than one line. Choose the line that reads **View: Close All Editors**, not the line that starts with "Git". If Kiro asks whether to save, choose **Don't Save**. *Why:* an editor tab keeps an old copy of a file after the starter replaces it, and Kiro may then write into that old copy instead of the real file.
 
 6. **Keep the last module's notes, as part of your portfolio.** Move them into `guide-history`, so Kiro starts this module fresh while the earlier notes stay in your project:
 
@@ -190,15 +190,15 @@ The best question at any stop is **"How do you plan to …?"**. It makes Kiro ex
 
 **Kiro will ask to run commands** (such as `uv run pytest tests/test_module5.py`). Read each one, and allow it if you understand it. Allow it for this one time only, never for every time. Don't allow anything you don't recognise or that would open `.env`.
 
-Kiro may first summarise the project and wait before asking any questions. This is the workflow's "Start" stage. Check that the summary names the one piece you build in this module, then send `Approve and continue.`
+Kiro may first summarise the project and wait before asking any questions. This is the workflow's "Start" stage. Check that the summary names the part you build in this module, then send `Approve and continue.`
 
 ### Stop 1: Kiro's questions
 
-**File:** the questions file in `guide-docs/discover/requirements/`. Write your answer after each `[Answer]:`, save the file, and send `I've answered all the questions. Please continue.`
+**File:** `guide-docs/discover/requirements/requirement-verification-questions.md`. Open it, write your answer after each `[Answer]:`, save the file, and send `I've answered all the questions. Please continue.`
 
-*These are the questions Kiro asked while the course team was building this module (26 Nov 2026, Claude Sonnet 4.5), with the answers that passed every check. Yours may be worded or numbered differently, so find the one that asks for the same decision. Kiro often leaves out the most important decisions, so check your answers against the list below before you send them.*
+Kiro words its questions differently every time, and it may ask fewer or more than the ones below. For each of Kiro's questions, find the one below that asks for the same decision, and give the suggested answer. If Kiro offers lettered options, pick the one that says the same thing, or choose **Other** and write the suggested answer in your own words. Kiro marks one option "Recommended". **Check it against the suggested answer before you accept it.**
 
-**Whatever Kiro asks, make sure your answers say:**
+**Kiro often leaves out the most important decisions. Whatever it asks, make sure your answers say:**
 - The signature covers the first three parts joined by dots (claim ID, decision and expiry), so changing any of them breaks it.
 - Signatures are compared with `hmac.compare_digest`, never `==`. *Why:* `==` stops at the first different character, so its timing can reveal how much of a forged signature was right.
 - At or after the expiry, the link is expired.
@@ -206,7 +206,7 @@ Kiro may first summarise the project and wait before asking any questions. This 
 - `approvals.py` commits; `record_decision()` doesn't.
 - The secret key stays in `data/approval.key`, made by `approvals.py` and already in `.gitignore`; it is never printed, logged or committed.
 
-Write every point inside one of your answers, because Kiro may not read notes you add below them. When the course team built this module, Kiro did not ask about points 1, 2, 4 or the last point. The answers below cover them.
+Write every point inside one of your answers, because Kiro may not read notes you add below them. Kiro often doesn't ask about the signature, `compare_digest`, the single UPDATE or the secret key. The suggested answers below already include them.
 
 **1. Is a link valid at the exact moment it expires?** Suggested answer: "No: at or after the expiry it is expired."
 
@@ -290,20 +290,20 @@ Please read guide-docs/guide-state.md and guide-docs/audit.md, tell me in two li
 
 ## 5. Done checks
 
-Start the desk (`uv run main.py`) and open **http://127.0.0.1:8000**. Then:
+Start the desk (`uv run main.py`) and open **http://127.0.0.1:8000** (not `localhost`). Then:
 
 | # | Do this | You should see |
 |---|---|---|
-| 1 | In a terminal: `uv run pytest` | Every test passes |
+| 1 | In a second terminal in `FinnacleDesk` (the desk keeps running in the first): `uv run pytest` | Every test passes |
 | 2 | As **Ishaan (E015)**: attach `receipts/RC-14.png` and click **Yes, file it** | "Marked for your manager's review … waiting for your manager, who has an Approve link and a Reject link" |
-| 3 | Open **http://127.0.0.1:8000/manager** | Ishaan's claim (EXP-…, UDUPI CORNER, ₹1,800) with its failed check, and **Approve** and **Reject** links. Right-click the **Reject** link and copy its address now: you need it in check 8, and the claim leaves this page once it is decided |
+| 3 | Open **http://127.0.0.1:8000/manager** in a new browser tab, so the chat page stays open in the first tab. Right-click the **Approve** link, copy its address and paste it into a notepad file. Do the same for the **Reject** link | Ishaan's claim (EXP-…, UDUPI CORNER, ₹1,800) with its failed check, and an **Approve** link and a **Reject** link |
 | 4 | Open its **Approve** link | A confirm page that says nothing is recorded yet |
 | 5 | As Ishaan, before confirming: `What is the status of my last claim?` | "waiting for your manager's review" |
 | 6 | Press **Confirm** | "Decision recorded: approved" |
 | 7 | As Ishaan, ask again | "approved by your manager" |
-| 8 | Open the same Approve link again (paste it into the address bar, or reload its page: the browser's Back button shows the old page), and then the Reject link you copied | "Decision already recorded … Nothing was changed" |
+| 8 | Paste the Approve address you copied into the address bar and press Enter. Then do the same with the Reject address. Don't use the browser's Back button, because it shows the old page | "Decision already recorded … Nothing was changed", both times |
 | 9 | Change one letter at the end of the link in the address bar, and open it | "Link refused" |
-| 10 | In a terminal: `uv run approvals.py list`, then `uv run check.py` | The list (or "No claims are waiting"), and every line PASS |
+| 10 | In the second terminal: `uv run approvals.py list`, then `uv run check.py` | The waiting claims (or "No claims are waiting for the manager."), and every line PASS |
 
 ## 6. Finish Module 5
 

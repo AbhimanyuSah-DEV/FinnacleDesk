@@ -30,7 +30,7 @@ Send:
 Before we continue, please ask me your requirement questions, as my first message asked. Put them in a questions file and wait for my answers.
 ```
 
-**Why:** the questions are where you make the design decisions. Without them, Kiro guesses. **Check:** a new file appears in `guide-docs/discover/requirements/`, with `[Answer]:` tags.
+**Why:** the questions are where you make the design decisions. Without them, Kiro guesses. Then check that a new file appears in `guide-docs/discover/requirements/`, with `[Answer]:` tags.
 
 ## A command Kiro ran failed, and Kiro has stopped
 
@@ -40,7 +40,7 @@ Send:
 The last step failed. Please read the error, fix it, and continue.
 ```
 
-**Why:** Kiro can read the error message. You only need to show it where the error appears. **Check:** the terminal output shown in Kiro's chat.
+**Why:** Kiro can read the error itself, so you don't need to explain it. Then read the terminal output in Kiro's chat to check that the command now passes.
 
 ## Kiro says `uv` isn't found
 
@@ -62,11 +62,18 @@ Please don't display any value from .env. Check only whether each setting is pre
 
 ## A command stops with "GEMINI_API_KEY not found in environment"
 
-Your `.env` file has no Gemini key yet, or the key was pasted but the file isn't saved. In a terminal in your project folder, open `.env` in a text editor with `open -e .env` (Mac) or `notepad .env` (Windows). Paste your key after `GEMINI_API_KEY=` (no spaces or quotes), check the LangSmith lines too, **save the file**, and run the command again. Never paste a key into Kiro's chat.
+Your `.env` file has no Gemini key yet, or you pasted the key but did not save the file.
+
+1. In a terminal in your project folder, open the file: `open -e .env` on a Mac, or `notepad .env` on Windows.
+2. Paste your key straight after `GEMINI_API_KEY=`, with no spaces and no quotes.
+3. Check that the lines that start with `LANGSMITH` have their values too.
+4. **Save the file**, close the editor, and run the command again.
+
+Never paste a key into Kiro's chat.
 
 ## Kiro shows "Restricted Mode", or asks whether you trust the folder
 
-Kiro opens a new folder in Restricted Mode until you say you trust it, and its agent can't work on your project until then. Choose to trust the folder. If Kiro shows a Restricted Mode bar instead of asking, open the bar's link (in our test it was **Manage**) and choose to trust the folder.
+Kiro opens a new folder in Restricted Mode until you say you trust it, and its agent can't work on your project until then. Choose to trust the folder. If Kiro shows a Restricted Mode bar instead of asking, open the bar's link (it may be called **Manage**) and choose to trust the folder.
 
 ## Kiro says it wrote a file, but the file is empty
 
@@ -78,22 +85,30 @@ The file you just wrote is empty when I open it. Please write it again, then tel
 
 ## Kiro shows "Failed to save '…': The content of the file is newer"
 
-An editor tab holds an older copy of the file than the one on disk. Look at the tab. If it shows what Kiro has just written (for example the new questions), click **Overwrite** to save it to disk. If you are not sure, click the × on the message, close the tab, choose **Don't Save**, and ask Kiro to write the file again. If Kiro then wants to delete the file with `rm`, click **Deny**. To avoid this, close all editor tabs before you copy a starter (**Cmd+Shift+P**, Windows **Ctrl+Shift+P**, then `Close All Editors`).
+An editor tab holds an older copy of the file than the one on disk. Look at the tab.
+
+1. If the tab shows what Kiro has just written (for example the new questions), choose to overwrite the file on disk.
+2. If you are not sure, close the message, close the tab without saving, and ask Kiro to write the file again.
+3. If Kiro then asks to delete the file with `rm`, don't allow it.
+
+To avoid this, close every open file before you copy a starter, as step 5 of each module page says.
 
 ## The chat page shows "Not Found", a blank page or someone else's page
 
 Check, in this order:
-1. **The address:** it must be `http://127.0.0.1:8000`, not `localhost`. Another program can hold `localhost:8000` (in a rehearsal, an old Chroma server did).
+1. **The address:** it must be `http://127.0.0.1:8000`, not `localhost`. Another program can hold `localhost:8000`.
 2. **The desk is running:** its terminal shows `Uvicorn running on http://127.0.0.1:8000`. If it says the address is already in use, another program holds port 8000, so tell your facilitator.
 3. **The desk serves the page:** run `uv run check.py`. Its line "GET / returns the chat page" must say PASS.
 
 ## The chat page says "Good morning, Employee." with no name
 
-Reload the page. In a test on a slow 4 GB Windows machine, the first load of the page after the build showed this, and a reload fixed it. If it still shows no name, work through "The chat page shows 'Not Found', a blank page or someone else's page", above.
+Reload the page. This can happen the first time the page loads on a slower laptop. If it still shows no name, work through "The chat page shows 'Not Found', a blank page or someone else's page", above.
 
 ## A done check fails
 
-Replace the two parts in square brackets, then send:
+Before you send anything, look in four places, so you can say what happened. Run `uv run check.py` and see which line says FAIL. Read the steps under the reply in the chat page. Read the desk's terminal for an error. Open the trace in LangSmith to see what each step did.
+
+Then replace the two parts in square brackets, and send:
 
 ```
 Done check failed: [what you did] → [what happened instead]. Please find the cause, fix it, and tell me what you changed.
@@ -101,15 +116,15 @@ Done check failed: [what you did] → [what happened instead]. Please find the c
 
 For example: `Done check failed: I sent RC-07 and replied yes → it was approved instead of refused as a duplicate. Please find the cause, fix it, and tell me what you changed.`
 
-**Why this wording:** describe what you saw, and leave the fix to Kiro. Kiro finds the cause in its own code. **Check first:** `uv run check.py` (which link is broken), the steps under the reply in the chat page, the desk's terminal (errors), and LangSmith (what each step did).
+**Why this wording:** describe what you saw, and leave the fix to Kiro. Kiro finds the cause in its own code.
 
 **Never paste a key to Kiro.** Before you paste a command, a log or a screenshot into Kiro's chat, check that it shows no key. `uv run check.py` never prints one, so its output is always safe to paste.
 
-## After Module 6, an eval fails with "missing recording"
+## An eval fails with "missing recording"
 
-Don't record during Module 6. If one of your two new cases fails with "missing recording", check the case against the prompt on page 06, and ask your facilitator. The message below is only for after Module 6, when you have changed a prompt or the handbook.
+**During Module 6:** don't record. Check your two new cases against the prompt on page 06, and ask your facilitator.
 
-A change to a prompt or to the handbook changes what is sent to the AI, so the old recordings no longer match. Send:
+**After Module 6,** when you have changed a prompt or the handbook: the change alters what is sent to the AI, so the old recordings no longer match. Send:
 
 ```
 The evals fail with a missing recording after my last change. Please record the answers again with MODEL_MODE=record, check that all cases pass, and commit the new recordings.
@@ -141,7 +156,7 @@ The most likely cause is Kiro's hourly limit on how fast an account can use cred
 2. If nothing has moved after 15 minutes, click **Cancel** (on the right of **Working…**, just above the chat box), wait one minute, and send the resume message.
 3. If it still doesn't move, quit Kiro and open it again (it may update itself first), open the **same folder**, start a **new chat**, and send the resume message.
 
-Tell your facilitator if it happens more than once. Pacing the class helps avoid it, and your facilitator may switch the class to the cheaper **Auto** model.
+Tell your facilitator if it happens more than once. Your facilitator may change the class to the cheaper **Auto** model.
 
 ## Kiro summarised the project and is waiting, before asking any questions
 
@@ -177,7 +192,7 @@ Run `gh auth login` again (page **00 Start here**, "Set up your workspace", step
 
 ## `git push` says "src refspec main does not match any"
 
-Your branch is called `master`, not `main`. Git on some laptops (Windows, in our test) names the first branch `master`. In a terminal in your project folder, rename the branch:
+Your branch is called `master`, not `main`. Git on some laptops names the first branch `master`. In a terminal in your project folder, rename the branch:
 
 ```
 git branch -M main
@@ -191,7 +206,7 @@ This comes from an older version of the Finish message, which used commands that
 
 ## Your module isn't working, and time is running out
 
-Commit what you have (`git add -A`, then `git commit -m "Module N: work in progress"`), so nothing is lost, and tell your facilitator. You don't need your piece to work to go on. The next module's starter brings the course team's working version of everything before it, so you start the next module from working code like everyone else. Ask your facilitator to go through your piece with you later, using the module's regression tests.
+Commit what you have (`git add -A`, then `git commit -m "Module N: work in progress"`, with your module's number in place of N), so nothing is lost, and tell your facilitator. You don't need your piece to work to go on. The next module's starter brings the course team's working version of everything before it, so you start the next module from working code like everyone else. Ask your facilitator to go through your piece with you later, using the module's regression tests.
 
 ---
 

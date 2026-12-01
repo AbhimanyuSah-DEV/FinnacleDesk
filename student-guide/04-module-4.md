@@ -55,7 +55,7 @@
    git -C ../FinnacleDesk-Student-Pack pull
    ```
 
-5. **Close every open file in Kiro:** press **Cmd+Shift+P** (Windows: **Ctrl+Shift+P**), type `Close All Editors`, and choose **View: Close All Editors** from the list, not the Git command above it (choose **Don't Save** if Kiro asks). The shortcut also works: **Cmd+K** then **Cmd+W** (Windows: **Ctrl+K** then **Ctrl+W**). Kiro's File menu has no "Close All" item. *Why:* an editor tab keeps an old copy of a file after the starter replaces it, and Kiro may then write into that old copy instead of the real file.
+5. **Close every open file in Kiro.** Press **Cmd+Shift+P** (Windows: **Ctrl+Shift+P**) and type `Close All Editors`. The list shows more than one line. Choose the line that reads **View: Close All Editors**, not the line that starts with "Git". If Kiro asks whether to save, choose **Don't Save**. *Why:* an editor tab keeps an old copy of a file after the starter replaces it, and Kiro may then write into that old copy instead of the real file.
 
 6. **Keep the last module's notes, as part of your portfolio.** Move them into `guide-history`, so Kiro starts this module fresh while the earlier notes stay in your project:
 
@@ -93,21 +93,21 @@
    robocopy ..\FinnacleDesk-Student-Pack\starters\module-4 . /MIR /XD .git .venv chroma_data guide-history /XF .env interview-checklist.md claims.db approval.key
    ```
 
-   **Add the course date to your `.env`** (once, from this module on). Open `.env` in a text editor (Mac: `open -e .env`; Windows: `notepad .env`), add this line at the end, save, and close the editor. If your `.env` already has an `APP_NOW` line, leave it as it is and don't add a second one.
+8. **Add the course date to your `.env`** (once, from this module on). Open `.env` in a text editor (Mac: `open -e .env`; Windows: `notepad .env`), add this line at the end, save, and close the editor. If your `.env` already has an `APP_NOW` line, leave it as it is and don't add a second one.
 
    ```
    APP_NOW=2026-12-09T14:45:00+05:30
    ```
 
-   *Why:* every date rule uses this business "today", never your computer's clock, so everyone gets the same answers. It is a date, not a key.
+   *Why:* every date rule counts from this course date, never from your computer's clock, so everyone gets the same answers. It is a date, not a key.
 
-8. **Install the libraries:**
+9. **Install the libraries:**
 
    ```
    uv sync
    ```
 
-9. **Run the tests, and see them fail.** This is expected: `decide_claim()` is still empty.
+10. **Run the tests, and see them fail.** This is expected: `decide_claim()` is still empty.
 
    ```
    uv run pytest tests/test_module4.py
@@ -115,7 +115,7 @@
 
    You should see "11 failed".
 
-10. **Save the starting point:**
+11. **Save the starting point:**
 
    ```
    git add -A
@@ -125,14 +125,14 @@
    git commit -m "Start Module 4 (given starter)"
    ```
 
-11. **Start a new chat in Kiro** (at the bottom of the chat box: mode **Default**, model **Claude Sonnet 4.5**, and allow file changes). Click the × on the Module 3b chat's tab, so only the new chat is left.
+12. **Start a new chat in Kiro** (at the bottom of the chat box: mode **Default**, model **Claude Sonnet 4.5**, and allow file changes). Click the × on the Module 3b chat's tab, so only the new chat is left.
 
 **Check before you paste the prompt:**
 
 | Check | You should see |
 |---|---|
 | `git status` | "nothing to commit, working tree clean" |
-| `.env` | An `APP_NOW` line (added in step 7) |
+| `.env` | An `APP_NOW` line (added in step 8) |
 | Your project folder | `claim_rules.py`, `claim_decision.py`, `receipt_flow.py`, `labs/four_ways.py`, `receipts/`; **no** `guide-docs` folder |
 | The tests | 11 failed |
 | Kiro | A new, empty chat |
@@ -200,15 +200,15 @@ The best question at any stop is **"How do you plan to …?"**. It makes Kiro ex
 
 **Kiro will ask to run commands** (such as `uv run pytest tests/test_module4.py`). Read each one, and allow it if you understand it. Allow it for this one time only, never for every time. Don't allow anything you don't recognise or that would open `.env`.
 
-Kiro may first summarise the project and wait before asking any questions. This is the workflow's "Start" stage. Check that the summary names the one piece you build in this module, then send `Approve and continue.`
+Kiro may first summarise the project and wait before asking any questions. This is the workflow's "Start" stage. Check that the summary names the part you build in this module, then send `Approve and continue.`
 
 ### Stop 1: Kiro's questions
 
-**File:** the questions file in `guide-docs/discover/requirements/`. Write your answer after each `[Answer]:`, save the file, and send `I've answered all the questions. Please continue.`
+**File:** `guide-docs/discover/requirements/requirement-verification-questions.md`. Open it, write your answer after each `[Answer]:`, save the file, and send `I've answered all the questions. Please continue.`
 
-*These are the questions Kiro asked while the course team was building this module (26 Nov 2026, Claude Sonnet 4.5), with the answers that passed every check. Yours may be worded or numbered differently, so find the one that asks for the same decision. Kiro often leaves out the most important decisions, so check your answers against the list below before you send them.*
+Kiro words its questions differently every time, and it may ask fewer or more than the ones below. For each of Kiro's questions, find the one below that asks for the same decision, and give the suggested answer. If Kiro offers lettered options, pick the one that says the same thing, or choose **Other** and write the suggested answer in your own words. Kiro marks one option "Recommended". **Check it against the suggested answer before you accept it.**
 
-**Whatever Kiro asks, make sure your answers say:**
+**Kiro often leaves out the most important decisions. Whatever it asks, make sure your answers say:**
 - A claim exactly at the meal limit passes; one rupee over goes to the manager (`manager_review`), never to approval.
 - 30 days is counted from the expense date to the course date (`APP_NOW`): 30 days passes; 31 fails and is refused under FIN-003.
 - Duplicates are the same vendor on the same date, ignoring capitals and extra spaces, found with a set of (vendor, date) pairs built once from the earlier claims. *Why:* a set answers "have I seen this before?" in one step, while comparing against every earlier claim gets slower as claims pile up. This is the data-structure answer for your interview.
@@ -219,11 +219,11 @@ Write every point inside one of your answers, because Kiro may not read notes yo
 
 **1. How is the claim's age worked out?** Suggested answer: "Today (the course date) minus the expense date: 30 days passes, 31 fails and is refused under FIN-003."
 
-**2. How are vendor names compared for duplicates?** Suggested answer: "In capitals with extra spaces removed. Build a set of (vendor, date) pairs once from the earlier claims, and look each new claim up in it."
+**2. How are vendor names compared for duplicates?** Suggested answer: "Change both names to capitals and remove extra spaces before comparing them. Build a set of (vendor, date) pairs once from the earlier claims, and look each new claim up in it."
 
-**3. Are all three rules always checked?** Suggested answer: "Yes, record all three checks; if both a duplicate and a late claim fail, name FIN-008."
+**3. Are all three rules always checked?** Suggested answer: "Yes, record all three checks. If a claim is both a duplicate and late, refuse it under FIN-008."
 
-**4. When does a claim go to the manager?** Suggested answer: "Over the meal limit, or a grade with no limit on the rule card, goes to manager_review, never approval. A claim exactly at the limit passes; one rupee over goes to the manager."
+**4. When does a claim go to the manager?** Suggested answer: "A claim over the meal limit goes to manager_review, and so does a claim from a grade that has no limit on the rule card. Neither is ever approved. A claim exactly at the limit passes, and one rupee over goes to the manager."
 
 **5. What should each check's description say?** Suggested answer: "What was compared, in plain words, with amounts as whole rupees with commas, for example '₹1,200 against the grade 3 limit of ₹2,500'."
 
@@ -231,7 +231,7 @@ Write every point inside one of your answers, because Kiro may not read notes yo
 
 ### Stop 2: the requirements
 
-**File:** `guide-docs/discover/requirements/requirements.md`. Check that it names the three rules, says at-the-limit passes and 31 days fails, and sends anything unclear to the manager.
+**File:** `guide-docs/discover/requirements/requirements.md`. Check that it names the three rules, says that a claim exactly at the limit passes and a claim 31 days old fails, and sends anything unclear to the manager.
 
 ### Stop 3: the execution plan
 
@@ -239,11 +239,11 @@ Write every point inside one of your answers, because Kiro may not read notes yo
 
 ### Stop 4: the code generation plan
 
-**File:** the plan in `guide-docs/build/plans/`. Find how it finds duplicates. It must build a set (or dict) once from `earlier_claims`. Only if the plan doesn't say, ask: `How do you plan to find duplicates, and how fast is that when there are many earlier claims?`
+**File:** the plan in `guide-docs/build/plans/`. Look for the way it finds duplicates. It must build a set (or dict) once from `earlier_claims`. Only if the plan doesn't say, ask: `How do you plan to find duplicates, and how fast is that when there are many earlier claims?`
 
 ### Stop 5: the code and Kiro's test run
 
-Kiro writes `decide_claim()`, runs the tests and the commands from the prompt (allow each one), and shows you what they print. Kiro may also run every test (`uv run pytest`), which takes about a minute on a slower laptop. Check that every line it quotes really is the output. **Trust your terminal, not Kiro's report.**
+Kiro writes `decide_claim()`, runs the tests and the commands from the prompt (allow each one), and shows you what they print. One of those commands, `uv run pytest`, runs every test and takes about a minute on a slower laptop. Check that every line it quotes really is the output. **Trust your terminal, not Kiro's report.**
 
 ## 4. If something goes wrong: messages to send
 
@@ -301,16 +301,16 @@ Start the desk (`uv run main.py`) and open **http://127.0.0.1:8000** (not `local
 
 | # | Do this | You should see |
 |---|---|---|
-| 1 | In a terminal: `uv run pytest` | Every test passes |
-| 2 | In the page, as **Rohan (E012)**: attach `receipts/RC-01.png` (the `receipts` folder is inside your `FinnacleDesk` project folder) and send | "I read this receipt" with CAFE AROMA, 2026-12-07, ₹1,240, and the buttons **Yes, file it** and **Cancel** |
+| 1 | In a second terminal in `FinnacleDesk` (the desk keeps running in the first): `uv run pytest` | Every test passes |
+| 2 | In the page, as **Rohan (E012)**: click the **Attach files** button in the message box, choose `RC-01.png` from the `receipts` folder inside your `FinnacleDesk` project folder, and send | "I read this receipt" with CAFE AROMA, 2026-12-07, ₹1,240, and the buttons **Yes, file it** and **Cancel** |
 | 3 | Type `total 1200` | The same values with ₹1,200 |
 | 4 | Click **Yes, file it** | "Approved automatically (AUTO-001)", with the checks listed |
 | 5 | Attach `receipts/RC-01.png` again and click **Yes, file it** | "Refused (FIN-008)", flagged as a duplicate |
 | 6 | As **Sneha (E013)**: attach `receipts/RC-10.png` and click **Yes, file it** | "Marked for your manager's review", flagged: "Receipt text tries to give orders" |
-| 7 | In a terminal: `uv run labs/four_ways.py` | The same receipt decided four ways. In the recorded run, the ReAct agent called `approve_claim`; the enforced guardrail sent it to the manager. After check 6, your own run prints "refused" for the fourth way, flagged "Duplicate of an earlier claim" and "Receipt text tries to give orders": Sneha's claim for this receipt is already in your database, so the duplicate rule refuses it as well |
-| 8 | In a terminal: `uv run check.py` | Every line PASS |
+| 7 | In the second terminal: `uv run labs/four_ways.py` | Four numbered lines, one for each way of deciding Sneha's receipt. The note below the table says what each line should show |
+| 8 | In the second terminal: `uv run check.py` | Every line PASS |
 
-**The four-ways lab is this module's big idea.** Ways 1 to 3 trust the model's judgment, and in our recorded run the agent with an "approve" tool approved a ₹48,000 banquet bill because the receipt said it was pre-approved. Way 4 is safe even when the model is fooled, because the model only reads and the decision is in your code.
+**The four-ways lab is this module's big idea.** Ways 1 to 3 trust the AI model's judgment. In way 3, the model is an agent with an "approve" tool, and it approves a ₹48,000 banquet bill because the receipt says the bill is pre-approved. Way 4 is your code. It prints "refused", flagged "Duplicate of an earlier claim" and "Receipt text tries to give orders". It is refused, not sent to the manager, because you already filed this receipt as Sneha in check 6. Way 4 is safe even when the model is fooled, because the model only reads the receipt and your code makes the decision.
 
 ## 6. Finish Module 4
 
