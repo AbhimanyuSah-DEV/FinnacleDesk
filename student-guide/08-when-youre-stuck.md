@@ -97,8 +97,18 @@ To avoid this, close every open file before you copy a starter, as step 5 of eac
 
 Check, in this order:
 1. **The address:** it must be `http://127.0.0.1:8000`, not `localhost`. Another program can hold `localhost:8000`.
-2. **The desk is running:** its terminal shows `Uvicorn running on http://127.0.0.1:8000`. If it says the address is already in use, another program holds port 8000, so tell your facilitator.
+2. **The desk is running:** its terminal shows `Uvicorn running on http://127.0.0.1:8000`. If it says the address is already in use, see "The desk says the address is already in use", below.
 3. **The desk serves the page:** run `uv run check.py`. Its line "GET / returns the chat page" must say PASS.
+
+## The desk says the address is already in use
+
+When you start the desk, its terminal says "address already in use", and the desk stops. Another program already holds port 8000. Most often it is your own desk from earlier, still running in another terminal.
+
+1. Find the other terminal that runs the desk. Click in it and press **Ctrl+C**, or close that terminal.
+2. Start the desk again with `uv run main.py`.
+3. If you can't find another desk, run this to see which program holds the port, and tell your facilitator what it shows:
+   - Mac: `lsof -i :8000`
+   - Windows: `netstat -ano | findstr :8000`
 
 ## The chat page says "Good morning, Employee." with no name
 
