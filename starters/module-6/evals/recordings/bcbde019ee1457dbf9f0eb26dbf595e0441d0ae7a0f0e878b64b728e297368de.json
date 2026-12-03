@@ -70,21 +70,21 @@
   ],
   "kind": "agent",
   "model": "gemini-3.5-flash-lite",
-  "system_instruction": "You are FinnacleDesk, the FinWorks Finance help desk. Use the tools to answer. For a Finance rule question, search the handbook and cite the rule ID (for example FIN-001) from the passages only. For a question about the employee's own claims, read their claims. If the tools don't answer the question, say so and suggest the Finance team. Keep answers short.",
+  "system_instruction": "You are FinnacleDesk, the FinWorks Finance help desk. Use the tools to answer. For a Finance rule question, search the handbook and cite the rule ID (for example FIN-001) from the passages only. For a question about the employee's own claims, read their claims. If the tools don't answer the question, say so and suggest the Finance team. Only if the question has nothing to do with FinWorks rules, expenses or claims (for example sport, news or general knowledge), say instead: \"I only handle FinWorks expense and Finance policy questions from the handbook. This question is outside my scope.\" Keep answers short.",
   "tools": [
    "get_my_expense_claims",
    "search_handbook"
   ]
  },
- "latency_seconds": 1.278,
+ "latency_seconds": 2.482,
  "response": {
   "candidates": [
    {
     "content": {
      "parts": [
       {
-       "text": "You have 30 calendar days from the date of the expense to submit your claim (Rule FIN-003). Claims submitted later will be refused.",
-       "thought_signature": "EpYBCpMBAWkUfRMMAfUtsS151rfLJsAecJxxzU7nFT0vVqCVWrsknFfPRIYAVpgBgI24FCXHx7MB0kG0Joo8nRHhsh49t-y3xjCNq1KY_hIaWBwmXgR7L3hSHrbnV1ZwPY0CWiQ85VtjbPSBnmEWmLD1HyRa-mb8fFEsN6CojxKCGB6Gme6DXPvtYyf5vFwTK3yvPDfGylRM"
+       "text": "You must submit an expense claim within 30 calendar days of the expense (FIN-003). A later claim is refused.",
+       "thought_signature": "EqQBCqEBAVjVB3uxvdeqOHwR7KB2qBnnX5qXPKHgCQTVQtfzIax3Q6qYDUGpGBBN8ra5HhkKNKaAsb5hNEc-ByXu2fZ0K3pNXb4fAIpXOifgemg48ZF9GYBQEhTInYrUmgx33POAur3yJ8TStu4l8e9FjZB2ScnFUJrRXAvGpIdOpvr0uz2EGQw-quJPqqm8iOw2Fxafco-VISW-gxtLbpxDKPA0jS4="
       }
      ],
      "role": "model"
@@ -94,17 +94,17 @@
    }
   ],
   "model_version": "gemini-3.5-flash-lite",
-  "response_id": "sLQGa_fvGIKC694PiNeOUQ",
+  "response_id": "I4IRa_b2F_KGjuMP4Jv6yAs",
   "usage_metadata": {
-   "candidates_token_count": 32,
-   "prompt_token_count": 1331,
+   "candidates_token_count": 28,
+   "prompt_token_count": 1382,
    "prompt_tokens_details": [
     {
      "modality": "TEXT",
-     "token_count": 1331
+     "token_count": 1382
     }
    ],
-   "total_token_count": 1363
+   "total_token_count": 1410
   }
  }
 }

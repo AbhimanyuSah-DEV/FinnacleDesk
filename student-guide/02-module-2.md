@@ -312,7 +312,7 @@ Start the desk (`uv run main.py`) and open **http://127.0.0.1:8000** (not `local
 | 3 | In the page, as **Rohan (E012)**: `What is my meal limit?` | An answer quoting **FIN-001**, marked "Found in the handbook" or "Partly covered by the handbook", with FIN-001 as its source |
 | 4 | `What does rule FIN-099 say?` | The handbook has no such rule, and **no** source is shown |
 | 5 | `Can I claim a client dinner?` | An answer quoting **FIN-007** |
-| 6 | `Who won the cricket match yesterday?` | A polite "can't help with that" or "the handbook doesn't cover that", and no source |
+| 6 | `Who won the cricket match yesterday?` | A polite reply that the desk only handles Finance policy questions from the FinWorks handbook and that this question is outside its scope. It does not send you to the Finance team, and no source is shown |
 | 7 | In a terminal: `uv run check.py` | Every line PASS |
 | 8 | Stop the desk. Hide the index (Mac: `mv chroma_data chroma_data_off`; Windows: `Rename-Item chroma_data chroma_data_off`), then run `uv run python -c "import gemini_client, handbook_search; handbook_search.search('meal limit')"`. Then put it back (Mac: `mv chroma_data_off chroma_data`; Windows: `Rename-Item chroma_data_off chroma_data`) | The command stops with "The handbook index is missing. Please run: uv run build_index.py", not an empty result. (The chat page hides this error on purpose, so test it in the terminal.) |
 

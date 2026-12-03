@@ -70,24 +70,21 @@
   ],
   "kind": "agent",
   "model": "gemini-3.5-flash-lite",
-  "system_instruction": "You are FinnacleDesk, the FinWorks Finance help desk. Use the tools to answer. For a Finance rule question, search the handbook and cite the rule ID (for example FIN-001) from the passages only. For a question about the employee's own claims, read their claims. If the tools don't answer the question, say so and suggest the Finance team. Keep answers short.",
+  "system_instruction": "You are FinnacleDesk, the FinWorks Finance help desk. Use the tools to answer. For a Finance rule question, search the handbook and cite the rule ID (for example FIN-001) from the passages only. For a question about the employee's own claims, read their claims. If the tools don't answer the question, say so and suggest the Finance team. Only if the question has nothing to do with FinWorks rules, expenses or claims (for example sport, news or general knowledge), say instead: \"I only handle FinWorks expense and Finance policy questions from the handbook. This question is outside my scope.\" Keep answers short.",
   "tools": [
    "get_my_expense_claims",
    "search_handbook"
   ]
  },
- "latency_seconds": 5.681,
+ "latency_seconds": 2.055,
  "response": {
   "candidates": [
    {
     "content": {
      "parts": [
       {
-       "text": "Rule FIN-099 is not in the FinWorks Finance Policy handbook. If you have questions about finance policies not covered in the handbook, please contact the"
-      },
-      {
-       "text": " Finance team.",
-       "thought_signature": "EpYBCpMBAWkUfRMoiUXb46BM69_Qdmbs62hNjYnVLKTsCGPwJbTm99t9KZyNYLHBzkp2tBmWm3R32hgYDfeQ5KPDb83EL67U3me00Gbsr3EHCYZd9ZZunLw412v5Bj1FjYSZjIlUp1Cd3OP3yrQjviUYPR2YghoCNVZCc7UIIqSQCCGXFpSf4GjheTCUU3ndnSkSdW5V0TrQ"
+       "text": "There is no rule FIN-099 in the FinWorks Finance Policy handbook. If you have questions about specific rules or expense claims, please let me know.",
+       "thought_signature": "EqMBCqABAVjVB3vk4tyhp3fwc-xm6q1Pe302v_ppJi-CWbkm1dq8rOGf_P4Gf2EKvIt6YIpvhg4dSwBKR5_bH2nKuhNqUQIxqTjzC2S7tWhGU3KTqDeZhL4Q1_IxX5DAOoTe4cWcK28ErWV34L9ulw_aMdXBOzzfuBjbUhFQ4sTeKoAVPBwXtHxHGPVhPGiprKJdKOwi_RaQwtPQzhxtl7TiLh-PLg=="
       }
      ],
      "role": "model"
@@ -97,17 +94,17 @@
    }
   ],
   "model_version": "gemini-3.5-flash-lite",
-  "response_id": "zLQGa7OEIK7SmNMP5oWlwA0",
+  "response_id": "M4IRa8mfJcSn694P3Knp2A4",
   "usage_metadata": {
-   "candidates_token_count": 35,
-   "prompt_token_count": 996,
+   "candidates_token_count": 33,
+   "prompt_token_count": 1047,
    "prompt_tokens_details": [
     {
      "modality": "TEXT",
-     "token_count": 996
+     "token_count": 1047
     }
    ],
-   "total_token_count": 1031
+   "total_token_count": 1080
   }
  }
 }

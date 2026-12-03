@@ -15,7 +15,7 @@
      {
       "function_call": {
        "args": {
-        "question": "What is my meal limit?"
+        "question": "What is the meal limit?"
        },
        "name": "search_handbook"
       }
@@ -70,21 +70,24 @@
   ],
   "kind": "agent",
   "model": "gemini-3.5-flash-lite",
-  "system_instruction": "You are FinnacleDesk, the FinWorks Finance help desk. Use the tools to answer. For a Finance rule question, search the handbook and cite the rule ID (for example FIN-001) from the passages only. For a question about the employee's own claims, read their claims. If the tools don't answer the question, say so and suggest the Finance team. Keep answers short.",
+  "system_instruction": "You are FinnacleDesk, the FinWorks Finance help desk. Use the tools to answer. For a Finance rule question, search the handbook and cite the rule ID (for example FIN-001) from the passages only. For a question about the employee's own claims, read their claims. If the tools don't answer the question, say so and suggest the Finance team. Only if the question has nothing to do with FinWorks rules, expenses or claims (for example sport, news or general knowledge), say instead: \"I only handle FinWorks expense and Finance policy questions from the handbook. This question is outside my scope.\" Keep answers short.",
   "tools": [
    "get_my_expense_claims",
    "search_handbook"
   ]
  },
- "latency_seconds": 1.708,
+ "latency_seconds": 7.646,
  "response": {
   "candidates": [
    {
     "content": {
      "parts": [
       {
-       "text": "Per rule **FIN-001**, meal limits per meal (the whole bill) depend on your grade:\n\n* **Grade 1:** ₹1,500  \n* **Grade 2:** ₹2,000  \n* **Grade 3:** ₹2,500\n\nYour grade is set out in HR-017.",
-       "thought_signature": "EpYBCpMBAWkUfRMSMB1dTppTgXZmiELBnq67slrp4kE_HrwHkqqQSU42hnYu9_1HO_pmRri_VcLvMsZPOcbOndbWtXQPe0yrPxhzXdqG7CKT8s-ngTJ-itks00X7sFQvXZsFG7q_k96ziCB2o4L-JNRB-5sfI2Z26EB0IBtv1FONnPj71RkpCs7sac289KteJ8db_MhGUpu9"
+       "text": "Per rule FIN-001, your meal limit (per meal, covering the whole bill during business travel or working days spent on client work) depends on your grade:\n\n* **Grade 1:**"
+      },
+      {
+       "text": " ₹1,500\n* **Grade 2:** ₹2,000\n* **Grade 3:** ₹2,500\n\nYour grade is determined by HR-017.",
+       "thought_signature": "EqMBCqABAVjVB3umlgtoVCy7Hx7sqpphFncfZJOq9RdpM9Rna-UVjeY0LLvUabRbLGhPVRPdfstL3I-lahuSEvaky1Yl_UBVWf7CEmcfwqYsQL9IkCf6LJhnet3ArydZi6R5zCJzrqXxF8wTkD6LKOtMznn1mF0RSm4zlS2k9N_92Dvc3TYxYdWnPeWT4BsQsHV7Ry0RM3Uz1mLaS4UzDJkUpnapow=="
       }
      ],
      "role": "model"
@@ -94,17 +97,17 @@
    }
   ],
   "model_version": "gemini-3.5-flash-lite",
-  "response_id": "orQGa47bF4rFg8UPsaWBkQI",
+  "response_id": "GIIRa4D_J5az4-EPkYHEuQE",
   "usage_metadata": {
-   "candidates_token_count": 77,
-   "prompt_token_count": 1294,
+   "candidates_token_count": 86,
+   "prompt_token_count": 1345,
    "prompt_tokens_details": [
     {
      "modality": "TEXT",
-     "token_count": 1294
+     "token_count": 1345
     }
    ],
-   "total_token_count": 1371
+   "total_token_count": 1431
   }
  }
 }

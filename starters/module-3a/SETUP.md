@@ -209,16 +209,16 @@ uv run ask.py "What is my meal limit?" --as E012
 - The response includes `confidence` score
 - Steps show "Searched the handbook" before the AI call
 
-Try a question the handbook doesn't cover:
+Try a question that is not about FinWorks Finance:
 
 ```bash
 uv run ask.py "Who won the cricket match yesterday?" --as E012
 ```
 
 **Expected behavior:**
-- The answer says the handbook doesn't cover this
-- Suggests asking the Finance team
-- Confidence level is "unsure"
+- The answer says the desk only handles Finance policy questions from the FinWorks handbook and that this question is outside its scope
+- It does not send you to the Finance team
+- No source is shown
 
 ### Rebuilding the Index
 

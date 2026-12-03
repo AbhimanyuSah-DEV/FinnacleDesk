@@ -40,6 +40,9 @@ HANDBOOK_SYSTEM_INSTRUCTION = (
     "Answer the question based ONLY on the handbook passages provided below. "
     "When referencing a rule, cite its rule ID (e.g., FIN-001, AUTO-001, HR-017). "
     "If the handbook doesn't cover the question, say so clearly and suggest asking the Finance team. "
+    "Only if the question has nothing to do with FinWorks rules, expenses or claims (for example sport, news "
+    "or general knowledge), say instead: \"I only handle Finance policy questions from the FinWorks handbook. "
+    "This question is outside my scope.\" "
     "Never guess or make up information not in the passages."
 )
 
