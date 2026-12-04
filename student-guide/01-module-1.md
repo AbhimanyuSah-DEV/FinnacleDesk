@@ -373,7 +373,7 @@ If a check fails, see page **08**, "A done check fails".
 
 6. **Make your GitHub repository (once).** A repository is your project's copy on GitHub.
    1. On github.com, click **+** (top right), then **New repository**.
-   2. Name it `finnacledesk`. Choose **Private**. Leave "Add a README", ".gitignore" and "license" **off**: the repository must be empty.
+   2. Name it `finnacledesk`. Choose **Public**, so your facilitators can see the tag you push at the end of each module (it is how your attendance is checked). Leave "Add a README", ".gitignore" and "license" **off**: the repository must be empty. A public repository is visible to anyone, which is why your keys stay in `.env`: Git never sends that file.
    3. Click **Create repository**. Copy the web address it shows that starts with `https://` and ends in `.git`.
 7. Connect your project to it (`origin` is the name Git gives your GitHub copy), and send your work:
 

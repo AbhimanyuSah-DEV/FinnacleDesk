@@ -89,7 +89,7 @@
    robocopy ..\FinnacleDesk-Student-Pack\starters\module-6 . /MIR /XD .git .venv chroma_data guide-history /XF .env interview-checklist.md claims.db approval.key
    ```
 
-   **If your project isn't on GitHub yet** (you need it there for this module): on github.com, create a new **private** repository named `finnacledesk` with no README, then in your terminal:
+   **If your project isn't on GitHub yet** (you need it there for this module): on github.com, create a new **public** repository named `finnacledesk` with no README, then in your terminal:
 
    ```
    git remote add origin https://github.com/<your-user-name>/finnacledesk.git
