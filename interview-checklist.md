@@ -38,8 +38,8 @@ For each question, write two or three sentences in your own words, with one real
 1.
 2.
 3.
-4.
+4. When the Gemini API fails (like a 503 overload), `call_gemini()` in `gemini_client.py` automatically retries up to 3 times with exponential backoff (waiting 1s, 2s, then 4s). After all 3 attempts fail, it raises a `GeminiAPIError` that `handler.py` converts into a friendly apology message. I verified this works with the test that simulates 5 consecutive failures and confirms exactly 3 attempts are made.
 5.
 6.
-7.
+7. My first real answer ("What is FinnacleDesk?") used 44 input tokens and 43 output tokens for a total of 87 tokens, taking 1.4 seconds. The token counts come directly from Gemini's `usage_metadata` and are sent to LangSmith for cost tracking. At current Gemini pricing, 87 tokens costs a fraction of a cent, making it very affordable for a help desk.
 8.
