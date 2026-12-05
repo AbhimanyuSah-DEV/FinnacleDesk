@@ -1,5 +1,5 @@
 # FinnacleDesk course pack: checks that this Windows laptop is ready for the course.
-# Run from your Workspaces folder:  powershell -ExecutionPolicy Bypass -File FinnacleDesk-Student-Pack\setup\check.ps1
+# Run from your coding folder: powershell -ExecutionPolicy Bypass -File FinnacleDesk-Student-Pack\setup\check.ps1
 # It only reads; it changes nothing and never reads or prints a key.
 
 $script:fail = $false
@@ -35,9 +35,14 @@ if (Has gh) {
   if ($LASTEXITCODE -eq 0) { Pass "Signed in to GitHub" } else { Fail "Not signed in to GitHub" "Start here, step 3: run gh auth login" }
 }
 
-if (Test-Path "$HOME\Workspaces\FinnacleDesk-Student-Pack\starters\module-1\.kiro\steering\core-workflow-cr.md") { Pass "The course pack is in Workspaces, with its starters" }
-else { Fail "The course pack is not at $HOME\Workspaces\FinnacleDesk-Student-Pack, or its starters are missing" "Start here, step 4: clone it into Workspaces" }
+$coursePack = "$HOME\coding\FinnacleDesk-Student-Pack"
 
+if (Test-Path "$coursePack\starters\module-1\.kiro\steering\core-workflow-cr.md") {
+    Pass "The course pack is in coding, with its starters"
+}
+else {
+    Fail "The course pack is not at $coursePack, or its starters are missing" "Start here, step 4: clone it into coding"
+}
 Write-Host ""
 Note "Accounts (checked by you, not this script)" "A GitHub account; a Gemini API key; a LangSmith API key. Keep the keys private until Module 1 asks for them."
 Write-Host ""
