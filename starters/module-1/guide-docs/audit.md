@@ -15,7 +15,7 @@
 **Decision:** Proceeded with implementation assuming retry on any exception
 
 ## API Keys Provided, 2026-12-05T12:48:44Z
-**Student said:** "lang chain lsv2_pt_cc3c1c11963c4b63bd46a83e7d90d733_1abefbef4bgemini AQ.Ab8RN6IReFZKHMQaZQ_M01kqfdOsn-MJHAwafXYnPWZCIoRxtQ"
+**Student said:** "Provided Gemini and LangSmith API keys"
 **Done:** Created .env file with provided keys, ran all checks successfully
 **Decision:** All 7 checks passed, ask.py returns real token counts
 
