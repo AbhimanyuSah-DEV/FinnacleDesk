@@ -36,10 +36,10 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
 1.
-2.
+2.As the LLM mentions the Rule it used to answer the specific question we can say that the answer is correct , also the llm provides a Confidence scored (similarity score) based on which we can judge how accurate the answer might be. 
 3.
-4. When the Gemini API fails (like a 503 overload), `call_gemini()` in `gemini_client.py` automatically retries up to 3 times with exponential backoff (waiting 1s, 2s, then 4s). After all 3 attempts fail, it raises a `GeminiAPIError` that `handler.py` converts into a friendly apology message. I verified this works with the test that simulates 5 consecutive failures and confirms exactly 3 attempts are made.
-5.
-6.
-7. My first real answer ("What is FinnacleDesk?") used 44 input tokens and 43 output tokens for a total of 87 tokens, taking 1.4 seconds. The token counts come directly from Gemini's `usage_metadata` and are sent to LangSmith for cost tracking. At current Gemini pricing, 87 tokens costs a fraction of a cent, making it very affordable for a help desk.
-8.
+4. When the Gemini API fails it automatically retries up to 3 times. After all 3 attempts fail, it gives a GeminiAPIError that handler.py converts into a friendly apology message. 
+5.Only the prompt goes to the LLM model and keys are stored in .env which is never pushed publicily and on github.
+6. Hashmap because data are hashed with a key while chunking 
+7. My first answer 1st module cost 99 token and for 2nd module my first answer cost around 871 tokens.
+8. In the 1st module i built a Chat bot that could answer any question , in the 2nd module i built a chatbot with implementing RAG which helps answer question related to Rules from rules handbook.
