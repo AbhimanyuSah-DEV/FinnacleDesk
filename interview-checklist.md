@@ -35,11 +35,20 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1.
+1.in 3a we are connecting multiple tools through mcp server , the handle function decide which tool to be called 
+
 2.As the LLM mentions the Rule it used to answer the specific question we can say that the answer is correct , also the llm provides a Confidence scored (similarity score) based on which we can judge how accurate the answer might be. 
-3.
+
+3.The agent is not allowed to fetch the details of any user unless the user is autenticated and the llm model knows who has signed up. In Module 3a, I built the `get_my_expense_claims` tool in `finnacle_mcp_server/server.py` which enforces security by design: it takes zero input parameters (only `ctx: Context`), so the AI model has no way to specify an employee ID. The tool reads who is asking from `ctx.request_context.meta.asker_id` using the system's metadata, never from the AI's arguments. This prevents prompt injection attacks where clever wording could trick the model into requesting another employee's data. If asker_id is missing, the tool raises an error. I verified this works by running `uv run tools_check.py --as E017` which showed only claim EXP-0033 for that employee.
+
 4. When the Gemini API fails it automatically retries up to 3 times. After all 3 attempts fail, it gives a GeminiAPIError that handler.py converts into a friendly apology message. 
+
 5.Only the prompt goes to the LLM model and keys are stored in .env which is never pushed publicily and on github.
+the tools calls data goes to the model , initally the user needs to get authenticated so that the model knows who has signed up , if tried to fetch someone else answer it won't answer, so no emp id is passed to model to avoid prompt injection 
+
 6. Hashmap because data are hashed with a key while chunking 
+
 7. My first answer 1st module cost 99 token and for 2nd module my first answer cost around 871 tokens.
+
 8. In the 1st module i built a Chat bot that could answer any question , in the 2nd module i built a chatbot with implementing RAG which helps answer question related to Rules from rules handbook.
+in 3a we build an mcp server and tools call function.
