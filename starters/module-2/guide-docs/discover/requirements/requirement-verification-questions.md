@@ -13,7 +13,7 @@ When splitting the handbook into rules, should the rule's text include the headi
 
 **Recommendation:** B - The docstring says "text runs from the end of its heading", and `full_content` is defined as `f"{rule_id} {title}\n\n{text}"`, which means the heading components are added separately. This keeps text clean for search.
 
-[Answer]:
+[Answer]:See i want the rule to be mentioned while giving the result
 
 ---
 
@@ -28,7 +28,7 @@ When extracting rule text, how should we handle leading/trailing whitespace and 
 
 **Recommendation:** B - The docstring says "with spaces trimmed", which means strip() on the extracted text. This gives clean text for embedding while preserving paragraph structure within the rule.
 
-[Answer]:
+[Answer]:b
 
 ---
 
@@ -43,7 +43,7 @@ When calculating the score as "1 minus cosine distance", what should we do if th
 
 **Recommendation:** A - The requirement explicitly states "kept between 0 and 1". Floating-point precision could theoretically give us 1.0000001 or -0.0000001, so clamping ensures we meet the spec.
 
-[Answer]:
+[Answer]:A
 
 ---
 
@@ -58,7 +58,7 @@ When finding rule IDs in Gemini's reply, should we match them case-sensitively?
 
 **Recommendation:** A - The pattern `RULE_ID` is `\b[A-Z]+-\d{3}\b` (capital letters only), and handbook examples show uppercase. Gemini should return properly formatted IDs, and we should validate them strictly.
 
-[Answer]:
+[Answer]:A
 
 ---
 
@@ -73,7 +73,7 @@ If Gemini mentions the same rule ID multiple times (e.g., "FIN-001 says X. Also 
 
 **Recommendation:** A - The docstring says "in the order the reply first names them", and the UI shows "citations" as a list of unique sources. Each source appears once, ordered by first mention.
 
-[Answer]:
+[Answer]:A
 
 ---
 
@@ -88,7 +88,7 @@ If the handbook search returns no passages (empty index or catastrophic failure)
 
 **Recommendation:** A - If passages is empty, there are no found rule IDs, so the function logically returns []. The handler already has fallback logic for when the index doesn't exist.
 
-[Answer]:
+[Answer]:A
 
 ---
 

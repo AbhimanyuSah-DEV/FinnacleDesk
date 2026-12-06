@@ -40,17 +40,18 @@ in 3b, the guard blocks unauthorized requests in code before any AI call, then t
 
 2.As the LLM mentions the Rule it used to answer the specific question we can say that the answer is correct , also the llm provides a Confidence scored (similarity score) based on which we can judge how accurate the answer might be.
 
-3.The agent is not allowed to fetch the details of any user unless the user is autenticated and the llm model knows who has signed up. In Module 3a, I built the get_my_expense_claims tool in finnacle_mcp_server/server.py which enforces security by design: it takes zero input parameters (only ctx: Context), so the AI model has no way to specify an employee ID. The tool reads who is asking from ctx.request_context.meta.asker_id using the system's metadata, never from the AI's arguments. This prevents prompt injection attacks where clever wording could trick the model into requesting another employee's data. If asker_id is missing, the tool raises an error. I verified this works by running uv run tools_check.py --as E017 which showed only claim EXP-0033 for that employee.
+3.3rd module The agent is not allowed to fetch the details of any user unless the user is autenticated and the llm model knows who has signed up. 
+for 4th module the agent cannot approve claims automatically and make financial decision while readinga receipt. for example the case in which theirs a pre approved written on the bill , ai just read it , our python code decides to verify it .
 
 4. When the Gemini API fails it automatically retries up to 3 times. After all 3 attempts fail, it gives a GeminiAPIError that handler.py converts into a friendly apology message.
 
 5.Only the prompt goes to the LLM model and keys are stored in .env which is never pushed publicily and on github. the tools calls data goes to the model , initally the user needs to get authenticated so that the model knows who has signed up , if tried to fetch someone else answer it won't answer, so no emp id is passed to model to avoid prompt injection
 
 6.Hashmap because data are hashed with a key while chunking
-in 3b graph 
+in 3b graph . In 4th module we are using sets , which it is to read data in O(1) complexity 
 
 7. My first answer 1st module cost 99 token and for 2nd module my first answer cost around 871 tokens.
-in 3rd module a chat cost around 1500 tokens , but if there's any request not related to finance it avoids api call and cost 0 token because of some python script
+in 3rd module a chat cost around 1500 tokens , but if there's any request not related to finance it avoids api call and cost 0 token because of some python script . In 4th module for decision making 0 token is used as we are using python fucntion for decision making , latency is around 4-5 seconds.
 
 8.In the 1st module i built a Chat bot that could answer any question , in the 2nd module i built a chatbot with implementing RAG which helps answer question related to Rules from rules handbook. in 3a we build an mcp server and tools call function.
 in 3b a fully function ai agent that call 2 tools based on the requirements .
