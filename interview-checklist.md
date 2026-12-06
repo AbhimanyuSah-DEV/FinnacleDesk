@@ -51,7 +51,8 @@ for 4th module the agent cannot approve claims automatically and make financial 
 in 3b graph . In 4th module we are using sets , which it is to read data in O(1) complexity 
 
 7. My first answer 1st module cost 99 token and for 2nd module my first answer cost around 871 tokens.
-in 3rd module a chat cost around 1500 tokens , but if there's any request not related to finance it avoids api call and cost 0 token because of some python script . In 4th module for decision making 0 token is used as we are using python fucntion for decision making , latency is around 4-5 seconds.
+in 3rd module a chat cost around 1500 tokens , but if there's any request not related to finance it avoids api call and cost 0 token because of some python script . In 4th module for decision making 0 token is used as we are using python fucntion for decision making , latency is around 500ms seconds for filing a bill , but there's a llm call there's a cost of 2-3k token and time required 12-15 secs.
 
 8.In the 1st module i built a Chat bot that could answer any question , in the 2nd module i built a chatbot with implementing RAG which helps answer question related to Rules from rules handbook. in 3a we build an mcp server and tools call function.
 in 3b a fully function ai agent that call 2 tools based on the requirements .
+In 4th module i created a function decide-claim for implementing the approval of claim based on the details extracted by LLM .
